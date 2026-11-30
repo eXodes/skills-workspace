@@ -5,6 +5,7 @@
   "plugins": [
     {
       "name": "design",
+      "displayName": "Design",
       "description": "Design workflow: critique, accessibility, UX copy, design systems, dev handoff, user research.",
       "source": "./",
       "strict": false,
@@ -12,6 +13,7 @@
     },
     {
       "name": "engineering",
+      "displayName": "Engineering",
       "description": "Engineering guidance: code review, system design, debugging, deploys, incidents, docs, testing.",
       "source": "./",
       "strict": false,
@@ -19,6 +21,7 @@
     },
     {
       "name": "pdf-viewer",
+      "displayName": "PDF Viewer",
       "description": "Interactive PDF viewer: annotate, highlight, stamp, fill forms, and sign.",
       "source": "./",
       "strict": false,
@@ -26,6 +29,7 @@
     },
     {
       "name": "refactoring-guru",
+      "displayName": "Refactoring Guru",
       "description": "Code quality and design patterns advisor using Refactoring Guru principles.",
       "source": "./",
       "strict": false,
@@ -33,6 +37,7 @@
     },
     {
       "name": "refactoring-ui",
+      "displayName": "Refactoring UI",
       "description": "UI and visual design advisor using Refactoring UI principles.",
       "source": "./",
       "strict": false,
@@ -40,6 +45,7 @@
     },
     {
       "name": "strudel",
+      "displayName": "Strudel",
       "description": "Strudel live coding: patterns, mini-notation, samples, synths, and effects.",
       "source": "./",
       "strict": false,
