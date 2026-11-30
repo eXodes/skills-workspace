@@ -137,6 +137,13 @@ Reference files: load on demand, not eagerly. Specify conditional loading logic.
 cd <skill-name> && zip -r ../<skill-name>-workspace/<skill-name>.skill .
 ```
 
+### Install (Claude Code plugin marketplace)
+
+```
+/plugin marketplace add eXodes/skills-workspace
+/plugin install <skill-name>@skills
+```
+
 ### Install (preferred — npx CLI)
 
 ```bash
@@ -170,6 +177,7 @@ unzip <skill-name>-workspace/<skill-name>.skill -d ~/.agents/skills/<skill-name>
 4. Create `<skill-name>-workspace/trigger-evals.json` (≥ 10 cases)
 5. Run benchmark → save to `<skill-name>-workspace/iteration-1/`
 6. Package: `cd <skill-name> && zip -r ../<skill-name>-workspace/<skill-name>.skill .`
+7. Append a plugin entry to `.claude-plugin/marketplace.json`
 
 Use the `skill-creator` skill for creating, modifying, and benchmarking skills.
 

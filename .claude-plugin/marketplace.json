@@ -1,0 +1,49 @@
+{
+  "name": "skills",
+  "description": "Agent skills for engineering, design, UI, refactoring, PDF viewing, and Strudel.",
+  "owner": { "name": "eXodes" },
+  "plugins": [
+    {
+      "name": "design",
+      "description": "Design workflow: critique, accessibility, UX copy, design systems, dev handoff, user research.",
+      "source": "./",
+      "strict": false,
+      "skills": ["./design"]
+    },
+    {
+      "name": "engineering",
+      "description": "Engineering guidance: code review, system design, debugging, deploys, incidents, docs, testing.",
+      "source": "./",
+      "strict": false,
+      "skills": ["./engineering"]
+    },
+    {
+      "name": "pdf-viewer",
+      "description": "Interactive PDF viewer: annotate, highlight, stamp, fill forms, and sign.",
+      "source": "./",
+      "strict": false,
+      "skills": ["./pdf-viewer"]
+    },
+    {
+      "name": "refactoring-guru",
+      "description": "Code quality and design patterns advisor using Refactoring Guru principles.",
+      "source": "./",
+      "strict": false,
+      "skills": ["./refactoring-guru"]
+    },
+    {
+      "name": "refactoring-ui",
+      "description": "UI and visual design advisor using Refactoring UI principles.",
+      "source": "./",
+      "strict": false,
+      "skills": ["./refactoring-ui"]
+    },
+    {
+      "name": "strudel",
+      "description": "Strudel live coding: patterns, mini-notation, samples, synths, and effects.",
+      "source": "./",
+      "strict": false,
+      "skills": ["./strudel"]
+    }
+  ]
+}

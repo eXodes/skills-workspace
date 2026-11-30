@@ -134,7 +134,16 @@ The body contains the agent instructions: workflow steps, vocabulary, reference 
 
 ## Installing skills
 
-Install skills from this repository using the `npx skills` CLI.
+### Claude Code plugin marketplace
+
+Each skill is published as its own plugin. In a Claude Code session:
+
+```
+/plugin marketplace add eXodes/skills-workspace
+/plugin install engineering@skills
+```
+
+The remaining options use the `npx skills` CLI or manual copying.
 
 ### Install all skills
 
