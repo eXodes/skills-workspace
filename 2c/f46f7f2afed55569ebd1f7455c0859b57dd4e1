@@ -1,0 +1,32 @@
+.claude-plugin/marketplace.json
+  h_88d401a01dbd20 2
+  s_0487700adc21d2::t_0676910fe935b7 1,3-49
+README.md
+  s_0487700adc21d2::t_2acf9a9624c274 137-142,144-146
+  s_0487700adc21d2::t_6d33ad308bbb04 143
+AGENTS.md
+  s_0487700adc21d2::t_a33819a5e954dc 140-143,145-146
+  s_0487700adc21d2::t_5cd7921624e891 180
+  s_0487700adc21d2::t_35fd9a9b99f6e2 144
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "2cf46f7f2afed55569ebd1f7455c0859b57dd4e1",
+  "prompts": {},
+  "humans": {
+    "h_88d401a01dbd20": {
+      "author": "Exo Des <9076458+eXodes@users.noreply.github.com>"
+    }
+  },
+  "sessions": {
+    "s_0487700adc21d2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "28a651f9-e55a-420a-a77c-f0d5fc885cb1",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Exo Des <9076458+eXodes@users.noreply.github.com>"
+    }
+  }
+}
