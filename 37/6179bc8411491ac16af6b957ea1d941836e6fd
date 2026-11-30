@@ -1,0 +1,19 @@
+.claude-plugin/marketplace.json
+  s_0487700adc21d2::t_19cd563565d67d 8,16,24,32,40,48
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "376179bc8411491ac16af6b957ea1d941836e6fd",
+  "prompts": {},
+  "sessions": {
+    "s_0487700adc21d2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "28a651f9-e55a-420a-a77c-f0d5fc885cb1",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Exo Des <9076458+eXodes@users.noreply.github.com>"
+    }
+  }
+}
