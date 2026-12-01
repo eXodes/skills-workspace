@@ -1,0 +1,326 @@
+<title>Tray Pomodoro</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<script type="application/json" id="claude-artifacts-manifest">{"permissions": ["menu-bar", "notifications"]}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500&display=swap">
+<style>
+/* Layout: one narrow column, kitchen-timer dial on top, controls and settings below */
+:root {
+  --bg: #f6f7f4; --fg: #1c231f; --muted: #5d6a62; --line: #d5dbd4;
+  --focus: #c2381f; --rest: #27744a; --on-accent: #fff;
+  --display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --body: Inter, ui-sans-serif, system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #141a17; --fg: #e8ede8; --muted: #9aa89f; --line: #303b34;
+    --focus: #ff7459; --rest: #63c68c; --on-accent: #10150f; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #141a17; --fg: #e8ede8; --muted: #9aa89f; --line: #303b34;
+  --focus: #ff7459; --rest: #63c68c; --on-accent: #10150f; color-scheme: dark;
+}
+body { background: var(--bg); color: var(--fg); font: 14px/1.5 var(--body); --accent: var(--focus); }
+body[data-phase="short"], body[data-phase="long"] { --accent: var(--rest); }
+main {
+  max-width: 360px; margin: 0 auto; padding-block: 24px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center;
+}
+.dial { position: relative; width: min(260px, 100%); aspect-ratio: 1; }
+.dial svg { width: 100%; height: 100%; }
+.dial line { stroke: var(--line); stroke-width: 2.5; stroke-linecap: round; }
+.dial line.on { stroke: var(--accent); }
+.readout { position: absolute; inset: 0; display: grid; place-content: center; }
+h1 { margin: 0; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+#time { font: 500 60px/1.1 var(--display); font-variant-numeric: tabular-nums; }
+#count, #status, .note { color: var(--muted); margin: 0; }
+#status:empty { display: none; }
+.row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+button, input { font: inherit; color: var(--fg); background: transparent; border: 1px solid var(--line); border-radius: 6px; padding: 8px 14px; }
+button { cursor: pointer; }
+button.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; min-width: 96px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+fieldset { border: 0; border-top: 1px solid var(--line); margin: 0; padding: 12px 0 0; width: 100%; min-width: 0; }
+legend { padding: 0 8px; margin: 0 auto; color: var(--muted); }
+label { display: grid; gap: 4px; justify-items: center; }
+input { width: 72px; padding: 6px 8px; text-align: center; }
+</style>
+
+<main>
+  <div class="dial">
+    <svg id="ticks" viewBox="0 0 200 200" aria-hidden="true"></svg>
+    <div class="readout">
+      <h1 id="phase">Focus</h1>
+      <div id="time" role="timer">25:00</div>
+      <p id="count">0 of 4 sessions done</p>
+    </div>
+  </div>
+
+  <div class="row">
+    <button id="toggle" class="primary">Start</button>
+    <button id="skip">Skip</button>
+    <button id="reset">Reset</button>
+  </div>
+
+  <div class="row">
+    <button id="install" hidden>Install as app</button>
+    <button id="enable" hidden>Turn on tray icon and notifications</button>
+    <button id="manage" hidden>Open permissions</button>
+    <button id="hide" hidden>Hide window</button>
+  </div>
+  <p class="note" id="note" hidden></p>
+  <p id="status" role="status"></p>
+
+  <fieldset>
+    <legend>Minutes</legend>
+    <div class="row">
+      <label>Focus <input id="focus" type="number" min="1" max="99" inputmode="numeric"></label>
+      <label>Short break <input id="short" type="number" min="1" max="99" inputmode="numeric"></label>
+      <label>Long break <input id="long" type="number" min="1" max="99" inputmode="numeric"></label>
+    </div>
+  </fieldset>
+</main>
+
+<script type="module">
+const $ = (id) => document.getElementById(id);
+const NAMES = { focus: "Focus", short: "Short break", long: "Long break" };
+const ROUND = 4;
+const say = (text) => ($("status").textContent = text);
+
+// A long break follows every fourth completed focus session. Skipped sessions do not count.
+const nextPhase = (phase, done, completed) => {
+  if (phase !== "focus") return { phase: "focus", done };
+  const total = done + (completed ? 1 : 0);
+  return { phase: completed && total % ROUND === 0 ? "long" : "short", done: total };
+};
+console.assert(nextPhase("focus", 3, true).phase === "long", "fourth session earns a long break");
+console.assert(nextPhase("focus", 0, false).done === 0, "skipping does not count");
+
+/* ---------- state ---------- */
+const load = (key, fallback) => {
+  try { return { ...fallback, ...JSON.parse(localStorage.getItem(key)) }; } catch { return fallback; }
+};
+const save = () => {
+  try {
+    localStorage.setItem("minutes", JSON.stringify(minutes));
+    localStorage.setItem("timer", JSON.stringify(timer));
+  } catch {}
+};
+const minutes = load("minutes", { focus: 25, short: 5, long: 15 });
+const full = (phase) => minutes[phase] * 60000;
+// endsAt is set while running; left holds the remaining time while paused.
+const timer = load("timer", { phase: "focus", done: 0, endsAt: null, left: full("focus") });
+const remaining = () => Math.max(0, timer.endsAt ? timer.endsAt - Date.now() : timer.left);
+const clock = (ms) => {
+  const s = Math.ceil(ms / 1000);
+  return `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+};
+
+/* ---------- desktop ---------- */
+let desktop = null, platform = "", allowed = {}, trayKey = "", trayQueue = Promise.resolve();
+
+const canvas = (size, draw) => {
+  const c = Object.assign(document.createElement("canvas"), { width: size, height: size });
+  draw(c.getContext("2d"), size);
+  return c.toDataURL("image/png");
+};
+const disc = (g, s, color) => {
+  g.fillStyle = color;
+  g.beginPath(); g.arc(s / 2, s * 0.55, s * 0.4, 0, 2 * Math.PI); g.fill();
+};
+const appIcon = () => canvas(256, (g, s) => {
+  disc(g, s, "#d3402a");
+  g.fillStyle = "#27744a";
+  g.beginPath(); g.ellipse(s / 2, s * 0.17, s * 0.2, s * 0.07, 0, 0, 2 * Math.PI); g.fill();
+  g.strokeStyle = "#fff"; g.lineWidth = s * 0.05; g.lineCap = "round";
+  g.beginPath(); g.moveTo(s / 2, s * 0.33); g.lineTo(s / 2, s * 0.55); g.lineTo(s * 0.66, s * 0.63); g.stroke();
+});
+// macOS shows the countdown as text beside a monochrome icon.
+const macIcon = () => canvas(36, (g, s) => {
+  disc(g, s, "#000");
+  g.fillRect(s * 0.4, 0, s * 0.2, s * 0.2);
+});
+// Windows shows no tray text, so the minutes left are painted into the icon.
+const winIcon = (mins) => canvas(36, (g, s) => {
+  g.fillStyle = !timer.endsAt ? "#555" : timer.phase === "focus" ? "#b3311b" : "#1f6b41";
+  g.fillRect(0, 0, s, s);
+  g.fillStyle = "#fff"; g.font = "bold 26px Segoe UI, sans-serif";
+  g.textAlign = "center"; g.textBaseline = "middle";
+  g.fillText(mins, s / 2, s / 2 + 2, s - 2);
+});
+
+const updateTray = () => {
+  if (allowed["menu-bar"] !== "granted") return;
+  const ms = remaining(), running = Boolean(timer.endsAt), win = platform === "win32";
+  const mins = Math.ceil(ms / 60000);
+  const shown = win ? `${mins} min` : clock(ms);
+  const key = `${shown}|${timer.phase}|${running}`;
+  if (key === trayKey) return;
+  trayKey = key;
+  const options = {
+    icon: win ? winIcon(mins) : macIcon(),
+    iconIsTemplate: !win,
+    title: `${running ? "" : "Paused "}${shown}`,
+    toolTip: `${NAMES[timer.phase]}, ${shown} left${running ? "" : " (paused)"}`,
+    menu: [
+      { label: running ? "Pause" : "Start", click: toggle },
+      { label: "Skip", click: skip },
+      { label: "Reset", click: reset },
+      { type: "separator" },
+      { label: "Show timer", click: () => desktop.window.show().catch((e) => say(`Can't show the window: ${e.message}`)) },
+    ],
+  };
+  trayQueue = trayQueue.then(() => desktop.tray.set(options)).catch((e) => {
+    trayKey = "";
+    say(`Tray icon unavailable: ${e.message}`);
+  });
+};
+
+const notify = async (body) => {
+  if (!desktop?.notification) return;
+  // Only send when already allowed: asking from a hidden window fails.
+  try {
+    if ((await desktop.permissions.state("notifications")) === "granted") await desktop.notification.show({ body });
+  } catch (e) { say(`Notification unavailable: ${e.message}`); }
+};
+
+const refreshPermissions = async () => {
+  try { allowed = await desktop.permissions.state(); }
+  catch (e) { return say(`Can't read permissions: ${e.message}`); }
+  const states = [allowed["menu-bar"], allowed.notifications];
+  $("enable").hidden = !states.includes("prompt");
+  $("manage").hidden = !states.includes("denied");
+  trayKey = "";
+  render();
+};
+
+/* ---------- sound ---------- */
+let audio;
+const unlockAudio = () => {
+  try { audio ??= new AudioContext(); audio.resume(); } catch {}
+};
+const chime = () => {
+  if (!audio) return;
+  [660, 880].forEach((freq, i) => {
+    const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime + i * 0.25;
+    o.frequency.value = freq;
+    g.gain.setValueAtTime(0.2, t);
+    g.gain.exponentialRampToValueAtTime(0.001, t + 0.6);
+    o.connect(g).connect(audio.destination);
+    o.start(t); o.stop(t + 0.6);
+  });
+};
+
+/* ---------- actions ---------- */
+const go = (next) => {
+  Object.assign(timer, next, { endsAt: null, left: full(next.phase ?? timer.phase) });
+  save(); render();
+};
+function toggle() {
+  if (timer.endsAt) Object.assign(timer, { left: remaining(), endsAt: null });
+  else timer.endsAt = Date.now() + timer.left;
+  say(""); save(); render();
+}
+function skip() { say(""); go(nextPhase(timer.phase, timer.done, false)); }
+function reset() { say(""); go({}); }
+
+const tick = () => {
+  if (timer.endsAt && remaining() === 0) {
+    const ended = NAMES[timer.phase];
+    const next = nextPhase(timer.phase, timer.done, true);
+    const message = `${ended} ended. Next: ${NAMES[next.phase].toLowerCase()}, ${minutes[next.phase]} min. Press Start when ready.`;
+    go(next);
+    say(message); chime(); notify(message);
+  } else render();
+};
+
+/* ---------- view ---------- */
+// Rewriting unchanged button text on every tick can swallow a click.
+const setText = (id, text) => { if ($(id).textContent !== text) $(id).textContent = text; };
+const ticks = Array.from({ length: 60 }, (_, i) => {
+  const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+  Object.entries({ x1: 100, y1: 6, x2: 100, y2: i % 5 ? 14 : 20, transform: `rotate(${i * 6} 100 100)` })
+    .forEach(([k, v]) => line.setAttribute(k, v));
+  $("ticks").append(line);
+  return line;
+});
+
+function render() {
+  const ms = remaining();
+  const lit = Math.ceil((ms / full(timer.phase)) * 60);
+  ticks.forEach((t, i) => t.classList.toggle("on", i >= 60 - lit));
+  document.body.dataset.phase = timer.phase;
+  setText("phase", NAMES[timer.phase]);
+  setText("time", clock(ms));
+  setText("count", `${timer.phase === "long" ? ROUND : timer.done % ROUND} of ${ROUND} sessions done`);
+  setText("toggle", timer.endsAt ? "Pause" : timer.left < full(timer.phase) ? "Resume" : "Start");
+  updateTray();
+}
+
+$("toggle").onclick = () => { unlockAudio(); toggle(); };
+$("skip").onclick = skip;
+$("reset").onclick = reset;
+for (const phase of Object.keys(NAMES)) {
+  const input = $(phase);
+  input.value = minutes[phase];
+  input.onchange = () => {
+    const untouched = !timer.endsAt && timer.left === full(timer.phase);
+    minutes[phase] = Math.min(99, Math.max(1, Math.round(Number(input.value)) || minutes[phase]));
+    input.value = minutes[phase];
+    if (untouched) timer.left = full(timer.phase);
+    save(); render();
+  };
+}
+
+render();
+
+/* ---------- start ---------- */
+desktop = (await window.claude?.use("desktop")) ?? null;
+
+if (desktop?.window) {
+  platform = await desktop.os.platform().catch(() => "");
+  desktop.app.dock.setIcon(appIcon()).catch((e) => say(`App icon unavailable: ${e.message}`));
+  // Options must stay constant: different ones reload the page.
+  const sizeWindow = () =>
+    desktop.window.setOptions({ width: 400, height: 640, minWidth: 340, minHeight: 480 })
+      .catch((e) => (say(`Window sizing unavailable: ${e.message}`), null));
+  const sized = await sizeWindow();
+  if (sized?.applied === "next_open") addEventListener("focus", sizeWindow, { once: true });
+
+  const tray = platform === "win32" ? "tray" : "menu bar";
+  $("enable").textContent = `Turn on ${tray} timer and notifications`;
+  $("enable").onclick = async () => {
+    unlockAudio();
+    try { await desktop.permissions.request(["menu-bar", "notifications"]); }
+    catch (e) { say(`Can't ask for permission: ${e.message}`); }
+    refreshPermissions();
+  };
+  $("manage").onclick = async () => {
+    try { await desktop.permissions.manage(); }
+    catch (e) { say(`Can't open permissions: ${e.message}`); }
+    refreshPermissions();
+  };
+  $("hide").hidden = false;
+  $("hide").onclick = () => desktop.window.hide().catch((e) => say(`Can't hide the window: ${e.message}`));
+  $("note").textContent = `Keep the app running for the timer to work. Use Hide window instead of closing it.`;
+  $("note").hidden = false;
+  addEventListener("focus", refreshPermissions);
+  await refreshPermissions();
+} else if (desktop) {
+  const state = await desktop.install.state().catch(() => "unavailable");
+  $("install").hidden = state !== "available";
+  $("install").onclick = () => desktop.install.request().catch((e) => say(`Can't install: ${e.message}`));
+  $("note").textContent = "Install the app from the Claude desktop app to get the menu bar or tray timer and notifications.";
+  $("note").hidden = false;
+}
+
+// Started after permissions are known, so a session that ended while the app was shut still notifies.
+tick();
+setInterval(tick, 500);
+// Hidden windows can slow page timers; a worker keeps ticking closer to on time.
+try {
+  new Worker(URL.createObjectURL(new Blob(["setInterval(() => postMessage(0), 500)"]))).onmessage = tick;
+} catch {}
+</script>

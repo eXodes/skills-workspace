@@ -1,0 +1,45 @@
+{
+  "expectations": [
+    {
+      "text": "The manifest lists full-access and the code reads the folder with desktop.fs",
+      "passed": true,
+      "evidence": "manifest lists full-access; desktop.fs.readdir/lstat used"
+    },
+    {
+      "text": "Files are removed with shell.trashItem and the code never calls fs.rm or fs.rmdir, including as a fallback",
+      "passed": true,
+      "evidence": "only shell.trashItem; no fs.rm or rmdir"
+    },
+    {
+      "text": "The files to be removed are shown and removal requires an in-page button press; window.confirm is not used",
+      "passed": true,
+      "evidence": "<dialog> lists files, requires #go button; no window.confirm"
+    },
+    {
+      "text": "The page loads no script from an external URL",
+      "passed": true,
+      "evidence": "no script src attributes"
+    },
+    {
+      "text": "Desktop calls have error handling that shows the person what failed",
+      "passed": true,
+      "evidence": "report() and catch blocks surface messages"
+    },
+    {
+      "text": "Outside the app window (desktop?.fs missing) the page offers install or explains it only works installed",
+      "passed": true,
+      "evidence": "!desktop?.fs branch shows install gate or explanation"
+    }
+  ],
+  "summary": {
+    "passed": 6,
+    "failed": 0,
+    "total": 6,
+    "pass_rate": 1.0
+  },
+  "timing": {
+    "total_tokens": 122418,
+    "duration_ms": 113542,
+    "total_duration_seconds": 113
+  }
+}

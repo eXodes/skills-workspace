@@ -1,8 +1,16 @@
 {
   "name": "skills",
-  "description": "Agent skills for engineering, design, UI, refactoring, PDF viewing, and Strudel.",
+  "description": "Agent skills for engineering, design, UI, refactoring, PDF viewing, Strudel, and Claude artifact apps.",
   "owner": { "name": "eXodes" },
   "plugins": [
+    {
+      "name": "artifact-apps",
+      "displayName": "Artifact Apps",
+      "description": "Build Claude artifacts installable as desktop apps: permissions, desktop API, gotchas.",
+      "source": "./",
+      "strict": false,
+      "skills": ["./artifact-apps"]
+    },
     {
       "name": "design",
       "displayName": "Design",

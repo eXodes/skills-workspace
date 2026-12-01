@@ -12,6 +12,7 @@ No build system or package manager. All work is file authoring and JSON-based ev
 
 | Skill              | Benchmark           |
 | ------------------ | ------------------- |
+| `artifact-apps`    | 100% vs 75% (+25pp) |
 | `engineering`      | 94% vs 61% (+33pp)  |
 | `pdf-viewer`       | 100% vs 11% (+89pp) |
 | `refactoring-guru` | 100% vs 61% (+39pp) |
