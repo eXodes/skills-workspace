@@ -135,8 +135,18 @@ Reference files: load on demand, not eagerly. Specify conditional loading logic.
 ### Package a skill
 
 ```bash
-cd <skill-name> && zip -r ../<skill-name>-workspace/<skill-name>.skill .
+rm -f <skill-name>-workspace/<skill-name>.skill
+cd <skill-name> && zip -r ../<skill-name>-workspace/<skill-name>.skill . -x '*.DS_Store'
 ```
+
+### Validate
+
+```bash
+node scripts/validate-skills.mjs
+claude plugin validate .
+```
+
+`.github/workflows/validate.yml` runs both, plus [claudelint](https://claudelint.com) (rules in `.claudelintrc.json`), on every pull request and push to `main`. A stale `.skill` package fails the build. Missing or incomplete eval assertions only warn.
 
 ### Install (Claude Code plugin marketplace)
 

@@ -1,0 +1,9 @@
+{
+  "extends": "claudelint:recommended",
+  "rules": {
+    "skill-description": "warn",
+    "skill-description-max-length": "error",
+    "skill-body-missing-usage-section": "off",
+    "skill-reference-not-linked": "off"
+  }
+}
