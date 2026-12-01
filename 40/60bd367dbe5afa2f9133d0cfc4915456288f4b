@@ -1,0 +1,29 @@
+.github/workflows/validate.yml
+  s_0189b55c0472fc::t_dec6c6b2b070ac 1-27,30,36-43
+  s_0189b55c0472fc::t_196fba004b386a 28-29,31-35
+AGENTS.md
+  s_0189b55c0472fc::t_32935a03cb9cb4 138-139,142-149
+  s_0189b55c0472fc::t_136a83ef699fe5 150
+.claudelintrc.json
+  s_0189b55c0472fc::t_9916fa57cc9fda 5
+  s_0189b55c0472fc::t_6ffca4751edad8 1-4,6-9
+scripts/validate-skills.mjs
+  s_0189b55c0472fc::t_9916fa57cc9fda 46-52,97,123
+  s_0189b55c0472fc::t_0de86f7d2aa194 1-45,53-96,98-122,124-130
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "4060bd367dbe5afa2f9133d0cfc4915456288f4b",
+  "prompts": {},
+  "sessions": {
+    "s_0189b55c0472fc": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "591cc999-ff07-48a0-a10f-eb0979a3d822",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Exo Des <9076458+eXodes@users.noreply.github.com>"
+    }
+  }
+}
