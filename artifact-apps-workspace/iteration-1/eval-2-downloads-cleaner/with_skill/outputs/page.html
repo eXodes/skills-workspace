@@ -1,0 +1,289 @@
+<title>Downloads Cleaner</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<script type="application/json" id="claude-artifacts-manifest">{"permissions": ["full-access"]}</script>
+<style>
+/* Layout: summary and actions in a sticky header, one file table below */
+:root {
+  --bg: #f5f7f8; --panel: #ffffff; --fg: #172126; --muted: #56666e; --line: #d8e0e3;
+  --accent: #0b6e75; --on-accent: #ffffff; --danger: #a8321f;
+  --font: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11181b; --panel: #1a2327; --fg: #e5ecee; --muted: #9aabb2; --line: #2d3b41;
+    --accent: #5cc4c9; --on-accent: #08282a; --danger: #ff917c; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11181b; --panel: #1a2327; --fg: #e5ecee; --muted: #9aabb2; --line: #2d3b41;
+  --accent: #5cc4c9; --on-accent: #08282a; --danger: #ff917c; color-scheme: dark;
+}
+body { background: var(--bg); color: var(--fg); font: 14px/1.5 var(--font); }
+main { max-width: 860px; margin: 0 auto; padding-block: 0 24px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+header { position: sticky; top: env(safe-area-inset-top, 0px); background: var(--bg); padding-block: 16px 12px;
+  display: grid; gap: 8px; border-bottom: 1px solid var(--line); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+h1 { font-size: 20px; margin: 0; }
+p { margin: 0; }
+.muted { color: var(--muted); }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+button { font: inherit; padding: 6px 14px; border-radius: 6px; border: 1px solid var(--line);
+  background: var(--panel); color: var(--fg); cursor: pointer; }
+button.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
+button:disabled { opacity: .5; cursor: default; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+#confirm { border: 1px solid var(--danger); border-radius: 6px; padding: 12px; display: grid; gap: 8px; background: var(--panel); }
+#log { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 8em; overflow-y: auto; }
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { padding: 7px 8px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+th { color: var(--muted); font-weight: 600; font-size: 12px; }
+td.name { overflow-wrap: anywhere; width: 100%; }
+td.num, th.num { text-align: right; white-space: nowrap; }
+td button { padding: 1px 8px; font-size: 12px; }
+</style>
+
+<main>
+  <header>
+    <h1>Downloads Cleaner</h1>
+    <p id="status" role="status">Loading…</p>
+    <div class="actions">
+      <button id="install" class="primary" hidden>Install as app</button>
+      <button id="access" class="primary" hidden></button>
+      <button id="scan" hidden>Scan again</button>
+      <button id="trash" class="primary" hidden></button>
+    </div>
+    <div id="confirm" hidden>
+      <p id="question"></p>
+      <div class="actions">
+        <button id="yes" class="primary"></button>
+        <button id="no">Cancel</button>
+      </div>
+    </div>
+    <p id="log" class="muted" hidden></p>
+  </header>
+  <div class="scroll">
+    <table id="table" hidden>
+      <thead>
+        <tr>
+          <th><input type="checkbox" id="all" aria-label="Select all files"></th>
+          <th>File</th>
+          <th class="num">Last changed</th>
+          <th class="num">Size</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+</main>
+
+<script type="module">
+const DAYS = 90;
+const FOLDER = "~/Downloads";
+const $ = (id) => document.getElementById(id);
+const say = (text) => ($("status").textContent = text);
+const note = (text) => { $("log").textContent = text; $("log").hidden = !text; };
+
+// Newest of the three times: unzipped or AirDropped files can keep an old modified date.
+const lastChanged = (s) => Math.max(s.mtimeMs, s.birthtimeMs, s.ctimeMs);
+const isOld = (s, now = Date.now()) => s.isFile && now - lastChanged(s) > DAYS * 864e5;
+
+const size = (bytes) => {
+  const units = ["B", "KB", "MB", "GB", "TB"];
+  const i = Math.min(Math.floor(Math.log10(Math.max(bytes, 1)) / 3), units.length - 1);
+  return `${(bytes / 1000 ** i).toFixed(i ? 1 : 0)} ${units[i]}`;
+};
+const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
+const total = (list) => size(list.reduce((sum, f) => sum + f.size, 0));
+
+const icon = () => {
+  const c = Object.assign(document.createElement("canvas"), { width: 256, height: 256 });
+  const g = c.getContext("2d");
+  g.fillStyle = "#0b6e75";
+  g.beginPath();
+  g.roundRect(16, 16, 224, 224, 48);
+  g.fill();
+  g.strokeStyle = "#fff";
+  g.lineWidth = 18;
+  g.lineCap = g.lineJoin = "round";
+  g.stroke(new Path2D("M128 60V150M90 114L128 152L166 114M74 192H182"));
+  return c.toDataURL("image/png");
+};
+
+let desktop;
+let bin = "Trash";
+let files = [];
+let pending = [];
+let busy = false;
+
+const selected = () => files.filter((f) => f.box.checked);
+
+function sync() {
+  const picked = selected();
+  $("confirm").hidden = true;
+  $("trash").hidden = !files.length;
+  $("trash").disabled = busy || !picked.length;
+  $("trash").textContent = picked.length
+    ? `Move ${plural(picked.length, "file")} (${total(picked)}) to ${bin}…`
+    : "No files selected";
+  $("all").checked = picked.length === files.length;
+  $("all").indeterminate = picked.length > 0 && picked.length < files.length;
+}
+
+function setBusy(value) {
+  busy = value;
+  $("scan").disabled = $("all").disabled = value;
+  for (const f of files) f.box.disabled = value;
+  sync();
+}
+
+function row(file) {
+  const tr = document.createElement("tr");
+  const cell = (content, className = "") => {
+    const td = Object.assign(document.createElement("td"), { className });
+    td.append(content);
+    tr.append(td);
+  };
+  file.box = Object.assign(document.createElement("input"), { type: "checkbox", checked: true, onchange: sync });
+  file.box.setAttribute("aria-label", `Select ${file.name}`);
+  const reveal = Object.assign(document.createElement("button"), { textContent: "Show" });
+  reveal.onclick = () =>
+    desktop.shell.showItemInFolder(file.path).catch((e) => note(`Cannot show ${file.name}: ${e.message}`));
+  cell(file.box);
+  cell(file.name, "name");
+  cell(new Date(file.changed).toLocaleDateString(undefined, { dateStyle: "medium" }), "num");
+  cell(size(file.size), "num");
+  cell(reveal);
+  return tr;
+}
+
+async function scan() {
+  if (busy) return;
+  files = [];
+  $("rows").replaceChildren();
+  $("table").hidden = true;
+  setBusy(true);
+  say(`Scanning ${FOLDER}…`);
+  try {
+    const entries = (await desktop.fs.readdir(FOLDER)).filter(
+      (e) => !e.name.startsWith(".") && e.name.toLowerCase() !== "desktop.ini",
+    );
+    const candidates = entries.filter((e) => e.isFile);
+    const found = [];
+    let unread = 0;
+    for (let i = 0; i < candidates.length; i += 50) {
+      await Promise.all(candidates.slice(i, i + 50).map(async ({ name }) => {
+        const path = `${FOLDER}/${name}`;
+        try {
+          const s = await desktop.fs.lstat(path);
+          if (isOld(s)) found.push({ name, path, size: s.size, mtimeMs: s.mtimeMs, changed: lastChanged(s) });
+        } catch {
+          unread++;
+        }
+      }));
+    }
+    files = found.sort((a, b) => b.size - a.size);
+    $("rows").replaceChildren(...files.map(row));
+    $("table").hidden = !files.length;
+    const folders = entries.filter((e) => e.isDirectory).length;
+    say(
+      (files.length
+        ? `${plural(files.length, "file")} unchanged for more than ${DAYS} days, ${total(files)} in total.`
+        : `No files in ${FOLDER} are older than ${DAYS} days.`) +
+      (folders ? ` ${plural(folders, "folder")} not scanned.` : "") +
+      (unread ? ` ${plural(unread, "file")} could not be read.` : ""),
+    );
+  } catch (e) {
+    say(`Cannot read ${FOLDER}: ${e.message}`);
+  }
+  setBusy(false);
+}
+
+async function clean() {
+  if (busy) return;
+  const list = pending;
+  setBusy(true);
+  const moved = [];
+  const problems = [];
+  for (const [i, file] of list.entries()) {
+    say(`Moving ${i + 1} of ${list.length}…`);
+    try {
+      const s = await desktop.fs.lstat(file.path);
+      if (!isOld(s) || s.size !== file.size || s.mtimeMs !== file.mtimeMs) {
+        problems.push(`${file.name}: skipped, it changed after the scan`);
+        continue;
+      }
+      await desktop.shell.trashItem(file.path);
+      moved.push(file);
+    } catch (e) {
+      problems.push(`${file.name}: ${e.message}`);
+    }
+  }
+  note([
+    `Moved ${plural(moved.length, "file")} (${total(moved)}) to ${bin}. Empty ${bin} to free the space.`,
+    ...(problems.length ? [`${plural(problems.length, "file")} left in place:`, ...problems] : []),
+  ].join("\n"));
+  busy = false;
+  await scan();
+}
+
+async function gate() {
+  const state = await desktop.permissions.state("full-access");
+  const granted = state === "granted";
+  $("access").hidden = granted;
+  $("scan").hidden = !granted;
+  if (granted) return scan();
+  if (state === "prompt") {
+    say(`Allow full access so the app can read ${FOLDER} and move old files to ${bin}.`);
+    $("access").textContent = "Allow access and scan";
+    $("access").onclick = () => desktop.permissions.request(["full-access"]).then(gate).catch(fail);
+  } else if (state === "denied") {
+    say("Full access is turned off for this app.");
+    $("access").textContent = "Open permissions";
+    $("access").onclick = () => desktop.permissions.manage().then(gate).catch(fail);
+  } else {
+    say("Full access is not available yet. If the app is still signing in, check again in a moment.");
+    $("access").textContent = "Check again";
+    $("access").onclick = () => gate().catch(fail);
+  }
+}
+
+const fail = (e) => say(`Unavailable: ${e.message}`);
+
+$("scan").onclick = () => { note(""); scan(); };
+$("all").onchange = () => {
+  for (const f of files) f.box.checked = $("all").checked;
+  sync();
+};
+$("trash").onclick = () => {
+  pending = selected();
+  $("question").textContent =
+    `Move ${plural(pending.length, "file")} (${total(pending)}) from ${FOLDER} to ${bin}? These are the checked files in the list.`;
+  $("yes").textContent = `Move to ${bin}`;
+  $("confirm").hidden = false;
+  $("trash").hidden = true;
+  $("no").focus();
+};
+$("no").onclick = sync;
+$("yes").onclick = () => clean().catch(fail);
+
+desktop = await window.claude?.use("desktop");
+
+if (!desktop?.fs) {
+  if ((await desktop?.install.state()) === "available") {
+    say(`Install the app to find files in ${FOLDER} that are older than ${DAYS} days.`);
+    $("install").hidden = false;
+    $("install").onclick = () => desktop.install.request().catch(fail);
+  } else {
+    say("This page works only in its desktop app. Install it from the Claude desktop app on macOS or Windows.");
+  }
+} else {
+  desktop.app.dock.setIcon(icon()).catch(() => {});
+  // Must stay constant: different options rebuild the window and reload the page.
+  await desktop.window.setOptions({ width: 820, height: 640, minWidth: 420, minHeight: 360 }).catch(() => {});
+  if ((await desktop.os.platform().catch(() => "")) === "win32") bin = "Recycle Bin";
+  await gate().catch(fail);
+}
+</script>

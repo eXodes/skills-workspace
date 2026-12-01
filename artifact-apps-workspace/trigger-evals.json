@@ -1,0 +1,22 @@
+[
+  { "query": "turn this dashboard artifact into something i can install as a desktop app on my mac", "should_trigger": true },
+  { "query": "I want a little floating timer widget that stays above all my windows, can Claude make that?", "should_trigger": true },
+  { "query": "build me a menu bar app showing how many PRs are waiting on me", "should_trigger": true },
+  { "query": "make an app where Ctrl+Shift+Space pops up a quick capture box from anywhere", "should_trigger": true },
+  { "query": "can an artifact read the log files in ~/Library/Logs and summarize them? I want it as an app", "should_trigger": true },
+  { "query": "my installed artifact app throws EPERM on tray.set even though I added the capability", "should_trigger": true },
+  { "query": "claude.use('desktop') returns an object but desktop.fs is undefined, why?", "should_trigger": true },
+  { "query": "should I build our internal disk usage tool as a claude artifact app or in tauri?", "should_trigger": true },
+  { "query": "i need a windows tray tool for my team that runs our deploy script with one click, no installer stuff", "should_trigger": true },
+  { "query": "add native notifications to the artifact app we built yesterday", "should_trigger": true },
+  { "query": "make an interactive HTML artifact explaining how TCP handshakes work", "should_trigger": false },
+  { "query": "my electron app's tray icon disappears after packaging with electron-builder", "should_trigger": false },
+  { "query": "add a web app manifest and service worker so my Next.js site installs as a PWA", "should_trigger": false },
+  { "query": "create an artifact with a shared leaderboard that saves everyone's scores", "should_trigger": false },
+  { "query": "build a chrome extension that sends a notification when my tab finishes loading", "should_trigger": false },
+  { "query": "in tauri v2 how do I register a global shortcut from rust", "should_trigger": false },
+  { "query": "the colors in my artifact look washed out in dark mode, fix the design", "should_trigger": false },
+  { "query": "write a swift menu bar app with SwiftUI that shows battery temperature", "should_trigger": false },
+  { "query": "publish a page that asks Claude to summarize whatever text the viewer pastes", "should_trigger": false },
+  { "query": "write a node script that moves files older than 90 days from Downloads to the trash", "should_trigger": false }
+]

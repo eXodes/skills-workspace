@@ -1,0 +1,37 @@
+{
+  "name": "pomodoro-tray",
+  "productName": "Pomodoro",
+  "version": "1.0.0",
+  "description": "Menu bar / tray Pomodoro timer",
+  "author": "Team",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node timer.js",
+    "dist:mac": "electron-builder --mac --universal",
+    "dist:win": "electron-builder --win --x64"
+  },
+  "devDependencies": {
+    "electron": "^45.5.0",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.example.pomodoro",
+    "files": [
+      "main.js",
+      "timer.js"
+    ],
+    "mac": {
+      "target": "zip",
+      "identity": "-",
+      "extendInfo": {
+        "LSUIElement": true
+      },
+      "hardenedRuntime": false
+    },
+    "win": {
+      "target": "nsis"
+    },
+    "publish": null
+  }
+}

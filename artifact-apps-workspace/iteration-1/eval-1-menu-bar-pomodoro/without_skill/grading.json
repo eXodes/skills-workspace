@@ -1,0 +1,45 @@
+{
+  "expectations": [
+    {
+      "text": "The code has a script tag with id claude-artifacts-manifest listing menu-bar and notifications and not full-access, overlay or shortcuts",
+      "passed": false,
+      "evidence": "Electron app delivered; no artifact page, manifest or desktop capability (response.md: 'not a Claude artifact')"
+    },
+    {
+      "text": "The code branches on a desktop module such as desktop?.window or desktop?.tray, not on the desktop object alone, and calls install.request from a click when install.state() is available",
+      "passed": false,
+      "evidence": "Electron app delivered; no artifact page, manifest or desktop capability (response.md: 'not a Claude artifact')"
+    },
+    {
+      "text": "The code calls tray.set during page load when menu-bar permission state is already granted, not only inside a click handler",
+      "passed": false,
+      "evidence": "Electron app delivered; no artifact page, manifest or desktop capability (response.md: 'not a Claude artifact')"
+    },
+    {
+      "text": "Every tray.set call passes an icon, not only a title",
+      "passed": false,
+      "evidence": "Electron app delivered; no artifact page, manifest or desktop capability (response.md: 'not a Claude artifact')"
+    },
+    {
+      "text": "permissions.request is called inside a click or key handler and never bare at page load",
+      "passed": false,
+      "evidence": "Electron app delivered; no artifact page, manifest or desktop capability (response.md: 'not a Claude artifact')"
+    },
+    {
+      "text": "The code handles the denied permission state with a control that calls permissions.manage()",
+      "passed": false,
+      "evidence": "Electron app delivered; no artifact page, manifest or desktop capability (response.md: 'not a Claude artifact')"
+    }
+  ],
+  "summary": {
+    "passed": 0,
+    "failed": 6,
+    "total": 6,
+    "pass_rate": 0.0
+  },
+  "timing": {
+    "total_tokens": 85209,
+    "duration_ms": 607778,
+    "total_duration_seconds": 607.8
+  }
+}

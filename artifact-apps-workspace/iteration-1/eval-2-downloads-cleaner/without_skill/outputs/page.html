@@ -1,0 +1,303 @@
+<title>Downloads Sweep</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<script type="application/json" id="claude-artifacts-manifest">{"permissions": ["full-access"]}</script>
+<style>
+/* Layout: toolbar, file ledger, sticky action bar */
+:root {
+  --bg: #f6f8f7; --panel: #ffffff; --fg: #17211e; --muted: #5b6b66; --line: #d9e1de;
+  --accent: #0f6b57; --on-accent: #ffffff; --warn: #9a4a0b;
+  --sans: system-ui, -apple-system, sans-serif; --mono: ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #101614; --panel: #171f1c; --fg: #e4ece9; --muted: #93a49e; --line: #2a3632;
+    --accent: #5cc9ac; --on-accent: #07211a; --warn: #f0a861; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #101614; --panel: #171f1c; --fg: #e4ece9; --muted: #93a49e; --line: #2a3632;
+  --accent: #5cc9ac; --on-accent: #07211a; --warn: #f0a861; color-scheme: dark;
+}
+body { background: var(--bg); color: var(--fg); font: 14px/1.5 var(--sans); }
+main { max-width: 52rem; margin: 0 auto; padding-block: 24px 0; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1 { font-size: 22px; margin: 0; }
+h2 { font-size: 16px; margin: 0; }
+p { margin: 8px 0; color: var(--muted); }
+button, input, select { font: inherit; color: inherit; }
+button, input[type="number"], select { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 6px 12px; }
+button { cursor: pointer; }
+button.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
+button:disabled { opacity: .45; cursor: default; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+input[type="checkbox"] { accent-color: var(--accent); }
+input[type="number"] { width: 5.5em; }
+.row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+#toolbar { margin-block: 16px; }
+#status:empty { display: none; }
+#status { color: var(--warn); white-space: pre-line; overflow-wrap: anywhere; }
+ul { list-style: none; margin: 0; padding: 0; }
+#list { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; }
+#list li { display: flex; gap: 12px; align-items: center; padding: 8px 12px; }
+#list li + li { border-top: 1px solid var(--line); }
+#list label { display: flex; gap: 12px; align-items: center; flex: 1; min-width: 0; }
+.name { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.num { font-family: var(--mono); font-size: 12px; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+.age { color: var(--muted); width: 6ch; }
+.size { width: 9ch; }
+#bar { position: sticky; bottom: 0; background: var(--bg); padding-block: 12px; justify-content: space-between; }
+dialog { background: var(--panel); color: var(--fg); border: 1px solid var(--line); border-radius: 10px; width: min(32rem, calc(100vw - 32px)); box-sizing: border-box; padding: 20px; }
+dialog::backdrop { background: rgb(0 0 0 / .45); }
+#confirm-list { max-height: 40vh; overflow: auto; border-block: 1px solid var(--line); padding-block: 8px; margin-block: 12px; overflow-wrap: anywhere; font-family: var(--mono); font-size: 12px; }
+</style>
+
+<main>
+  <h1>Downloads Sweep</h1>
+  <p id="intro">Old files in your Downloads folder, ready to move to the Trash.</p>
+
+  <div id="gate">
+    <p id="gate-text">Connecting&hellip;</p>
+    <button id="gate-button" class="primary" hidden></button>
+  </div>
+
+  <div id="app" hidden>
+    <div id="toolbar" class="row">
+      <label>Older than <input id="days" type="number" min="1" step="1" value="90"> days</label>
+      <label>Sort <select id="sort"><option value="size">Largest first</option><option value="age">Oldest first</option></select></label>
+      <button id="scan">Scan Downloads</button>
+    </div>
+    <p id="summary" aria-live="polite"></p>
+    <p id="status" role="status"></p>
+    <ul id="list"></ul>
+    <p>Checks files directly inside Downloads. Subfolders, hidden files and shortcuts are left alone. A file&rsquo;s age counts from the latest time it was created, edited, moved, renamed or had its details changed.</p>
+    <div id="bar" class="row">
+      <label><input id="all" type="checkbox"> Select all</label>
+      <button id="clean" class="primary" disabled>Move to Trash</button>
+    </div>
+  </div>
+
+  <dialog id="confirm" aria-labelledby="confirm-title">
+    <h2 id="confirm-title"></h2>
+    <ul id="confirm-list"></ul>
+    <p>You can restore these from the Trash. Disk space is freed when you empty it.</p>
+    <div class="row">
+      <button id="cancel" autofocus>Cancel</button>
+      <button id="go" class="primary">Move to Trash</button>
+    </div>
+  </dialog>
+</main>
+
+<script type="module">
+const DIR = "~/Downloads";
+const DAY = 864e5;
+const $ = (id) => document.getElementById(id);
+
+let desktop;
+let files = [];            // every regular, visible file from the last scan
+let scanned = false;
+let busy = false;
+let pending = [];          // files shown in the confirm dialog
+const kept = new Set();    // names the person unticked
+
+// Moving, extracting or AirDropping a file can preserve old dates, so take the newest of all three.
+const touched = (s) => Math.max(s.mtimeMs, s.birthtimeMs, s.ctimeMs);
+const days = () => Math.max(1, Math.floor(Number($("days").value)) || 90);
+const isOld = (file) => Date.now() - file.touched > days() * DAY;
+const oldFiles = () => files.filter(isOld).sort($("sort").value === "age"
+  ? (a, b) => a.touched - b.touched
+  : (a, b) => b.size - a.size);
+const selected = () => oldFiles().filter((f) => !kept.has(f.name));
+const total = (list) => list.reduce((sum, f) => sum + f.size, 0);
+const plural = (n) => `${n} ${n === 1 ? "file" : "files"}`;
+
+function bytes(n) {
+  const units = ["B", "KB", "MB", "GB", "TB"];
+  const i = n ? Math.min(units.length - 1, Math.floor(Math.log10(n) / 3)) : 0;
+  return `${(n / 1000 ** i).toFixed(i ? 1 : 0)} ${units[i]}`;
+}
+
+function el(tag, props, ...children) {
+  const node = Object.assign(document.createElement(tag), props);
+  node.append(...children);
+  return node;
+}
+
+function render() {
+  const old = oldFiles();
+  const chosen = selected();
+
+  $("summary").textContent = !scanned
+    ? (busy ? "Scanning Downloads…" : "Not scanned yet.")
+    : old.length
+      ? `${plural(old.length)} older than ${days()} days, ${bytes(total(old))}. ${files.length} checked.`
+      : `Nothing older than ${days()} days. ${files.length} checked.`;
+
+  const recent = files.filter((f) => !isOld(f) && Date.now() - f.modified > days() * DAY).length;
+  if (scanned && recent) $("summary").textContent += ` ${plural(recent)} with an old edit date stayed off the list because of newer activity on disk.`;
+
+  $("list").hidden = !old.length;
+  $("list").replaceChildren(...old.map((file) => {
+    const box = el("input", { type: "checkbox", checked: !kept.has(file.name), disabled: busy });
+    box.onchange = () => {
+      kept[box.checked ? "delete" : "add"](file.name);
+      renderActions();
+    };
+    const show = el("button", { type: "button", textContent: "Show" });
+    show.setAttribute("aria-label", `Show ${file.name} in its folder`);
+    show.onclick = () => desktop.shell.showItemInFolder(`${DIR}/${file.name}`).catch(report);
+    return el("li", {},
+      el("label", {}, box,
+        el("span", { className: "name", textContent: file.name }),
+        el("span", { className: "num age", title: "Age", textContent: `${Math.floor((Date.now() - file.touched) / DAY)} d` }),
+        el("span", { className: "num size", textContent: bytes(file.size) })),
+      show);
+  }));
+
+  $("scan").textContent = scanned ? "Rescan" : "Scan Downloads";
+  $("scan").disabled = $("days").disabled = $("sort").disabled = busy;
+  renderActions(chosen, old);
+}
+
+function renderActions(chosen = selected(), old = oldFiles()) {
+  $("clean").disabled = busy || !chosen.length;
+  $("clean").textContent = chosen.length
+    ? `Move ${plural(chosen.length)} to Trash (${bytes(total(chosen))})`
+    : "Move to Trash";
+  $("all").disabled = busy || !old.length;
+  $("all").checked = old.length > 0 && chosen.length === old.length;
+  $("all").indeterminate = chosen.length > 0 && chosen.length < old.length;
+}
+
+function report(error) {
+  const message = String(error?.message ?? error);
+  $("status").textContent = /^(EPERM|EACCES)/.test(message)
+    ? `Access was refused. Allow this app in its Permissions menu, and check that Claude can read Downloads in your system privacy settings.\n${message}`
+    : message;
+}
+
+async function readFile(entry) {
+  const stats = await desktop.fs.lstat(`${DIR}/${entry.name}`);
+  return stats.isFile ? { name: entry.name, size: stats.size, modified: stats.mtimeMs, touched: touched(stats) } : null;
+}
+
+async function scan() {
+  busy = true;
+  render();
+  try {
+    const entries = (await desktop.fs.readdir(DIR))
+      .filter((e) => e.isFile && !e.name.startsWith("."));
+    const found = [];
+    let unreadable = 0;
+    for (let i = 0; i < entries.length; i += 32) {
+      for (const result of await Promise.allSettled(entries.slice(i, i + 32).map(readFile))) {
+        if (result.status === "rejected") unreadable++;
+        else if (result.value) found.push(result.value);
+      }
+    }
+    files = found;
+    scanned = true;
+    if (unreadable) report(`Could not read ${plural(unreadable)}. They are not listed.`);
+  } catch (error) {
+    files = [];
+    scanned = false;
+    report(error);
+  }
+  busy = false;
+  render();
+}
+
+async function clean(list) {
+  busy = true;
+  render();
+  const problems = [];
+  let moved = [];
+  for (const file of list) {
+    try {
+      // The file may have been replaced or edited since the scan.
+      const now = await readFile(file);
+      if (!now || now.size !== file.size || now.touched !== file.touched) {
+        problems.push(`${file.name}: changed since the scan, left in place`);
+        continue;
+      }
+      await desktop.shell.trashItem(`${DIR}/${file.name}`);
+      moved.push(file);
+    } catch (error) {
+      problems.push(`${file.name}: ${error.message}`);
+      if (error.message.startsWith("EPERM")) break;
+    }
+  }
+  await scan();
+  const lines = [`Moved ${plural(moved.length)} to the Trash (${bytes(total(moved))}).`, ...problems];
+  if ($("status").textContent) lines.push($("status").textContent);
+  $("status").textContent = lines.join("\n");
+}
+
+$("scan").onclick = () => { $("status").textContent = ""; scan(); };
+$("days").onchange = () => { $("days").value = days(); render(); };
+$("sort").onchange = render;
+$("all").onchange = () => {
+  for (const f of oldFiles()) kept[$("all").checked ? "delete" : "add"](f.name);
+  render();
+};
+$("clean").onclick = () => {
+  pending = selected();
+  $("confirm-title").textContent = `Move ${plural(pending.length)} (${bytes(total(pending))}) to the Trash?`;
+  $("confirm-list").replaceChildren(...pending.map((f) => el("li", { textContent: f.name })));
+  $("confirm").showModal();
+};
+$("cancel").onclick = () => $("confirm").close();
+$("go").onclick = () => {
+  if (busy) return;
+  $("confirm").close();
+  $("status").textContent = "";
+  clean(pending);
+};
+
+function drawIcon() {
+  const canvas = el("canvas", { width: 256, height: 256 });
+  const c = canvas.getContext("2d");
+  c.fillStyle = "#0f6b57";
+  c.beginPath();
+  c.roundRect(16, 16, 224, 224, 52);
+  c.fill();
+  c.strokeStyle = "#ffffff";
+  c.lineWidth = 20;
+  c.lineCap = c.lineJoin = "round";
+  c.beginPath();
+  c.moveTo(128, 64); c.lineTo(128, 156);
+  c.moveTo(88, 120); c.lineTo(128, 160); c.lineTo(168, 120);
+  c.moveTo(72, 192); c.lineTo(184, 192);
+  c.stroke();
+  return canvas.toDataURL("image/png");
+}
+
+function gate(text, label, action) {
+  $("gate-text").textContent = text;
+  $("gate-button").hidden = !label;
+  $("gate-button").textContent = label ?? "";
+  $("gate-button").onclick = action ?? null;
+}
+
+async function start() {
+  desktop = await window.claude?.use("desktop");
+  if (!desktop?.fs) {
+    const state = await desktop?.install.state();
+    if (state === "available") {
+      gate("Install this as a desktop app to let it read your Downloads folder.", "Install as app",
+        () => desktop.install.request().catch((error) => gate(`Install failed: ${error.message}`)));
+    } else if (state === "installed") {
+      gate("Downloads Sweep is installed. Open it from your applications to scan.");
+    } else {
+      gate("This page can only read your Downloads folder as a desktop app. Open it in the Claude desktop app and choose Install as app.");
+    }
+    return;
+  }
+  desktop.app.dock.setIcon(drawIcon()).catch(console.error);
+  $("gate").hidden = true;
+  $("app").hidden = false;
+  render();
+  // Asking for permission needs a click, so scan on open only when it is already granted.
+  if ((await desktop.permissions.state("full-access")) === "granted") scan();
+}
+
+start().catch((error) => gate(`Could not start: ${error.message}`));
+</script>

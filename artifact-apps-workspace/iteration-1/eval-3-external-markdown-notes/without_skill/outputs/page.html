@@ -1,0 +1,299 @@
+<title>Markdown Notes</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: toolbar, then source and preview side by side, tabbed on narrow screens */
+:root {
+  --bg: #eef1f0; --paper: #fbfcfc; --fg: #17211f; --muted: #566561; --line: #cfd8d5; --accent: #0b6b5c; --on-accent: #fff; --warn: #8a4b00;
+  --ui: system-ui, -apple-system, "Segoe UI", sans-serif; --mono: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #101615; --paper: #161e1d; --fg: #e2eae8; --muted: #94a5a1; --line: #2b3836; --accent: #5fcdb8; --on-accent: #06231e; --warn: #f0b35f; color-scheme: dark } }
+:root[data-theme="dark"] { --bg: #101615; --paper: #161e1d; --fg: #e2eae8; --muted: #94a5a1; --line: #2b3836; --accent: #5fcdb8; --on-accent: #06231e; --warn: #f0b35f; color-scheme: dark }
+* { box-sizing: border-box }
+html, body { height: 100% }
+body { margin: 0; display: flex; flex-direction: column; background: var(--bg); color: var(--fg); font: 14px/1.5 var(--ui);
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 12px }
+header { display: flex; flex-wrap: wrap; gap: 8px; align-items: center }
+[hidden] { display: none !important }
+header h1 { font: 600 14px var(--mono); margin: 0 auto 0 0; min-width: 0; overflow-wrap: anywhere }
+header h1.dirty::after { content: " (unsaved)"; color: var(--warn); font-weight: 400 }
+button { font: inherit; padding: 5px 12px; border: 1px solid var(--line); border-radius: 5px; background: var(--paper); color: var(--fg); cursor: pointer }
+button.primary, button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent) }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+#status { margin: 6px 0; min-height: 1.5em; color: var(--muted) }
+#status.error { color: var(--warn) }
+#confirm { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; padding: 8px 12px; border: 1px solid var(--warn); border-radius: 5px }
+#confirm span { margin-right: auto }
+main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); border: 1px solid var(--line); background: var(--paper) }
+main.drag { outline: 3px dashed var(--accent) }
+textarea, article { min-width: 0; min-height: 0; height: 100%; padding: 16px; overflow: auto }
+textarea { width: 100%; resize: none; border: 0; border-right: 1px solid var(--line); background: transparent; color: inherit; font: 13px/1.65 var(--mono); tab-size: 4 }
+textarea:focus-visible { outline-offset: -2px }
+article { overflow-wrap: anywhere; font-size: 15px }
+article > :first-child { margin-top: 0 }
+article h1, article h2, article h3 { line-height: 1.25; text-wrap: balance }
+article a { color: var(--accent) }
+article pre, article table { display: block; overflow-x: auto }
+article pre, article code { font-family: var(--mono); font-size: .9em; background: var(--bg) }
+article pre { padding: 12px }
+article table { border-collapse: collapse }
+article th, article td { border: 1px solid var(--line); padding: 4px 8px }
+article blockquote { margin-left: 0; padding-left: 12px; border-left: 3px solid var(--line); color: var(--muted) }
+article img { max-width: 100% }
+#tabs { display: none }
+@media (max-width: 700px) {
+  #tabs { display: flex; gap: 4px }
+  main { grid-template-columns: minmax(0, 1fr) }
+  textarea { border: 0 }
+  main:not(.preview) article, main.preview textarea { display: none }
+}
+</style>
+
+<header>
+  <h1 id="name">Untitled.md</h1>
+  <span id="tabs">
+    <button type="button" id="tab-edit" aria-pressed="true">Edit</button>
+    <button type="button" id="tab-preview" aria-pressed="false">Preview</button>
+  </span>
+  <button type="button" id="install" hidden>Install as app</button>
+  <button type="button" id="new">New</button>
+  <button type="button" id="open">Open</button>
+  <button type="button" id="save" class="primary">Save</button>
+</header>
+<div id="status" role="status"></div>
+<div id="confirm" hidden>
+  <span id="question"></span>
+  <button type="button" id="no">Cancel</button>
+  <button type="button" id="yes"></button>
+</div>
+<main>
+  <textarea id="source" aria-label="Markdown source" spellcheck="true"></textarea>
+  <article id="preview" aria-label="Preview"></article>
+</main>
+<input type="file" id="picker" accept=".md,.markdown,.txt,text/markdown,text/plain" hidden>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.1.6/purify.min.js"></script>
+<script>
+// Pure helpers. A textarea only holds "\n", so remember the BOM and line ending to write them back.
+function decode(buffer) {
+  let text = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(buffer);
+  const bom = text.startsWith('﻿');
+  if (bom) text = text.slice(1);
+  const crlf = (text.match(/\r\n/g) || []).length;
+  const lf = (text.match(/\n/g) || []).length - crlf;
+  return { text: text.replace(/\r\n?/g, '\n'), bom, eol: crlf > lf ? '\r\n' : '\n' };
+}
+function encode({ text, bom, eol }) {
+  return (bom ? '﻿' : '') + text.replace(/\n/g, eol);
+}
+</script>
+<script>
+const $ = id => document.getElementById(id);
+const source = $('source'), main = document.querySelector('main');
+const DRAFT = 'markdown-notes-draft';
+const WELCOME = '# Welcome\n\nOpen a `.md` file, or drag one onto this window.\n\n- **Ctrl/Cmd + O** opens a file\n- **Ctrl/Cmd + S** saves it\n';
+// The File System Access pickers throw inside a cross-origin frame, so use them only at top level.
+const inPlace = 'showOpenFilePicker' in window && window.self === window.top;
+const types = [{ description: 'Markdown', accept: { 'text/markdown': ['.md', '.markdown'], 'text/plain': ['.txt'] } }];
+
+let doc, saved, busy = false, downloads = null;
+
+const dirty = () => source.value !== saved;
+
+function say(message, error) {
+  $('status').textContent = message;
+  $('status').className = error ? 'error' : '';
+}
+
+// lazy: one draft slot, so two dirty windows overwrite each other's backup; key by file name if that matters.
+function backup() {
+  try {
+    if (dirty()) localStorage.setItem(DRAFT, JSON.stringify({ ...doc, handle: undefined, text: source.value }));
+    else localStorage.removeItem(DRAFT);
+  } catch {}
+}
+
+function render() {
+  $('name').textContent = doc.name;
+  $('name').className = dirty() ? 'dirty' : '';
+  if (!window.marked || !window.DOMPurify) {
+    $('preview').textContent = 'Preview is unavailable. Editing and saving still work.';
+    return;
+  }
+  $('preview').innerHTML = DOMPurify.sanitize(marked.parse(source.value), { FORBID_TAGS: ['style', 'form'], FORBID_ATTR: ['style'] });
+  for (const a of $('preview').querySelectorAll('a[href]')) {
+    if (a.getAttribute('href').startsWith('#')) continue;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+  }
+}
+
+function load(next, baseline = next.text) {
+  doc = next;
+  source.value = next.text;
+  saved = baseline;
+  source.scrollTop = 0;
+  render();
+  backup();
+}
+
+// window.confirm() does nothing in a published page, so ask inside the page.
+let answer;
+function ask(question, action) {
+  answer?.(false);
+  $('question').textContent = question;
+  $('yes').textContent = action;
+  $('confirm').hidden = false;
+  $('no').focus();
+  return new Promise(resolve => {
+    answer = ok => { answer = null; $('confirm').hidden = true; resolve(ok); };
+  });
+}
+$('yes').onclick = () => answer?.(true);
+$('no').onclick = () => answer?.(false);
+
+const mayDiscard = async () => !dirty() || ask(`Discard unsaved changes to ${doc.name}?`, 'Discard');
+
+async function openFile(file, handle) {
+  try {
+    const next = { ...decode(await file.arrayBuffer()), name: file.name, handle, modified: file.lastModified };
+    if (!await mayDiscard()) return;
+    load(next);
+    say(handle ? 'Opened. Save writes to this file.' : 'Opened. Save creates an updated copy.');
+  } catch (e) {
+    say(e instanceof TypeError
+      ? `${file.name} is not UTF-8 text, so it was not opened. Convert it to UTF-8 and try again.`
+      : `Could not open ${file.name}: ${e.message}`, true);
+  }
+}
+
+async function open() {
+  if (!inPlace) return $('picker').click();
+  try {
+    const [handle] = await showOpenFilePicker({ types });
+    await openFile(await handle.getFile(), handle);
+  } catch (e) {
+    if (e.name !== 'AbortError') say(`Could not open the file: ${e.message}`, true);
+  }
+}
+
+async function save() {
+  if (busy) return;
+  busy = true;
+  const target = doc, text = source.value, data = encode({ ...target, text });
+  try {
+    let message;
+    if (inPlace) {
+      if (target.handle) {
+        const onDisk = await target.handle.getFile();
+        if (onDisk.lastModified !== target.modified &&
+            !await ask(`${target.name} changed on disk since you opened it. Overwrite it?`, 'Overwrite')) return;
+      }
+      const handle = target.handle || await showSaveFilePicker({ suggestedName: target.name, types });
+      const writable = await handle.createWritable();
+      await writable.write(data);
+      await writable.close();
+      Object.assign(target, { handle, name: handle.name, modified: (await handle.getFile()).lastModified });
+      message = `Saved ${target.name}.`;
+    } else if (downloads) {
+      await downloads.save({ filename: target.name.replace(/\.markdown$|(?<!\.md|\.txt)$/i, '.md'), data });
+      message = 'Saved a copy. Replace the original with it if your computer kept both.';
+    } else if (!window.claude) {
+      const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(new Blob([data])), download: target.name });
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+      message = 'Downloaded a copy. Check your Downloads folder and replace the original with it.';
+    } else {
+      say('Saving files is not available in this view. Select all the text and copy it to keep your changes.', true);
+      return;
+    }
+    // Another file may have been opened while the save dialog was up.
+    if (target === doc) { saved = text; render(); backup(); }
+    say(message);
+  } catch (e) {
+    if (e.name === 'AbortError' || e.code === 'declined') say('Not saved.', true);
+    else say(`Not saved: ${e.message}`, true);
+  } finally {
+    busy = false;
+  }
+}
+
+$('open').onclick = open;
+$('save').onclick = save;
+$('new').onclick = async () => {
+  if (!await mayDiscard()) return;
+  load({ name: 'Untitled.md', text: '', bom: false, eol: '\n' });
+  say('');
+  source.focus();
+};
+$('picker').onchange = () => {
+  const [file] = $('picker').files;
+  $('picker').value = '';
+  if (file) openFile(file);
+};
+source.oninput = () => { render(); backup(); };
+
+addEventListener('keydown', e => {
+  if (!(e.ctrlKey || e.metaKey) || e.altKey) return;
+  const run = { s: save, o: open }[e.key.toLowerCase()];
+  if (run) { e.preventDefault(); run(); }
+});
+addEventListener('beforeunload', e => { if (dirty()) e.preventDefault(); });
+
+addEventListener('dragover', e => {
+  if (!e.dataTransfer.types.includes('Files')) return;
+  e.preventDefault();
+  main.classList.add('drag');
+});
+addEventListener('dragleave', e => { if (!e.relatedTarget) main.classList.remove('drag'); });
+addEventListener('drop', async e => {
+  main.classList.remove('drag');
+  const item = [...e.dataTransfer.items].find(i => i.kind === 'file');
+  if (!item) return;
+  e.preventDefault();
+  // Both must be read before the first await, while the drop data is still live.
+  const file = item.getAsFile();
+  const pending = inPlace ? item.getAsFileSystemHandle?.() : null;
+  const handle = await pending?.catch(() => null);
+  if (handle?.kind === 'directory') return say('Drop a file, not a folder.', true);
+  openFile(file, handle || undefined);
+});
+
+for (const tab of ['edit', 'preview']) {
+  $(`tab-${tab}`).onclick = () => {
+    main.classList.toggle('preview', tab === 'preview');
+    $('tab-edit').setAttribute('aria-pressed', tab === 'edit');
+    $('tab-preview').setAttribute('aria-pressed', tab === 'preview');
+  };
+}
+
+let draft = null;
+try { draft = JSON.parse(localStorage.getItem(DRAFT)); } catch {}
+if (typeof draft?.text === 'string') {
+  load(draft, null);
+  say(`Restored unsaved changes to ${draft.name}. Save to keep them.`);
+} else {
+  load({ name: 'Untitled.md', text: WELCOME, bom: false, eol: '\n' });
+}
+
+window.claude?.use('downloads').then(d => { downloads = d; });
+window.claude?.use('desktop').then(async desktop => {
+  if (desktop?.app) {
+    const c = Object.assign(document.createElement('canvas'), { width: 256, height: 256 });
+    const g = c.getContext('2d');
+    g.fillStyle = '#0b6b5c';
+    g.beginPath(); g.roundRect(16, 16, 224, 224, 48); g.fill();
+    g.fillStyle = '#fff';
+    g.font = 'bold 110px monospace';
+    g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillText('M#', 128, 132);
+    desktop.app.dock.setIcon(c.toDataURL('image/png')).catch(() => {});
+  }
+  if (await desktop?.install?.state() === 'available') {
+    $('install').hidden = false;
+    $('install').onclick = async () => {
+      if (await desktop.install.request() === 'installed') $('install').hidden = true;
+    };
+  }
+}).catch(() => {});
+</script>

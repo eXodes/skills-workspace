@@ -1,0 +1,288 @@
+<title>Markdown Notes</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: toolbar, then file list beside a full-height plain-text editor; stacks when narrow. */
+:root {
+  --bg: #f6f8f7; --panel: #e9eeec; --fg: #17201d; --muted: #55645f; --line: #cbd5d1;
+  --accent: #0b6e5f; --on-accent: #ffffff; --warn: #9a4a00;
+  --ui: system-ui, sans-serif; --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121816; --panel: #1b2421; --fg: #e3ebe8; --muted: #9bada7; --line: #2f3d38;
+    --accent: #55c7b1; --on-accent: #06231d; --warn: #f0aa60; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #121816; --panel: #1b2421; --fg: #e3ebe8; --muted: #9bada7; --line: #2f3d38;
+  --accent: #55c7b1; --on-accent: #06231d; --warn: #f0aa60; color-scheme: dark;
+}
+html, body { height: 100%; }
+body {
+  box-sizing: border-box; display: flex; flex-direction: column; gap: 12px;
+  padding-block: 12px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  background: var(--bg); color: var(--fg); font: 14px/1.5 var(--ui);
+}
+header { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+header h1 { margin: 0 auto 0 0; font-size: 16px; }
+button {
+  font: inherit; color: var(--fg); background: var(--panel); border: 1px solid var(--line);
+  border-radius: 6px; padding: 5px 12px; cursor: pointer;
+}
+button.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+button:disabled { opacity: .5; cursor: default; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+main { flex: 1; min-height: 0; display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 12px; }
+nav { overflow: auto; display: flex; flex-direction: column; gap: 4px; }
+nav button { text-align: left; overflow-wrap: anywhere; background: none; border-color: transparent; flex: none; }
+nav button[aria-current="true"] { background: var(--panel); border-color: var(--line); }
+nav button.dirty::after { content: " (unsaved)"; color: var(--warn); font-size: 12px; }
+textarea, #empty {
+  box-sizing: border-box; width: 100%; height: 100%; min-height: 0;
+  border: 1px solid var(--line); border-radius: 6px;
+}
+textarea { resize: none; padding: 16px; background: var(--bg); color: var(--fg); font: 14px/1.65 var(--mono); }
+#empty { display: grid; place-content: center; justify-items: center; gap: 8px; padding: 16px; text-align: center; border-style: dashed; color: var(--muted); }
+#empty p { margin: 0; max-width: 46ch; }
+.drop textarea, .drop #empty { border-color: var(--accent); }
+section { min-width: 0; min-height: 0; }
+footer { display: flex; flex-wrap: wrap; gap: 4px 16px; color: var(--muted); font-size: 12px; }
+#status { margin-right: auto; }
+@media (max-width: 600px) {
+  main { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+  nav { max-height: 120px; }
+}
+</style>
+
+<header>
+  <h1>Markdown Notes</h1>
+  <button id="install" hidden>Install as app</button>
+  <button id="new">New</button>
+  <button id="open">Open</button>
+  <button id="close" disabled>Close note</button>
+  <button id="copy" disabled>Copy text</button>
+  <button id="save" class="primary" disabled>Save copy</button>
+  <input id="file" type="file" accept=".md,.markdown,.txt" multiple hidden>
+</header>
+<main>
+  <nav id="list" aria-label="Open notes"></nav>
+  <section>
+    <div id="empty">
+      <p><strong>Open a Markdown file</strong></p>
+      <p>Choose Open, or drop .md files here. Saving creates a new copy. Your original file is not changed.</p>
+    </div>
+    <textarea id="editor" aria-label="Note text" hidden></textarea>
+  </section>
+</main>
+<footer>
+  <span id="status" role="status"></span>
+  <span id="drafts">Unsaved drafts are kept on this device.</span>
+</footer>
+
+<script type="module">
+const $ = (id) => document.getElementById(id);
+const editor = $("editor");
+const KEY = "markdown-notes";
+const status = (text) => ($("status").textContent = text);
+
+let notes = []; // {name, text, saved, crlf, bom}
+let current = -1;
+let downloads = null;
+let armedClose = false;
+
+try {
+  const stored = JSON.parse(localStorage.getItem(KEY));
+  if (Array.isArray(stored)) notes = stored;
+} catch {}
+
+// lazy: rewrites every open note on each keystroke; debounce if large files feel slow.
+function persist() {
+  try {
+    localStorage.setItem(KEY, JSON.stringify(notes));
+    $("drafts").textContent = "Unsaved drafts are kept on this device.";
+  } catch {
+    $("drafts").textContent = "Drafts cannot be kept here. Save a copy before closing.";
+  }
+}
+
+// Throws on non-UTF-8 input so a save can never write back garbled characters.
+function parse(name, bytes) {
+  const raw = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(bytes);
+  if (raw.includes("\0")) throw new Error("not a text file");
+  const bom = raw.startsWith("﻿");
+  const text = raw.slice(bom ? 1 : 0).replace(/\r\n?/g, "\n"); // a textarea only holds \n
+  return { name, text, saved: text, bom, crlf: raw.includes("\r\n") };
+}
+
+const serialize = (n) => (n.bom ? "﻿" : "") + (n.crlf ? n.text.replaceAll("\n", "\r\n") : n.text);
+const isDirty = (n) => n.text !== n.saved;
+
+function disarm() {
+  armedClose = false;
+  $("close").textContent = "Close note";
+}
+
+function renderList() {
+  $("list").replaceChildren(...notes.map((n, i) => {
+    const b = Object.assign(document.createElement("button"), { textContent: n.name, onclick: () => select(i) });
+    b.className = isDirty(n) ? "dirty" : "";
+    b.setAttribute("aria-current", i === current);
+    return b;
+  }));
+  $("save").disabled = !downloads || current < 0;
+  $("close").disabled = $("copy").disabled = current < 0;
+}
+
+function select(i) {
+  current = i;
+  disarm();
+  const n = notes[i];
+  editor.hidden = !n;
+  $("empty").hidden = !!n;
+  if (n) editor.value = n.text;
+  renderList();
+}
+
+async function openFiles(files) {
+  const failed = [];
+  let last = -1;
+  for (const f of files) {
+    if (!/\.(md|markdown|txt)$/i.test(f.name)) { failed.push(`${f.name} (not .md or .txt)`); continue; }
+    try {
+      const note = parse(f.name, await f.arrayBuffer());
+      // A differing draft with the same name stays; the file opens beside it.
+      last = notes.findIndex((n) => n.name === note.name && n.text === note.text);
+      if (last < 0) last = notes.push(note) - 1;
+    } catch {
+      failed.push(`${f.name} (could not be read as UTF-8 text)`);
+    }
+  }
+  if (last >= 0) { persist(); select(last); }
+  status(failed.length ? `Not opened: ${failed.join(", ")}.` : "");
+}
+
+async function save() {
+  const note = notes[current];
+  if (!note) return;
+  if (!downloads) return status("Saving is not available here. Use Copy text and paste into your file.");
+  const sent = note.text;
+  const filename = /\.(md|txt)$/i.test(note.name) ? note.name : `${note.name.replace(/\.markdown$/i, "")}.md`;
+  try {
+    await downloads.save({ filename, data: serialize(note) }); // keep first await: needs the click or key press
+    note.saved = sent;
+    persist();
+    renderList();
+    status(`Saved a copy of ${filename}. The original file is unchanged.`);
+  } catch (e) {
+    status(
+      e.code === "declined" ? "Save cancelled." :
+      e.code === "rate_limited" ? "Another save is pending. Finish it, then try again." :
+      `Could not save (${e.code ?? e.message}). Use Copy text instead.`
+    );
+  }
+}
+
+$("new").onclick = () => {
+  let i = 1;
+  while (notes.some((n) => n.name === `note-${i}.md`)) i++;
+  notes.push({ name: `note-${i}.md`, text: "", saved: "", bom: false, crlf: false });
+  persist();
+  select(notes.length - 1);
+  editor.focus();
+};
+$("open").onclick = () => $("file").click();
+$("file").onchange = async (e) => {
+  await openFiles([...e.target.files]);
+  e.target.value = "";
+};
+$("save").onclick = save;
+$("copy").onclick = async () => {
+  try {
+    await navigator.clipboard.writeText(serialize(notes[current]));
+    status("Copied.");
+  } catch {
+    editor.select();
+    status("Text selected. Press Ctrl+C or Command+C to copy.");
+  }
+};
+$("close").onclick = () => {
+  if (isDirty(notes[current]) && !armedClose) {
+    armedClose = true;
+    $("close").textContent = "Discard changes";
+    return status("This note has unsaved changes. Press Discard changes to close it anyway.");
+  }
+  notes.splice(current, 1);
+  persist();
+  select(Math.min(current, notes.length - 1));
+  status("");
+};
+editor.oninput = () => {
+  notes[current].text = editor.value;
+  disarm();
+  persist();
+  renderList();
+  status("");
+};
+
+addEventListener("keydown", (e) => {
+  if (!(e.metaKey || e.ctrlKey) || e.altKey) return;
+  const key = e.key.toLowerCase();
+  if (key === "s") { e.preventDefault(); save(); }
+  if (key === "o") { e.preventDefault(); $("file").click(); }
+});
+
+const hasFiles = (e) => e.dataTransfer?.types.includes("Files");
+addEventListener("dragover", (e) => {
+  if (!hasFiles(e)) return;
+  e.preventDefault();
+  document.body.classList.add("drop");
+});
+addEventListener("dragleave", (e) => { if (!e.relatedTarget) document.body.classList.remove("drop"); });
+addEventListener("drop", (e) => {
+  document.body.classList.remove("drop");
+  if (!hasFiles(e)) return;
+  e.preventDefault();
+  openFiles([...e.dataTransfer.files]);
+});
+
+select(notes.length - 1);
+
+function drawIcon() {
+  const c = Object.assign(document.createElement("canvas"), { width: 256, height: 256 });
+  const g = c.getContext("2d");
+  g.fillStyle = "#0b6e5f";
+  g.roundRect(20, 20, 216, 216, 48);
+  g.fill();
+  g.fillStyle = "#ffffff";
+  g.font = "bold 104px system-ui, sans-serif";
+  g.textAlign = "center";
+  g.textBaseline = "middle";
+  g.fillText("M↓", 128, 134);
+  return c.toDataURL("image/png");
+}
+
+window.claude?.use("downloads").then((d) => {
+  downloads = d;
+  renderList();
+  if (!d) status("Saving is not available here. Use Copy text to keep your changes.");
+});
+
+window.claude?.use("desktop").then(async (desktop) => {
+  if (desktop?.window) {
+    desktop.app.dock.setIcon(drawIcon()).catch(console.warn);
+    // Options must stay constant: different values reload the page.
+    desktop.window.setOptions({ width: 960, height: 680, minWidth: 420, minHeight: 360 }).catch(console.warn);
+  } else if ((await desktop?.install.state()) === "available") {
+    $("install").hidden = false;
+    $("install").onclick = async () => {
+      try {
+        if ((await desktop.install.request()) === "installed") $("install").hidden = true;
+      } catch (e) {
+        status(`Install unavailable: ${e.message}`);
+      }
+    };
+  }
+});
+</script>

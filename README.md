@@ -12,11 +12,22 @@ Skills are installed at `~/.agents/skills/<skill-name>/` and packaged as `.skill
 
 | Skill                                     | Purpose                                                                                              | Benchmark           |
 | ----------------------------------------- | ---------------------------------------------------------------------------------------------------- | ------------------- |
+| [**artifact-apps**](#artifact-apps)       | Claude artifact desktop apps: permission tiers, desktop API, gotchas                                 | 100% vs 75% (+25pp) |
 | [**engineering**](#engineering)           | Software engineering guidance: standups, code review, architecture, debugging, deployment, incidents | 94% vs 61% (+33pp)  |
 | [**pdf-viewer**](#pdf-viewer)             | Interactive PDF viewer: annotate, fill forms, sign, stamp — with live visual feedback                | 100% vs 11% (+89pp) |
 | [**refactoring-guru**](#refactoring-guru) | Code quality, design patterns, and refactoring using the Refactoring Guru knowledge base             | 100% vs 61% (+39pp) |
 | [**refactoring-ui**](#refactoring-ui)     | UI and visual design using the Refactoring UI knowledge base                                         | 100% vs 75% (+25pp) |
 | [**strudel**](#strudel)                   | JavaScript live coding music in Strudel (Tidal Cycles port)                                          | 100% vs 91% (+9pp)  |
+
+---
+
+### artifact-apps
+
+Builds Claude artifacts that install as desktop apps: menu bar and tray tools, floating widgets, global shortcuts, notifications, local files. Does **not** handle ordinary artifact pages, other runtime capabilities, visual design, or Electron/Tauri/native code.
+
+**References**: permissions, api, without-full-access, gotchas  
+**Packaged**: `artifact-apps-workspace/artifact-apps.skill`  
+**Benchmark** (iteration 1): 100% with skill vs. 75% without (+25pp) across 4 evals, one run each. The whole delta comes from the menu bar app eval.
 
 ---
 
@@ -159,6 +170,7 @@ npx skills add eXodes/skills-workspace -s pdf-viewer
 
 | Skill                | Install                                                      |
 | -------------------- | ------------------------------------------------------------ |
+| **artifact-apps**    | `npx skills add eXodes/skills-workspace -s artifact-apps`    |
 | **engineering**      | `npx skills add eXodes/skills-workspace -s engineering`      |
 | **pdf-viewer**       | `npx skills add eXodes/skills-workspace -s pdf-viewer`       |
 | **refactoring-guru** | `npx skills add eXodes/skills-workspace -s refactoring-guru` |

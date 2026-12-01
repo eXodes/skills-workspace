@@ -1,0 +1,43 @@
+name: Validate skills
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22.13'
+
+      - run: npm install -g claude-code-lint@0.10.0 @anthropic-ai/claude-code@2.1.333
+
+      # claudelint only discovers skills under skills/ or .claude/skills/, so link
+      # the root skill folders there and map annotation paths back.
+      - name: Lint skills and manifests
+        shell: bash
+        run: |
+          mkdir skills
+          for file in */SKILL.md; do ln -s "../${file%/SKILL.md}" skills/; done
+          claudelint check-all --format github --no-cache | sed 's#file=skills/#file=#'
+
+      - name: Validate plugin marketplace
+        if: ${{ !cancelled() }}
+        run: claude plugin validate .
+
+      - name: Check repo conventions
+        if: ${{ !cancelled() }}
+        run: node scripts/validate-skills.mjs
