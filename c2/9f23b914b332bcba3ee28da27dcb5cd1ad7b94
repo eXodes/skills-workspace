@@ -1,0 +1,34 @@
+artifact-apps-workspace/evals/evals.json
+  s_f64e2c32d05a47::t_fb07dcd9f96bb3 39
+artifact-apps/SKILL.md
+  s_f64e2c32d05a47::t_39233ab2bdab76 120
+  s_f64e2c32d05a47::t_72c4258317f156 32
+artifact-apps/references/gotchas.md
+  s_f64e2c32d05a47::t_a19526e0483633 49
+  s_f64e2c32d05a47::t_bb8653362f93df 32
+artifact-apps/references/without-full-access.md
+  s_f64e2c32d05a47::t_f3519c0eb02406 18
+artifact-apps/references/permissions.md
+  s_f64e2c32d05a47::t_69e8df6ff720c3 16-24
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "c29f23b914b332bcba3ee28da27dcb5cd1ad7b94",
+  "prompts": {},
+  "humans": {
+    "h_88d401a01dbd20": {
+      "author": "Exo Des <9076458+eXodes@users.noreply.github.com>"
+    }
+  },
+  "sessions": {
+    "s_f64e2c32d05a47": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e93f21aa-5305-40a0-8152-7025a0a54818",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Exo Des <9076458+eXodes@users.noreply.github.com>"
+    }
+  }
+}
