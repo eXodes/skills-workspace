@@ -7,25 +7,103 @@
       "expected_output": "The response should identify: (1) Switch Statements / long conditional on item type — suggest Replace Conditional with Polymorphism or Strategy pattern for discount calculation; (2) Long Method — suggest Extract Method for email, DB, discount logic; (3) Large Class / violation of Single Responsibility — the method does pricing, shipping, emailing, and DB saving; (4) Hardcoded credentials (pragmatic note). Should name smells using Refactoring Guru vocabulary and suggest concrete refactoring steps.",
       "files": [],
       "assertions": [
-        {"id": "names-switch-smell", "description": "Uses 'Switch Statements' smell name or equivalent", "check": "response mentions 'Switch Statements' or 'conditional' or 'polymorphism' in relation to item-type chain"},
-        {"id": "names-long-method", "description": "Identifies Long Method smell by name", "check": "response mentions 'Long Method' or 'Extract Method'"},
-        {"id": "names-srp-violation", "description": "Identifies SRP violation / multiple responsibilities", "check": "response mentions single responsibility or multiple concerns (pricing, email, database)"},
-        {"id": "recommends-concrete-technique", "description": "Recommends at least one named refactoring technique", "check": "response names at least one specific refactoring technique from Refactoring Guru"},
-        {"id": "uses-rg-vocabulary", "description": "Uses Refactoring Guru vocabulary throughout", "check": "response uses at least 2 canonical Refactoring Guru terms"},
-        {"id": "mentions-pattern-option", "description": "Mentions Strategy pattern for the discount logic", "check": "response mentions Strategy pattern in context of discount/type-based logic"}
+        {
+          "id": "names-switch-smell",
+          "description": "Uses 'Switch Statements' smell name or equivalent",
+          "check": "response mentions 'Switch Statements' or 'conditional' or 'polymorphism' in relation to item-type chain"
+        },
+        {
+          "id": "names-long-method",
+          "description": "Identifies Long Method smell by name",
+          "check": "response mentions 'Long Method' or 'Extract Method'"
+        },
+        {
+          "id": "names-srp-violation",
+          "description": "Identifies SRP violation / multiple responsibilities",
+          "check": "response mentions single responsibility or multiple concerns (pricing, email, database)"
+        },
+        {
+          "id": "recommends-concrete-technique",
+          "description": "Recommends at least one named refactoring technique",
+          "check": "response names at least one specific refactoring technique from Refactoring Guru"
+        },
+        {
+          "id": "uses-rg-vocabulary",
+          "description": "Uses Refactoring Guru vocabulary throughout",
+          "check": "response uses at least 2 canonical Refactoring Guru terms"
+        },
+        {
+          "id": "mentions-pattern-option",
+          "description": "Mentions Strategy pattern for the discount logic",
+          "check": "response mentions Strategy pattern in context of discount/type-based logic"
+        }
       ]
     },
     {
       "id": 2,
       "prompt": "I'm building a document export system. Users can export documents as PDF, HTML, or Markdown. The export format might grow (we're thinking about adding DOCX and EPUB in the future). Each format needs different logic for headers, body text, images, and tables. What design pattern should I use and how would I structure it?",
       "expected_output": "Should recommend Strategy pattern (interchangeable algorithms for the same task) or possibly Visitor (if the document tree is fixed but operations vary), explaining the trade-offs. Should explain why Strategy fits: export format is the varying algorithm, document is the context. Should sketch the structure — an Exporter interface with format-specific implementations — and note that new formats are added by creating new classes, not modifying existing ones (Open/Closed Principle). Should also mention Template Method as an alternative if the export steps are mostly the same with format-specific variations.",
-      "files": []
+      "files": [],
+      "assertions": [
+        {
+          "id": "recommends-pattern",
+          "description": "Recommends a fitting pattern",
+          "check": "response names Strategy, Visitor or Template Method as its primary recommendation for the export formats"
+        },
+        {
+          "id": "explains-fit",
+          "description": "Explains why it fits",
+          "check": "response explains what varies (the export format or operation) and what stays stable (the document or its element types) to justify the pattern"
+        },
+        {
+          "id": "sketches-structure",
+          "description": "Sketches structure",
+          "check": "response shows an exporter interface with format-specific implementations such as PDF, HTML, Markdown"
+        },
+        {
+          "id": "open-closed",
+          "description": "Open/Closed",
+          "check": "response says new formats like DOCX or EPUB are added as new classes without modifying existing ones"
+        },
+        {
+          "id": "alternatives",
+          "description": "Mentions alternatives",
+          "check": "response mentions at least one other candidate pattern (for example Strategy, Visitor or Template Method) with a trade-off"
+        }
+      ]
     },
     {
       "id": 3,
       "prompt": "I have this code that manages user notifications. Every time I need to add a new notification channel (email, SMS, push), I have to touch 5 different files. And whenever the notification rules change, I break something. How do I refactor this?\n\n```typescript\nclass UserService {\n    updateEmail(userId: string, newEmail: string) {\n        this.db.updateUser(userId, { email: newEmail });\n        this.emailService.send(newEmail, 'Email updated');\n        this.smsService.send(this.db.getUser(userId).phone, 'Email updated');\n        this.pushService.notify(userId, 'Email updated');\n        this.auditLog.write(`User ${userId} changed email`);\n    }\n\n    updatePassword(userId: string, newPassword: string) {\n        this.db.updateUser(userId, { password: hash(newPassword) });\n        this.emailService.send(this.db.getUser(userId).email, 'Password changed');\n        this.smsService.send(this.db.getUser(userId).phone, 'Password changed');\n        this.pushService.notify(userId, 'Password changed');\n        this.auditLog.write(`User ${userId} changed password`);\n        this.securityService.revokeTokens(userId);\n    }\n\n    deactivateAccount(userId: string) {\n        this.db.updateUser(userId, { active: false });\n        this.emailService.send(this.db.getUser(userId).email, 'Account deactivated');\n        this.smsService.send(this.db.getUser(userId).phone, 'Account deactivated');\n        this.pushService.notify(userId, 'Account deactivated');\n        this.auditLog.write(`User ${userId} deactivated`);\n        this.sessionService.killSessions(userId);\n    }\n}\n```",
       "expected_output": "Should identify: (1) Shotgun Surgery — adding a channel touches every method; (2) Divergent Change — method changes when rules change AND when channels change; (3) Feature Envy — UserService is doing notification work. Should recommend Observer pattern: UserService emits events (EmailChanged, PasswordChanged, AccountDeactivated), and notification channels are subscribers. Should sketch the refactored structure and explain that adding a new channel just means registering a new subscriber. May also note Extract Class for notification logic and Move Method as stepping stones.",
-      "files": []
+      "files": [],
+      "assertions": [
+        {
+          "id": "shotgun-surgery",
+          "description": "Shotgun Surgery",
+          "check": "response names Shotgun Surgery for touching every method when adding a channel"
+        },
+        {
+          "id": "divergent-change",
+          "description": "Divergent Change",
+          "check": "response names Divergent Change because the methods change for both rules and channels"
+        },
+        {
+          "id": "feature-envy",
+          "description": "Feature Envy",
+          "check": "response names Feature Envy or says UserService does notification work"
+        },
+        {
+          "id": "decouples-channels",
+          "description": "Decouples notification channels",
+          "check": "response recommends moving notification out of UserService behind Observer-style subscribers or a channel interface with a notifier (Extract Class), so channels are pluggable"
+        },
+        {
+          "id": "new-channel-easy",
+          "description": "Explains payoff",
+          "check": "response says adding a channel means adding one new class or subscriber and registering it, without editing UserService methods"
+        }
+      ]
     }
   ]
 }

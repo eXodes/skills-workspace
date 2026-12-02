@@ -386,19 +386,23 @@
     "assertions": [
       {
         "id": "uses_hsl_colors",
-        "description": "Output uses hsl() color notation instead of raw hex values"
+        "description": "Output uses hsl() color notation instead of raw hex values",
+        "check": "the CSS shown or saved in the response uses hsl() colors and no raw hex values for the main palette"
       },
       {
         "id": "muted_text_uses_color_not_opacity",
-        "description": "Helper/muted text uses a lighter color value rather than opacity hack"
+        "description": "Helper/muted text uses a lighter color value rather than opacity hack",
+        "check": "muted or helper text is given a lighter color value and the response does not use opacity to fade text"
       },
       {
         "id": "font_weight_hierarchy",
-        "description": "At least 2 distinct font-weight values are used"
+        "description": "At least 2 distinct font-weight values are used",
+        "check": "the CSS uses at least 2 distinct font-weight values, such as 400 and 600 or higher"
       },
       {
         "id": "input_has_softer_border",
-        "description": "Input borders are no longer '2px solid #000000' \u2014 softer treatment applied"
+        "description": "Input borders are no longer '2px solid #000000' \u2014 softer treatment applied",
+        "check": "the input border is no longer 2px solid #000000, and uses a lighter or thinner treatment"
       }
     ]
   },
@@ -412,19 +416,23 @@
     "assertions": [
       {
         "id": "uses_hsl_colors",
-        "description": "Output uses hsl() color notation"
+        "description": "Output uses hsl() color notation",
+        "check": "the CSS shown or saved in the response uses hsl() colors and no raw hex values for the main palette"
       },
       {
         "id": "removes_rainbow_gradient",
-        "description": "The multi-color rainbow gradient background is removed"
+        "description": "The multi-color rainbow gradient background is removed",
+        "check": "the multi-color rainbow gradient background is not present in the output CSS"
       },
       {
         "id": "font_size_hierarchy",
-        "description": "At least 3 distinct font-size values for card hierarchy"
+        "description": "At least 3 distinct font-size values for card hierarchy",
+        "check": "the CSS uses at least 3 distinct font-size values"
       },
       {
         "id": "muted_text_uses_color_not_opacity",
-        "description": "Muted/secondary text uses a lighter color, not opacity hack"
+        "description": "Muted/secondary text uses a lighter color, not opacity hack",
+        "check": "muted or helper text is given a lighter color value and the response does not use opacity to fade text"
       }
     ]
   },
@@ -438,19 +446,23 @@
     "assertions": [
       {
         "id": "uses_hsl_colors",
-        "description": "Output uses hsl() color notation"
+        "description": "Output uses hsl() color notation",
+        "check": "the CSS shown or saved in the response uses hsl() colors and no raw hex values for the main palette"
       },
       {
         "id": "proper_line_height",
-        "description": "Body text has line-height of at least 1.5"
+        "description": "Body text has line-height of at least 1.5",
+        "check": "body text has line-height of 1.5 or more"
       },
       {
         "id": "font_size_hierarchy",
-        "description": "At least 3 distinct font-size values for heading/subheading/body hierarchy"
+        "description": "At least 3 distinct font-size values for heading/subheading/body hierarchy",
+        "check": "the CSS uses at least 3 distinct font-size values"
       },
       {
         "id": "max_width_reading_constraint",
-        "description": "Article has a max-width constraint (\u226465ch or \u2264720px) for readable line lengths"
+        "description": "Article has a max-width constraint (\u226465ch or \u2264720px) for readable line lengths",
+        "check": "the article has a max-width of 65ch or less, or 720px or less"
       }
     ]
   },
@@ -464,19 +476,23 @@
     "assertions": [
       {
         "id": "uses_hsl_colors",
-        "description": "Output uses hsl() color notation"
+        "description": "Output uses hsl() color notation",
+        "check": "the CSS shown or saved in the response uses hsl() colors and no raw hex values for the main palette"
       },
       {
         "id": "primary_button_has_filled_background",
-        "description": "At least one button has a solid filled background as a clear primary CTA"
+        "description": "At least one button has a solid filled background as a clear primary CTA",
+        "check": "at least one button has a solid filled background color as the primary action"
       },
       {
         "id": "muted_text_uses_color_not_opacity",
-        "description": "Supporting text uses a lighter color, not opacity hack"
+        "description": "Supporting text uses a lighter color, not opacity hack",
+        "check": "muted or helper text is given a lighter color value and the response does not use opacity to fade text"
       },
       {
         "id": "font_weight_hierarchy",
-        "description": "At least 2 distinct font-weight values for headings vs body"
+        "description": "At least 2 distinct font-weight values for headings vs body",
+        "check": "the CSS uses at least 2 distinct font-weight values, such as 400 and 600 or higher"
       }
     ]
   },
@@ -490,19 +506,23 @@
     "assertions": [
       {
         "id": "uses_hsl_colors",
-        "description": "Output uses hsl() color notation"
+        "description": "Output uses hsl() color notation",
+        "check": "the CSS shown or saved in the response uses hsl() colors and no raw hex values for the main palette"
       },
       {
         "id": "uses_box_shadow",
-        "description": "Card uses box-shadow for elevation instead of relying purely on borders"
+        "description": "Card uses box-shadow for elevation instead of relying purely on borders",
+        "check": "the card uses box-shadow for elevation"
       },
       {
         "id": "muted_text_uses_color_not_opacity",
-        "description": "Muted text uses a lighter color, not opacity hack"
+        "description": "Muted text uses a lighter color, not opacity hack",
+        "check": "muted or helper text is given a lighter color value and the response does not use opacity to fade text"
       },
       {
         "id": "fewer_border_declarations",
-        "description": "Output has fewer border declarations than input (reduced from 8+)"
+        "description": "Output has fewer border declarations than input (reduced from 8+)",
+        "check": "the output has fewer border declarations than the input, which had 8 or more"
       }
     ]
   },
@@ -516,19 +536,23 @@
     "assertions": [
       {
         "id": "uses_hsl_colors",
-        "description": "Output uses hsl() color notation"
+        "description": "Output uses hsl() color notation",
+        "check": "the CSS shown or saved in the response uses hsl() colors and no raw hex values for the main palette"
       },
       {
         "id": "removes_pure_saturated_primaries",
-        "description": "Pure saturated primaries (#0000FF, #FF0000, #00FF00, #FFFF00, #00FFFF) are replaced"
+        "description": "Pure saturated primaries (#0000FF, #FF0000, #00FF00, #FFFF00, #00FFFF) are replaced",
+        "check": "#0000FF, #FF0000, #00FF00, #FFFF00 and #00FFFF are not present in the output"
       },
       {
         "id": "uses_css_variables",
-        "description": "Colors are defined as CSS custom properties (--variable-name)"
+        "description": "Colors are defined as CSS custom properties (--variable-name)",
+        "check": "colors are defined as CSS custom properties like --color-primary and referenced with var()"
       },
       {
         "id": "tinted_backgrounds_for_alerts",
-        "description": "Alert backgrounds use light tinted versions of semantic colors"
+        "description": "Alert backgrounds use light tinted versions of semantic colors",
+        "check": "alert backgrounds use light tinted versions of the semantic color"
       }
     ]
   },
@@ -542,19 +566,23 @@
     "assertions": [
       {
         "id": "uses_hsl_colors",
-        "description": "Output uses hsl() color notation"
+        "description": "Output uses hsl() color notation",
+        "check": "the CSS shown or saved in the response uses hsl() colors and no raw hex values for the main palette"
       },
       {
         "id": "logo_has_visual_weight",
-        "description": "Logo/brand has stronger visual presence \u2014 font-weight \u2265600 or larger font-size"
+        "description": "Logo/brand has stronger visual presence \u2014 font-weight \u2265600 or larger font-size",
+        "check": "the logo has font-weight 600 or more, or a larger font-size than nav items"
       },
       {
         "id": "active_state_font_weight",
-        "description": "Active nav item has a different font-weight from inactive items"
+        "description": "Active nav item has a different font-weight from inactive items",
+        "check": "the active nav item has a different font-weight from inactive items"
       },
       {
         "id": "removes_heavy_bottom_border",
-        "description": "The '3px solid black' bottom border is replaced with a subtle separator"
+        "description": "The '3px solid black' bottom border is replaced with a subtle separator",
+        "check": "the 3px solid black bottom border is replaced with a subtle separator or shadow"
       }
     ]
   }
