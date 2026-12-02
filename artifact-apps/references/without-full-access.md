@@ -15,4 +15,4 @@ Nothing bypasses the full-access check. These substitutes cover part of the job,
 | `os.info()` cpus / memory | `navigator.hardwareConcurrency`, `navigator.deviceMemory` | Rounded memory; no hostname, user, home or uptime |
 | `fs.rm`, `shell.trashItem`, `pty` | None | Deliberately unavailable |
 
-The app permissions (`notifications`, `shortcuts`, `overlay`, `menu-bar`) are not restricted to the owner's organization, so a tray todo app with hotkeys can be shared beyond it.
+The app permissions (`notifications`, `shortcuts`, `overlay`, `menu-bar`) have no authorship check, so anyone can install and allow them: a tray todo app with hotkeys can be shared with anyone.

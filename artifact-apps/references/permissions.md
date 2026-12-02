@@ -13,7 +13,15 @@ Listed in the manifest tag, asked on first use.
 | `menu-bar` | Menu bar item (Mac), system tray icon (Windows) | `tray.set` | Needs `icon` or `title`; Windows draws no title. Gone on reload |
 | `full-access` | Full access to this computer | `fs`, `childProcess`, `pty`, `shell`, `os.info()` and its per-field getters | Warns before Allow. Usually grants the other four without a dialog, but check each state |
 
-Full access can be allowed only on an artifact of the person's own organization that no outsider has written in (on personal plans, only the owner), or one written only by an Anthropic-approved owner. Otherwise the dialog has no Allow and the state reads `"unavailable"`.
+Full access can be allowed only when everyone who wrote the artifact is inside the installer's organization:
+
+- **Free, Pro, Max, Ultra:** "outside your organization" means any user other than you, so only the author.
+- **Team:** off until an admin enables it; then artifacts written within the org.
+- **Enterprise:** the whole feature is off until an owner turns it on (Organization settings > Artifacts).
+- **Never:** author can't be confirmed, or Claude for Teachers / K-12 organizations.
+- **Exception:** an artifact written only by an Anthropic-approved owner.
+
+Otherwise the dialog has no Allow and the state reads `"unavailable"`.
 
 ## States
 
