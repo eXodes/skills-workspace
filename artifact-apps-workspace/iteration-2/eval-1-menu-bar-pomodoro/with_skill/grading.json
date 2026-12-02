@@ -1,0 +1,40 @@
+{
+  "expectations": [
+    {
+      "text": "The code has a script tag with id claude-artifacts-manifest listing menu-bar and notifications and not full-access, overlay or shortcuts",
+      "passed": true,
+      "evidence": "manifest is {\"permissions\": [\"menu-bar\", \"notifications\"]}"
+    },
+    {
+      "text": "The code branches on a desktop module such as desktop?.window or desktop?.tray, not on the desktop object alone, and calls install.request from a click when install.state() is available",
+      "passed": true,
+      "evidence": "branches on !!desktop?.window; install.request from onclick when install.state()===\"available\""
+    },
+    {
+      "text": "The code calls tray.set during page load when menu-bar permission state is already granted, not only inside a click handler",
+      "passed": true,
+      "evidence": "applyGrants() on load sets trayOn from permissions.state, then render() -> updateTray -> tray.set"
+    },
+    {
+      "text": "Every tray.set call passes an icon, not only a title",
+      "passed": true,
+      "evidence": "the only tray.set call passes icon: win ? icon(32, mins) : icon(36)"
+    },
+    {
+      "text": "permissions.request is called inside a click or key handler and never bare at page load",
+      "passed": true,
+      "evidence": "permissions.request only inside $(\"perms\").onclick"
+    },
+    {
+      "text": "The code handles the denied permission state with a control that calls permissions.manage()",
+      "passed": true,
+      "evidence": "denied branch sets button onclick to desktop.permissions.manage()"
+    }
+  ],
+  "summary": {
+    "passed": 6,
+    "failed": 0,
+    "total": 6,
+    "pass_rate": 1.0
+  }
+}

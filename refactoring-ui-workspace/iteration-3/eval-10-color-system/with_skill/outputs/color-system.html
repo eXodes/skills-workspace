@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SaaS Dashboard Color System</title>
+<style>
+:root {
+  /* Palettes: 10 steps each, HSL. Saturation rises on light tints and eases on dark shades. */
+  --blue-50: hsl(214 100% 97%);
+  --blue-100: hsl(214 95% 93%);
+  --blue-200: hsl(213 97% 87%);
+  --blue-300: hsl(212 96% 78%);
+  --blue-400: hsl(213 94% 68%);
+  --blue-500: hsl(217 91% 60%);
+  --blue-600: hsl(221 83% 53%);
+  --blue-700: hsl(224 76% 48%);
+  --blue-800: hsl(226 71% 40%);
+  --blue-900: hsl(224 64% 33%);
+
+  --grey-50: hsl(210 20% 98%);
+  --grey-100: hsl(220 14% 96%);
+  --grey-200: hsl(220 13% 91%);
+  --grey-300: hsl(216 12% 84%);
+  --grey-400: hsl(218 11% 65%);
+  --grey-500: hsl(220 9% 46%);
+  --grey-600: hsl(215 14% 34%);
+  --grey-700: hsl(217 19% 27%);
+  --grey-800: hsl(215 28% 17%);
+  --grey-900: hsl(221 39% 11%);
+
+  --success-50: hsl(138 76% 97%);
+  --success-100: hsl(141 84% 93%);
+  --success-200: hsl(141 79% 85%);
+  --success-300: hsl(142 77% 73%);
+  --success-400: hsl(142 69% 58%);
+  --success-500: hsl(142 71% 45%);
+  --success-600: hsl(142 76% 36%);
+  --success-700: hsl(142 72% 29%);
+  --success-800: hsl(143 64% 24%);
+  --success-900: hsl(144 61% 20%);
+
+  --warning-50: hsl(48 100% 96%);
+  --warning-100: hsl(48 96% 89%);
+  --warning-200: hsl(48 97% 77%);
+  --warning-300: hsl(46 97% 65%);
+  --warning-400: hsl(43 96% 56%);
+  --warning-500: hsl(38 92% 50%);
+  --warning-600: hsl(32 95% 44%);
+  --warning-700: hsl(26 90% 37%);
+  --warning-800: hsl(23 83% 31%);
+  --warning-900: hsl(22 78% 26%);
+
+  --danger-50: hsl(0 86% 97%);
+  --danger-100: hsl(0 93% 94%);
+  --danger-200: hsl(0 96% 89%);
+  --danger-300: hsl(0 94% 82%);
+  --danger-400: hsl(0 91% 71%);
+  --danger-500: hsl(0 84% 60%);
+  --danger-600: hsl(0 72% 51%);
+  --danger-700: hsl(0 74% 42%);
+  --danger-800: hsl(0 70% 35%);
+  --danger-900: hsl(0 63% 31%);
+
+  --info-50: hsl(204 100% 97%);
+  --info-100: hsl(204 94% 94%);
+  --info-200: hsl(201 94% 86%);
+  --info-300: hsl(199 95% 74%);
+  --info-400: hsl(198 93% 60%);
+  --info-500: hsl(199 89% 48%);
+  --info-600: hsl(200 98% 39%);
+  --info-700: hsl(201 96% 32%);
+  --info-800: hsl(201 90% 27%);
+  --info-900: hsl(202 80% 24%);
+
+  /* Semantic roles: use these in components, not the raw steps */
+  --color-bg: var(--grey-50);
+  --color-surface: #fff;
+  --color-border: var(--grey-200);
+  --color-border-strong: var(--grey-300);
+  --color-text: var(--grey-900);
+  --color-text-secondary: var(--grey-600);
+  --color-text-tertiary: var(--grey-500);
+  --color-primary: var(--blue-600);
+  --color-primary-hover: var(--blue-700);
+  --color-primary-active: var(--blue-800);
+  --color-primary-subtle: var(--blue-50);
+  --color-primary-text: var(--blue-700);
+  --color-focus-ring: var(--blue-300);
+  --color-success-bg: var(--success-100); --color-success-text: var(--success-800); --color-success: var(--success-600);
+  --color-warning-bg: var(--warning-100); --color-warning-text: var(--warning-800); --color-warning: var(--warning-500);
+  --color-danger-bg: var(--danger-100);   --color-danger-text: var(--danger-800);   --color-danger: var(--danger-600);
+  --color-info-bg: var(--info-100);       --color-info-text: var(--info-800);       --color-info: var(--info-600);
+}
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--color-bg); color: var(--color-text); font: 16px/1.5 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; padding: 48px 24px; }
+main { max-width: 72rem; margin: 0 auto; display: grid; gap: 48px; }
+h1 { font-size: 30px; line-height: 1.2; }
+.lede { margin-top: 8px; color: var(--color-text-secondary); max-width: 65ch; }
+h2 { font-size: 18px; margin-bottom: 12px; }
+.row { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; }
+.sw { border-radius: 8px; padding: 12px; min-height: 112px; display: flex; flex-direction: column; gap: 2px; font-size: 12px; box-shadow: inset 0 0 0 1px rgb(0 0 0 / .06); }
+.sw b { font-size: 14px; }
+.sw span { opacity: .85; }
+table { width: 100%; border-collapse: collapse; background: var(--color-surface); border-radius: 12px; overflow: hidden; box-shadow: 0 1px 3px rgb(17 24 39 / .1); font-size: 14px; }
+th { text-align: left; color: var(--color-text-secondary); font-weight: 500; background: var(--grey-100); }
+th, td { padding: 12px 16px; border-bottom: 1px solid var(--color-border); }
+tr:last-child td { border-bottom: 0; }
+.chip { display: inline-block; padding: 2px 10px; border-radius: 6px; font-weight: 600; }
+code { font-size: 13px; color: var(--color-text-secondary); }
+.demo { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 12px; padding: 24px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.btn { font: inherit; font-weight: 600; height: 40px; padding: 0 16px; border-radius: 8px; border: 0; background: var(--color-primary); color: #fff; cursor: pointer; }
+.btn:hover { background: var(--color-primary-hover); }
+.btn:active { background: var(--color-primary-active); }
+.btn:focus-visible { outline: 0; box-shadow: 0 0 0 3px var(--color-focus-ring); }
+.btn.secondary { background: var(--color-surface); color: var(--color-primary-text); box-shadow: inset 0 0 0 1px var(--color-border-strong); }
+.btn.secondary:hover { background: var(--color-primary-subtle); }
+.badge { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border-radius: 999px; font-size: 14px; font-weight: 600; }
+.badge::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.badge.success { background: var(--color-success-bg); color: var(--color-success-text); }
+.badge.warning { background: var(--color-warning-bg); color: var(--color-warning-text); }
+.badge.danger { background: var(--color-danger-bg); color: var(--color-danger-text); }
+.badge.info { background: var(--color-info-bg); color: var(--color-info-text); }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>SaaS Dashboard Color System</h1>
+    <p class="lede">Blue primary, cool greys, and four semantic colors. Each has ten steps (50 to 900). Components use the semantic <code>--color-*</code> roles. The steps are the source of truth.</p>
+  </header>
+  <section><h2>Blue</h2><div class="row"><div class="sw" style="background:var(--blue-50);color:var(--grey-900)"><b>50</b><span>hsl(214 100% 97%)</span><span>#f0f6ff</span><span>1.1:1 on white</span></div><div class="sw" style="background:var(--blue-100);color:var(--grey-900)"><b>100</b><span>hsl(214 95% 93%)</span><span>#dcebfe</span><span>1.2:1 on white</span></div><div class="sw" style="background:var(--blue-200);color:var(--grey-900)"><b>200</b><span>hsl(213 97% 87%)</span><span>#bedbfe</span><span>1.4:1 on white</span></div><div class="sw" style="background:var(--blue-300);color:var(--grey-900)"><b>300</b><span>hsl(212 96% 78%)</span><span>#91c3fd</span><span>1.8:1 on white</span></div><div class="sw" style="background:var(--blue-400);color:var(--grey-900)"><b>400</b><span>hsl(213 94% 68%)</span><span>#61a6fa</span><span>2.5:1 on white</span></div><div class="sw" style="background:var(--blue-500);color:var(--grey-900)"><b>500</b><span>hsl(217 91% 60%)</span><span>#3c83f6</span><span>3.6:1 on white</span></div><div class="sw" style="background:var(--blue-600);color:#fff"><b>600</b><span>hsl(221 83% 53%)</span><span>#2463eb</span><span>5.2:1 on white</span></div><div class="sw" style="background:var(--blue-700);color:#fff"><b>700</b><span>hsl(224 76% 48%)</span><span>#1d4fd7</span><span>6.7:1 on white</span></div><div class="sw" style="background:var(--blue-800);color:#fff"><b>800</b><span>hsl(226 71% 40%)</span><span>#1e3fae</span><span>8.8:1 on white</span></div><div class="sw" style="background:var(--blue-900);color:#fff"><b>900</b><span>hsl(224 64% 33%)</span><span>#1e3b8a</span><span>10.2:1 on white</span></div></div></section><section><h2>Grey</h2><div class="row"><div class="sw" style="background:var(--grey-50);color:var(--grey-900)"><b>50</b><span>hsl(210 20% 98%)</span><span>#f9fafb</span><span>1.0:1 on white</span></div><div class="sw" style="background:var(--grey-100);color:var(--grey-900)"><b>100</b><span>hsl(220 14% 96%)</span><span>#f3f4f6</span><span>1.1:1 on white</span></div><div class="sw" style="background:var(--grey-200);color:var(--grey-900)"><b>200</b><span>hsl(220 13% 91%)</span><span>#e5e7eb</span><span>1.2:1 on white</span></div><div class="sw" style="background:var(--grey-300);color:var(--grey-900)"><b>300</b><span>hsl(216 12% 84%)</span><span>#d1d5db</span><span>1.5:1 on white</span></div><div class="sw" style="background:var(--grey-400);color:var(--grey-900)"><b>400</b><span>hsl(218 11% 65%)</span><span>#9ca3b0</span><span>2.5:1 on white</span></div><div class="sw" style="background:var(--grey-500);color:#fff"><b>500</b><span>hsl(220 9% 46%)</span><span>#6b7280</span><span>4.8:1 on white</span></div><div class="sw" style="background:var(--grey-600);color:#fff"><b>600</b><span>hsl(215 14% 34%)</span><span>#4b5563</span><span>7.6:1 on white</span></div><div class="sw" style="background:var(--grey-700);color:#fff"><b>700</b><span>hsl(217 19% 27%)</span><span>#384252</span><span>10.2:1 on white</span></div><div class="sw" style="background:var(--grey-800);color:#fff"><b>800</b><span>hsl(215 28% 17%)</span><span>#1f2937</span><span>14.6:1 on white</span></div><div class="sw" style="background:var(--grey-900);color:#fff"><b>900</b><span>hsl(221 39% 11%)</span><span>#111827</span><span>17.7:1 on white</span></div></div></section><section><h2>Success</h2><div class="row"><div class="sw" style="background:var(--success-50);color:var(--grey-900)"><b>50</b><span>hsl(138 76% 97%)</span><span>#f2fdf5</span><span>1.0:1 on white</span></div><div class="sw" style="background:var(--success-100);color:var(--grey-900)"><b>100</b><span>hsl(141 84% 93%)</span><span>#defce9</span><span>1.1:1 on white</span></div><div class="sw" style="background:var(--success-200);color:var(--grey-900)"><b>200</b><span>hsl(141 79% 85%)</span><span>#bbf7d0</span><span>1.2:1 on white</span></div><div class="sw" style="background:var(--success-300);color:var(--grey-900)"><b>300</b><span>hsl(142 77% 73%)</span><span>#85efac</span><span>1.4:1 on white</span></div><div class="sw" style="background:var(--success-400);color:var(--grey-900)"><b>400</b><span>hsl(142 69% 58%)</span><span>#4ade80</span><span>1.7:1 on white</span></div><div class="sw" style="background:var(--success-500);color:var(--grey-900)"><b>500</b><span>hsl(142 71% 45%)</span><span>#21c45d</span><span>2.3:1 on white</span></div><div class="sw" style="background:var(--success-600);color:var(--grey-900)"><b>600</b><span>hsl(142 76% 36%)</span><span>#16a249</span><span>3.3:1 on white</span></div><div class="sw" style="background:var(--success-700);color:#fff"><b>700</b><span>hsl(142 72% 29%)</span><span>#157f3c</span><span>5.1:1 on white</span></div><div class="sw" style="background:var(--success-800);color:#fff"><b>800</b><span>hsl(143 64% 24%)</span><span>#166434</span><span>7.2:1 on white</span></div><div class="sw" style="background:var(--success-900);color:#fff"><b>900</b><span>hsl(144 61% 20%)</span><span>#14522d</span><span>9.2:1 on white</span></div></div></section><section><h2>Warning</h2><div class="row"><div class="sw" style="background:var(--warning-50);color:var(--grey-900)"><b>50</b><span>hsl(48 100% 96%)</span><span>#fffbeb</span><span>1.0:1 on white</span></div><div class="sw" style="background:var(--warning-100);color:var(--grey-900)"><b>100</b><span>hsl(48 96% 89%)</span><span>#fef3c8</span><span>1.1:1 on white</span></div><div class="sw" style="background:var(--warning-200);color:var(--grey-900)"><b>200</b><span>hsl(48 97% 77%)</span><span>#fde68b</span><span>1.2:1 on white</span></div><div class="sw" style="background:var(--warning-300);color:var(--grey-900)"><b>300</b><span>hsl(46 97% 65%)</span><span>#fcd44f</span><span>1.4:1 on white</span></div><div class="sw" style="background:var(--warning-400);color:var(--grey-900)"><b>400</b><span>hsl(43 96% 56%)</span><span>#fbbd23</span><span>1.7:1 on white</span></div><div class="sw" style="background:var(--warning-500);color:var(--grey-900)"><b>500</b><span>hsl(38 92% 50%)</span><span>#f59f0a</span><span>2.1:1 on white</span></div><div class="sw" style="background:var(--warning-600);color:var(--grey-900)"><b>600</b><span>hsl(32 95% 44%)</span><span>#db7706</span><span>3.2:1 on white</span></div><div class="sw" style="background:var(--warning-700);color:#fff"><b>700</b><span>hsl(26 90% 37%)</span><span>#b35309</span><span>5.0:1 on white</span></div><div class="sw" style="background:var(--warning-800);color:#fff"><b>800</b><span>hsl(23 83% 31%)</span><span>#91400d</span><span>7.2:1 on white</span></div><div class="sw" style="background:var(--warning-900);color:#fff"><b>900</b><span>hsl(22 78% 26%)</span><span>#76350f</span><span>9.2:1 on white</span></div></div></section><section><h2>Danger</h2><div class="row"><div class="sw" style="background:var(--danger-50);color:var(--grey-900)"><b>50</b><span>hsl(0 86% 97%)</span><span>#fef1f1</span><span>1.1:1 on white</span></div><div class="sw" style="background:var(--danger-100);color:var(--grey-900)"><b>100</b><span>hsl(0 93% 94%)</span><span>#fee1e1</span><span>1.2:1 on white</span></div><div class="sw" style="background:var(--danger-200);color:var(--grey-900)"><b>200</b><span>hsl(0 96% 89%)</span><span>#fec8c8</span><span>1.5:1 on white</span></div><div class="sw" style="background:var(--danger-300);color:var(--grey-900)"><b>300</b><span>hsl(0 94% 82%)</span><span>#fca6a6</span><span>1.9:1 on white</span></div><div class="sw" style="background:var(--danger-400);color:var(--grey-900)"><b>400</b><span>hsl(0 91% 71%)</span><span>#f87272</span><span>2.7:1 on white</span></div><div class="sw" style="background:var(--danger-500);color:var(--grey-900)"><b>500</b><span>hsl(0 84% 60%)</span><span>#ef4343</span><span>3.8:1 on white</span></div><div class="sw" style="background:var(--danger-600);color:#fff"><b>600</b><span>hsl(0 72% 51%)</span><span>#dc2828</span><span>4.8:1 on white</span></div><div class="sw" style="background:var(--danger-700);color:#fff"><b>700</b><span>hsl(0 74% 42%)</span><span>#ba1c1c</span><span>6.4:1 on white</span></div><div class="sw" style="background:var(--danger-800);color:#fff"><b>800</b><span>hsl(0 70% 35%)</span><span>#981b1b</span><span>8.4:1 on white</span></div><div class="sw" style="background:var(--danger-900);color:#fff"><b>900</b><span>hsl(0 63% 31%)</span><span>#811d1d</span><span>9.9:1 on white</span></div></div></section><section><h2>Info</h2><div class="row"><div class="sw" style="background:var(--info-50);color:var(--grey-900)"><b>50</b><span>hsl(204 100% 97%)</span><span>#f0f9ff</span><span>1.1:1 on white</span></div><div class="sw" style="background:var(--info-100);color:var(--grey-900)"><b>100</b><span>hsl(204 94% 94%)</span><span>#e1f3fe</span><span>1.1:1 on white</span></div><div class="sw" style="background:var(--info-200);color:var(--grey-900)"><b>200</b><span>hsl(201 94% 86%)</span><span>#bae5fd</span><span>1.3:1 on white</span></div><div class="sw" style="background:var(--info-300);color:var(--grey-900)"><b>300</b><span>hsl(199 95% 74%)</span><span>#7ed4fc</span><span>1.7:1 on white</span></div><div class="sw" style="background:var(--info-400);color:var(--grey-900)"><b>400</b><span>hsl(198 93% 60%)</span><span>#3abff8</span><span>2.1:1 on white</span></div><div class="sw" style="background:var(--info-500);color:var(--grey-900)"><b>500</b><span>hsl(199 89% 48%)</span><span>#0da2e7</span><span>2.9:1 on white</span></div><div class="sw" style="background:var(--info-600);color:var(--grey-900)"><b>600</b><span>hsl(200 98% 39%)</span><span>#0284c5</span><span>4.1:1 on white</span></div><div class="sw" style="background:var(--info-700);color:#fff"><b>700</b><span>hsl(201 96% 32%)</span><span>#0369a0</span><span>5.9:1 on white</span></div><div class="sw" style="background:var(--info-800);color:#fff"><b>800</b><span>hsl(201 90% 27%)</span><span>#075783</span><span>7.7:1 on white</span></div><div class="sw" style="background:var(--info-900);color:#fff"><b>900</b><span>hsl(202 80% 24%)</span><span>#0c4a6e</span><span>9.4:1 on white</span></div></div></section>
+  <section><h2>In use</h2><div class="demo">
+    <button class="btn">Primary action</button><button class="btn secondary">Secondary</button>
+    <span class="badge success">Paid</span><span class="badge warning">Pending</span><span class="badge danger">Failed</span><span class="badge info">Draft</span>
+  </div></section>
+  <section><h2>Checked contrast pairs</h2>
+    <table><thead><tr><th></th><th>Use</th><th>Pair</th><th>Ratio</th><th>WCAG</th></tr></thead><tbody>
+<tr><td><span class="chip" style="background:var(--grey-50);color:var(--grey-900)">Aa</span></td><td>Primary text</td><td><code>grey-900</code> on <code>grey-50</code></td><td>17.0:1</td><td>AAA</td></tr>
+<tr><td><span class="chip" style="background:var(--grey-50);color:var(--grey-600)">Aa</span></td><td>Secondary text</td><td><code>grey-600</code> on <code>grey-50</code></td><td>7.3:1</td><td>AAA</td></tr>
+<tr><td><span class="chip" style="background:var(--grey-50);color:var(--grey-500)">Aa</span></td><td>Tertiary text</td><td><code>grey-500</code> on <code>grey-50</code></td><td>4.6:1</td><td>AA</td></tr>
+<tr><td><span class="chip" style="background:var(--grey-50);color:var(--blue-700)">Aa</span></td><td>Link text</td><td><code>blue-700</code> on <code>grey-50</code></td><td>6.4:1</td><td>AA</td></tr>
+<tr><td><span class="chip" style="background:var(--success-100);color:var(--success-800)">Aa</span></td><td>Success badge</td><td><code>success-800</code> on <code>success-100</code></td><td>6.6:1</td><td>AA</td></tr>
+<tr><td><span class="chip" style="background:var(--warning-100);color:var(--warning-800)">Aa</span></td><td>Warning badge</td><td><code>warning-800</code> on <code>warning-100</code></td><td>6.4:1</td><td>AA</td></tr>
+<tr><td><span class="chip" style="background:var(--danger-100);color:var(--danger-800)">Aa</span></td><td>Danger badge</td><td><code>danger-800</code> on <code>danger-100</code></td><td>6.8:1</td><td>AA</td></tr>
+<tr><td><span class="chip" style="background:var(--info-100);color:var(--info-800)">Aa</span></td><td>Info badge</td><td><code>info-800</code> on <code>info-100</code></td><td>6.8:1</td><td>AA</td></tr><tr><td><span class="chip" style="background:var(--blue-600);color:#fff">Aa</span></td><td>Text on primary button</td><td><code>white</code> on <code>blue-600</code></td><td>5.2:1</td><td>AA</td></tr>
+    </tbody></table>
+  </section>
+</main>
+</body>
+</html>

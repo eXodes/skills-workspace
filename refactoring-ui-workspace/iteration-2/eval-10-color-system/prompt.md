@@ -1,0 +1,1 @@
+Create a complete CSS color system using custom properties (CSS variables) for a SaaS dashboard with blue as the primary brand color. Include everything the app would need: primary shades, neutral greys, and semantic colors. Output a single self-contained HTML file that defines the variables and shows swatches.

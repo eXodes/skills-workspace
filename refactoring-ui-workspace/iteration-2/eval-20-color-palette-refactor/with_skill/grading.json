@@ -1,0 +1,30 @@
+{
+  "expectations": [
+    {
+      "text": "the CSS shown or saved in the response uses hsl() colors and no raw hex values for the main palette",
+      "passed": true,
+      "evidence": "Palette in :root is all hsl(); only #fff for surfaces remains (#fff for body bg and button text)"
+    },
+    {
+      "text": "#0000FF, #FF0000, #00FF00, #FFFF00 and #00FFFF are not present in the output",
+      "passed": true,
+      "evidence": "None of those hex values appear in CSS"
+    },
+    {
+      "text": "colors are defined as CSS custom properties like --color-primary and referenced with var()",
+      "passed": true,
+      "evidence": "--blue-*, --green-*, etc. defined in :root and used via var()"
+    },
+    {
+      "text": "alert backgrounds use light tinted versions of the semantic color",
+      "passed": true,
+      "evidence": "alerts use --blue-50, --green-50, --red-50"
+    }
+  ],
+  "summary": {
+    "passed": 4,
+    "failed": 0,
+    "total": 4,
+    "pass_rate": 1.0
+  }
+}

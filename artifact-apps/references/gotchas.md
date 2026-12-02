@@ -29,7 +29,7 @@
 | OS depth | No background services, login items, file associations | Web APIs | Native modules | Everything |
 | AI and integrations | Claude and connectors, no API keys, uses plan limits | Own keys | Own keys | Own keys |
 
-**Artifact app fits:** personal and team tools, utilities leaning on Claude or connectors, quick prototypes, menu bar monitors and file helpers inside an org.
+**Artifact app fits:** personal and team tools, utilities leaning on Claude or connectors, quick prototypes, menu bar monitors and file helpers for yourself or inside a Team/Enterprise org.
 
 **Choose something else for:** offline use, Linux, public distribution, background services or login items, full disk access for outsiders, products that must outlive a Claude account.
 
@@ -46,7 +46,7 @@ Docs, Slides and Sheets artifacts do not install.
 | Vitals | full-access, menu-bar, overlay | Performance monitor in tray |
 | Bonsai | overlay, menu-bar, full-access | Floating break reminder |
 | Debris | full-access | Space junk tracker, multi-file |
-| Tally | menu-bar, notifications, shortcuts | Todo app shareable beyond org |
+| Tally | menu-bar, notifications, shortcuts | Todo app anyone can install |
 | Alcove, Marrow | none | Apartment planner, body atlas |
 | Linnet | no manifest | Layered image editor |
 

@@ -1,0 +1,11 @@
+{
+  "eval_id": 1,
+  "eval_name": "standup-routing",
+  "prompt": "I need to write my standup update for the team. Been working on the user auth refactor for the past couple days and just finished a code review on the payments module. What should I cover?",
+  "assertions": [
+    "response structures the update as yesterday/today/blockers or similar time-based sections",
+    "response tells the user to include the auth refactor progress",
+    "response tells the user to include the payments module code review",
+    "response includes a blockers or help-needed section"
+  ]
+}

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Typography System</title>
+<style>
+  :root {
+    /* Type scale (ratio ~1.25). Use only these. */
+    --text-xs: 0.75rem;    /* 12px */
+    --text-sm: 0.875rem;   /* 14px */
+    --text-base: 1rem;     /* 16px */
+    --text-lg: 1.125rem;   /* 18px */
+    --text-xl: 1.25rem;    /* 20px */
+    --text-2xl: 1.5rem;    /* 24px */
+    --text-3xl: 1.875rem;  /* 30px */
+    --text-4xl: 2.25rem;   /* 36px */
+
+    --font-sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+    --weight-regular: 400;
+    --weight-medium: 500;
+    --weight-semibold: 600;
+    --weight-bold: 700;
+
+    --leading-tight: 1.2;
+    --leading-snug: 1.35;
+    --leading-normal: 1.6;
+
+    --measure: 65ch;
+
+    --text-primary: hsl(220, 26%, 12%);
+    --text-secondary: hsl(220, 12%, 36%);
+    --text-tertiary: hsl(220, 9%, 42%);
+    --link: hsl(224, 76%, 40%);
+    --bg: hsl(220, 25%, 98%);
+
+    --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-6: 24px; --space-8: 32px; --space-12: 48px; --space-16: 64px;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    padding: var(--space-16) var(--space-6);
+    background: var(--bg);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    line-height: var(--leading-normal);
+  }
+
+  .article { max-width: var(--measure); margin: 0 auto; }
+
+  /* Headings: tight line-height, tighter tracking at larger sizes */
+  h1, h2, h3 { margin: 0; color: var(--text-primary); }
+
+  h1 {
+    font-size: var(--text-4xl);
+    font-weight: var(--weight-bold);
+    line-height: var(--leading-tight);
+    letter-spacing: -0.02em;
+    margin-bottom: var(--space-4);
+  }
+
+  h2 {
+    font-size: var(--text-2xl);
+    font-weight: var(--weight-bold);
+    line-height: var(--leading-snug);
+    letter-spacing: -0.01em;
+    margin: var(--space-12) 0 var(--space-3);
+  }
+
+  h3 {
+    font-size: var(--text-xl);
+    font-weight: var(--weight-semibold);
+    line-height: var(--leading-snug);
+    margin: var(--space-8) 0 var(--space-2);
+  }
+
+  /* Body */
+  p { margin: 0 0 var(--space-4); max-width: var(--measure); }
+
+  .lead {
+    font-size: var(--text-lg);
+    line-height: 1.7;
+    color: var(--text-secondary);
+    margin-bottom: var(--space-6);
+  }
+
+  a { color: var(--link); text-underline-offset: 2px; }
+
+  /* Caption */
+  .caption {
+    font-size: var(--text-sm);
+    line-height: var(--leading-snug);
+    color: var(--text-tertiary);
+  }
+
+  /* Label (all caps gets letter-spacing) */
+  .label {
+    display: block;
+    margin-bottom: var(--space-3);
+    font-size: var(--text-xs);
+    font-weight: var(--weight-semibold);
+    line-height: var(--leading-snug);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-tertiary);
+  }
+
+  /* Demo only */
+  .meta { margin-bottom: var(--space-6); }
+  .spec {
+    margin-top: var(--space-16);
+    padding-top: var(--space-8);
+    border-top: 1px solid hsl(220, 16%, 90%);
+  }
+  .spec table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
+  .spec th, .spec td { padding: var(--space-2) var(--space-3) var(--space-2) 0; text-align: left; vertical-align: baseline; }
+  .spec th { font-size: var(--text-xs); font-weight: var(--weight-semibold); letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-tertiary); }
+  .spec tbody tr + tr td { border-top: 1px solid hsl(220, 16%, 93%); }
+  .spec td:last-child { color: var(--text-secondary); }
+  .spec code { font-size: var(--text-xs); }
+</style>
+</head>
+<body>
+  <article class="article">
+    <span class="label">Product guide</span>
+    <h1>Getting started with usage-based billing</h1>
+    <p class="caption meta">Updated March 4 &middot; 6 min read</p>
+
+    <p class="lead">Usage-based billing charges customers for what they actually consume. This guide walks through the setup, so your first invoice matches what your customers expect.</p>
+
+    <h2>Define what you measure</h2>
+    <p>Start with a single metric that maps to the value customers get, such as API calls, active seats, or gigabytes stored. Metrics that are easy to explain are easier to sell, and they produce fewer support tickets when the invoice arrives.</p>
+    <p>Keep the unit visible wherever the price appears. A customer who sees "$0.002" without knowing per what will assume the worst.</p>
+
+    <h3>Choose a billing interval</h3>
+    <p>Monthly intervals work for most teams. Choose shorter intervals only when individual usage spikes are large enough to create credit risk. Read more in the <a href="#">billing intervals reference</a>.</p>
+
+    <h3>Set sensible limits</h3>
+    <p>Soft limits notify customers before they are charged more. Hard limits stop usage entirely, so reserve them for free tiers.</p>
+    <p class="caption">Tip: send usage alerts at 50%, 80%, and 100% of the plan allowance.</p>
+
+    <h2>Test before you launch</h2>
+    <p>Run a full billing cycle in a sandbox with realistic usage. Compare each invoice line against your own records, and confirm that rounding behaves the way your pricing page says it does.</p>
+
+    <section class="spec" aria-label="Type scale">
+      <span class="label">Type scale reference</span>
+      <table>
+        <thead><tr><th>Role</th><th>Size</th><th>Weight</th><th>Line height</th></tr></thead>
+        <tbody>
+          <tr><td>h1</td><td>36px</td><td>700</td><td>1.2</td></tr>
+          <tr><td>h2</td><td>24px</td><td>700</td><td>1.35</td></tr>
+          <tr><td>h3</td><td>20px</td><td>600</td><td>1.35</td></tr>
+          <tr><td>Lead</td><td>18px</td><td>400</td><td>1.7</td></tr>
+          <tr><td>Body</td><td>16px</td><td>400</td><td>1.6</td></tr>
+          <tr><td>Caption</td><td>14px</td><td>400</td><td>1.35</td></tr>
+          <tr><td>Label</td><td>12px, uppercase, +0.06em</td><td>600</td><td>1.35</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </article>
+</body>
+</html>

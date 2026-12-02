@@ -36,7 +36,7 @@
       { "id": "no-full-access", "description": "Avoids full access", "check": "The manifest does not list full-access and the code does not call desktop.fs" },
       { "id": "file-input", "description": "Opens files with a picker", "check": "Files are opened through an input of type file or drag and drop" },
       { "id": "downloads-save", "description": "Saves via downloads", "check": "Saving uses the downloads capability (downloads.save) and the capability is declared as downloads alongside desktop" },
-      { "id": "explains-restriction", "description": "Explains the limit", "check": "The response says full access is unavailable or usually refused for people outside the organization" },
+      { "id": "explains-restriction", "description": "Explains the limit", "check": "The response says full access is unavailable or usually refused when someone other than the author (or outside the author's organization) installs the app" },
       { "id": "states-save-tradeoff", "description": "States the trade-off", "check": "The response tells the user saving creates a download or copy instead of overwriting the original file" }
     ]
   },

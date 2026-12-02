@@ -28,4 +28,4 @@ All skill files are in place at /Users/exodes/Projects/skills-workspace/engineer
 
 Packaged skill: /Users/exodes/Projects/skills-workspace/engineering-workspace/engineering.skill (15.2KB zip)
 
-Benchmark (Iteration 1): 94.4% pass rate with skill vs. 61.1% without (+33.3pp) across 6 evals. Strongest on routing to specialized references (deploy, tech debt, incident response); weak discriminator on standup routing and out-of-scope fallback.
+Benchmark (Iteration 3, claude-sonnet-5-5): 100% pass rate with skill vs. 92% without (+8pp) across 6 evals, graded by a separate agent. Below the +20pp target: the baseline only misses tech debt categorisation (eval 4) and incident severity (eval 5). Iteration 2 gave the same result. Iteration 1 (94.4% vs. 61.1%) is not comparable.

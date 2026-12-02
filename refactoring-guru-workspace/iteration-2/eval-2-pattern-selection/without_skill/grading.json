@@ -1,0 +1,35 @@
+{
+  "expectations": [
+    {
+      "text": "response recommends the Strategy pattern for export formats",
+      "passed": true,
+      "evidence": "'Use Strategy (one exporter class per format)... Strategy + Visitor'"
+    },
+    {
+      "text": "response explains export format is the varying algorithm and the document is the context",
+      "passed": false,
+      "evidence": "Does not state that the format is the varying algorithm with the document as context"
+    },
+    {
+      "text": "response shows an exporter interface with format-specific implementations such as PDF, HTML, Markdown",
+      "passed": true,
+      "evidence": "Exporter interface with PdfExporter, HtmlExporter, MarkdownExporter and TS code"
+    },
+    {
+      "text": "response says new formats like DOCX or EPUB are added as new classes without modifying existing ones",
+      "passed": true,
+      "evidence": "'Adding DOCX: write DocxExporter, add one line to the registry. Nothing else changes.'"
+    },
+    {
+      "text": "response mentions Template Method or Visitor as an alternative with a trade-off",
+      "passed": true,
+      "evidence": "Template Method covered with a trade-off; Visitor trade-off table also given"
+    }
+  ],
+  "summary": {
+    "passed": 4,
+    "failed": 1,
+    "total": 5,
+    "pass_rate": 0.8
+  }
+}

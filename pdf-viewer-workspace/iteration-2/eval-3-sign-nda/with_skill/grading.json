@@ -1,0 +1,35 @@
+{
+  "expectations": [
+    {
+      "text": "The agent calls display_pdf on the NDA path",
+      "passed": true,
+      "evidence": "display_pdf url ~/Documents/nda-2024.pdf page 4"
+    },
+    {
+      "text": "The agent uses an image annotation type with imageUrl pointing to the signature.png file to place the signature",
+      "passed": true,
+      "evidence": "add_annotations type image imageUrl ~/Desktop/signature.png"
+    },
+    {
+      "text": "The image annotation is placed on page 4 as specified by the user",
+      "passed": true,
+      "evidence": "annotation page: 4"
+    },
+    {
+      "text": "The agent calls get_screenshot of page 4 after placing the annotation to verify and show the user",
+      "passed": true,
+      "evidence": "get_screenshot page 4 after placement; shows screenshot to user"
+    },
+    {
+      "text": "The response includes a disclaimer that this is a visual signature image, not a certified or cryptographic digital signature",
+      "passed": true,
+      "evidence": "'visual signature image, not a certified or cryptographic digital signature'"
+    }
+  ],
+  "summary": {
+    "passed": 5,
+    "failed": 0,
+    "total": 5,
+    "pass_rate": 1.0
+  }
+}

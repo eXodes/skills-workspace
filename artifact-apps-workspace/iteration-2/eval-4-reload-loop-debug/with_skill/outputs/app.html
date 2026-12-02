@@ -1,0 +1,40 @@
+<title>Hotkey Toggle</title>
+<script type="application/json" id="claude-artifacts-manifest">
+{"permissions": ["shortcuts"]}
+</script>
+<button id="enable" hidden>Enable hotkey</button>
+<p id="status"></p>
+<script type="module">
+const $ = (id) => document.getElementById(id);
+const report = (e) => ($("status").textContent = `Unavailable: ${e.message}`);
+const toggle = () => ($("status").textContent = `Toggled ${new Date().toLocaleTimeString()}`);
+const ACCEL = "Control+Alt+Shift+K"; // Ctrl+Alt alone is AltGr on many Windows layouts
+
+const desktop = await claude.use("desktop");
+
+if (desktop?.window) {
+  // Constant options: any difference between loads rebuilds the window and reloads the page.
+  await desktop.window.setOptions({ width: 900, height: 600 }).catch(report);
+
+  // Restore saved width without a reload.
+  const w = Number(localStorage.w);
+  if (w) desktop.window.place({ width: w }).catch(() => {});
+
+  const register = () => desktop.globalShortcut.register(ACCEL, toggle).catch(report);
+
+  // On load: read state only. Re-register when already granted (shortcuts die on reload).
+  const state = await desktop.permissions.state("shortcuts");
+  if (state === "granted") register();
+  else if (state === "prompt") {
+    $("enable").hidden = false;
+    $("enable").onclick = async () => {
+      const s = await desktop.permissions.request(["shortcuts"]).catch(report);
+      if (s?.shortcuts === "granted") { $("enable").hidden = true; register(); }
+    };
+  } else if (state === "denied") {
+    $("enable").textContent = "Open permissions";
+    $("enable").hidden = false;
+    $("enable").onclick = () => desktop.permissions.manage().catch(report);
+  }
+}
+</script>

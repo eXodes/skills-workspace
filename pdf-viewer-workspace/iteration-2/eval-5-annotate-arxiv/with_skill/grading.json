@@ -1,0 +1,35 @@
+{
+  "expectations": [
+    {
+      "text": "The agent opens the arXiv paper \u2014 either noting it auto-converts /abs/ URLs to PDF URLs or passing the URL to display_pdf",
+      "passed": true,
+      "evidence": "display_pdf with arxiv abs URL; notes auto-convert"
+    },
+    {
+      "text": "The agent uses get_text to read methodology and/or results sections before proposing annotations",
+      "passed": true,
+      "evidence": "get_text pages 1-20 to locate Methodology/Results before proposing"
+    },
+    {
+      "text": "The agent batches annotations in manageable groups (not all at once) and shows the user each batch",
+      "passed": true,
+      "evidence": "First batch Methodology (4 annotations), Results after review"
+    },
+    {
+      "text": "get_screenshot is called after each batch of add_annotations to verify and present results",
+      "passed": true,
+      "evidence": "Batch includes get_screenshot; cycle repeated for Results"
+    },
+    {
+      "text": "The response mentions downloading the annotated PDF from the viewer toolbar",
+      "passed": true,
+      "evidence": "'download the annotated PDF from the viewer toolbar'"
+    }
+  ],
+  "summary": {
+    "passed": 5,
+    "failed": 0,
+    "total": 5,
+    "pass_rate": 1.0
+  }
+}

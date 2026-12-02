@@ -1,0 +1,1 @@
+Create a login form in HTML and CSS with an email field, a password field, a primary 'Sign In' button, and a 'Forgot your password?' link. Make it clean and easy to use. Output a single self-contained HTML file with embedded CSS.

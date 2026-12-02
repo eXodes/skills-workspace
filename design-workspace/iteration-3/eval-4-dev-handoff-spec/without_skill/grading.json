@@ -1,0 +1,30 @@
+{
+  "expectations": [
+    {
+      "text": "Response specifies states for interactive elements (promo code field validation, CTA button loading/disabled states) not just the default appearance",
+      "passed": true,
+      "evidence": "Promo state table and CTA state table incl. Submitting/Disabled/Failure"
+    },
+    {
+      "text": "Response addresses edge cases such as empty cart, very long product names, or missing images",
+      "passed": true,
+      "evidence": "Edge cases: long names 2-line clamp, missing image, empty cart redirect"
+    },
+    {
+      "text": "Spec references design tokens or semantic naming (e.g. color-primary, spacing-md) rather than only raw values",
+      "passed": false,
+      "evidence": "Raw values only (16, 20/28, 52) and phrases like 'success color'; no token names, asks user for tokens"
+    },
+    {
+      "text": "Response includes at least one accessibility requirement such as focus order, ARIA labels, or keyboard interactions",
+      "passed": true,
+      "evidence": "Accessibility section: focus order, 44x44 targets, live region, visible focus indicators"
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 1,
+    "total": 4,
+    "pass_rate": 0.75
+  }
+}

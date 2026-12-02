@@ -29,7 +29,7 @@ Do not ask which tier the user wants. Start at the lowest one that does the job 
 | App permissions | `notifications`, `shortcuts`, `overlay`, `menu-bar` | each asked separately |
 | Full access | `full-access` | `fs`, `childProcess`, `pty`, `shell`, `os.info()` |
 
-Use `full-access` only when the app must touch real paths or run programs without a file picker. A file the person picks needs only `<input type="file">`. Full access is usually refused to anyone outside the owner's organization (on personal plans, anyone but the owner), so if outsiders will install the app, build without it and say so before building. See `references/without-full-access.md`.
+Use `full-access` only when the app must touch real paths or run programs without a file picker. A file the person picks needs only `<input type="file">`. Full access is allowed only on an artifact the installer wrote: on personal plans (Free, Pro, Max, Ultra) only the author, on Team and Enterprise anyone in the author's organization once an admin turns full access on. If anyone else will install the app, build without it and say so before building. See `references/without-full-access.md`.
 
 Consent lasts for one published version: every new version asks again. "Don't allow" sticks across all versions.
 
@@ -117,7 +117,7 @@ Read only what the task needs.
 |---|---|---|
 | `references/permissions.md` | Permission table and limits, states, web permissions, refused web APIs | Declaring permissions, handling denial, using camera, mic, location or clipboard |
 | `references/api.md` | Every module and call, error codes, slot limit, Windows differences | Writing desktop API code |
-| `references/without-full-access.md` | Substitutes for full-access calls | Sharing outside the org, or full access refused |
+| `references/without-full-access.md` | Substitutes for full-access calls | Someone other than the author installs it, or full access refused |
 | `references/gotchas.md` | Traps, comparison with PWA/Electron/native, example apps | Debugging, or deciding if an artifact app fits |
 
 ## Outside this scope

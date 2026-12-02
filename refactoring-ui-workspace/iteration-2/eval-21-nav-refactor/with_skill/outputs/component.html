@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>App navigation</title>
+  <style>
+    :root {
+      --grey-50: hsl(220, 20%, 97%);
+      --grey-100: hsl(220, 14%, 94%);
+      --grey-600: hsl(220, 10%, 38%);
+      --grey-900: hsl(222, 28%, 14%);
+      --blue-50: hsl(220, 100%, 97%);
+      --blue-100: hsl(220, 90%, 92%);
+      --blue-500: hsl(222, 82%, 52%);
+      --blue-600: hsl(222, 80%, 44%);
+      --blue-700: hsl(222, 78%, 36%);
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      margin: 0; background: var(--grey-50); line-height: 1.5;
+    }
+    nav {
+      background: #fff;
+      box-shadow: 0 1px 2px hsla(222, 28%, 14%, .06), 0 1px 0 hsla(222, 28%, 14%, .06);
+    }
+    .nav-inner { display: flex; align-items: center; gap: 32px; max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+    .nav-logo {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 18px; font-weight: 800; letter-spacing: -0.02em; color: var(--grey-900);
+    }
+    .nav-logo::before {
+      content: ""; width: 24px; height: 24px; border-radius: 7px;
+      background: linear-gradient(135deg, var(--blue-500), var(--blue-700));
+      box-shadow: inset 0 1px 0 hsla(0, 0%, 100%, .25);
+    }
+    .nav-list { list-style: none; margin: 0; padding: 0; display: flex; align-items: stretch; align-self: stretch; gap: 4px; flex: 1; }
+    .nav-item { display: flex; }
+    .nav-item a {
+      display: flex; align-items: center; padding: 0 12px; margin: 0;
+      font-size: 14px; font-weight: 500; color: var(--grey-600); text-decoration: none;
+      border-bottom: 2px solid transparent; height: 60px;
+    }
+    .nav-item a:hover { color: var(--grey-900); border-bottom-color: var(--grey-100); }
+    .nav-item.active a { color: var(--grey-900); font-weight: 600; border-bottom-color: var(--blue-500); }
+    .nav-item a:focus-visible { outline: 3px solid var(--blue-100); outline-offset: -3px; border-radius: 6px; }
+    .nav-item.cta { margin-left: auto; align-items: center; }
+    .nav-item.cta a {
+      height: auto; padding: 6px 14px; border: 0; border-radius: 8px;
+      background: var(--blue-600); color: #fff; font-weight: 600;
+      box-shadow: 0 1px 2px hsla(222, 60%, 20%, .2);
+    }
+    .nav-item.cta a:hover { background: var(--blue-700); color: #fff; }
+
+    .page { max-width: 1120px; margin: 0 auto; padding: 40px 24px; }
+    h1 { font-size: 30px; line-height: 1.2; font-weight: 700; letter-spacing: -0.01em; color: var(--grey-900); margin: 0 0 8px; }
+    p { font-size: 16px; color: var(--grey-600); margin: 0; }
+  </style>
+</head>
+<body>
+  <nav aria-label="Main">
+    <div class="nav-inner">
+      <div class="nav-logo">MyApp</div>
+      <ul class="nav-list">
+        <li class="nav-item active"><a href="#" aria-current="page">Dashboard</a></li>
+        <li class="nav-item"><a href="#">Projects</a></li>
+        <li class="nav-item"><a href="#">Team</a></li>
+        <li class="nav-item"><a href="#">Analytics</a></li>
+        <li class="nav-item"><a href="#">Settings</a></li>
+        <li class="nav-item cta"><a href="#">Upgrade</a></li>
+      </ul>
+    </div>
+  </nav>
+  <div class="page">
+    <h1>Dashboard</h1>
+    <p>Welcome back. Here's what's happening with your projects today.</p>
+  </div>
+</body>
+</html>

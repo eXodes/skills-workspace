@@ -1,0 +1,11 @@
+{
+  "eval_id": 4,
+  "eval_name": "implicit-tech-debt-routing",
+  "prompt": "We've got this huge if-else statement that's been growing for like 3 years. It's getting hard to maintain and I think it's slowing us down. How do we decide if we should refactor it?",
+  "assertions": [
+    "response treats the if-else as tech debt or code health, though the user did not use the term",
+    "response gives criteria for deciding whether to refactor, such as impact on velocity, change frequency, risk, or effort",
+    "response categorizes the debt, for example code or design debt",
+    "response suggests incremental refactoring or tests before changing the code"
+  ]
+}

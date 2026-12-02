@@ -1,0 +1,30 @@
+{
+  "expectations": [
+    {
+      "text": "The response identifies that full-width text is too wide and recommends a maximum line length (around 45-75 characters or ~65ch)",
+      "passed": true,
+      "evidence": "45-75 chars, max-width 65ch"
+    },
+    {
+      "text": "The response identifies that 1.2 line-height is too tight for body text and recommends a higher value (around 1.5-1.6)",
+      "passed": true,
+      "evidence": "1.5 to 1.6 recommended"
+    },
+    {
+      "text": "The response explains that line-height should be proportional to line length (wider lines need more line-height)",
+      "passed": true,
+      "evidence": "'longer the line, the more line height you need'"
+    },
+    {
+      "text": "The response gives specific numeric recommendations (e.g., max-width: 65ch, line-height: 1.5)",
+      "passed": true,
+      "evidence": "max-width 65ch, line-height 1.6 in CSS"
+    }
+  ],
+  "summary": {
+    "passed": 4,
+    "failed": 0,
+    "total": 4,
+    "pass_rate": 1.0
+  }
+}

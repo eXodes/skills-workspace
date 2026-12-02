@@ -1,0 +1,30 @@
+{
+  "expectations": [
+    {
+      "text": "The response explains that shadow size/softness communicates elevation \u2014 closer elements have larger, softer shadows",
+      "passed": true,
+      "evidence": "Closer to user means larger, softer shadow"
+    },
+    {
+      "text": "The response explains why the modal should have a larger/heavier shadow than the tooltip based on their relative elevation/prominence",
+      "passed": true,
+      "evidence": "Modal topmost layer needs separation; tooltip low"
+    },
+    {
+      "text": "The response includes specific CSS box-shadow values or examples for at least one of the two elements",
+      "passed": true,
+      "evidence": "Full box-shadow CSS for both"
+    },
+    {
+      "text": "The response recommends building a reusable shadow scale/system rather than ad-hoc values per component",
+      "passed": true,
+      "evidence": "Named sm/md/lg/xl scale, 'Make it a system'"
+    }
+  ],
+  "summary": {
+    "passed": 4,
+    "failed": 0,
+    "total": 4,
+    "pass_rate": 1.0
+  }
+}

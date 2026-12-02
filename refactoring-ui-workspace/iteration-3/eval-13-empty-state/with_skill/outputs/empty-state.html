@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recent Transactions - Empty State</title>
+<style>
+  :root {
+    --gray-50: #f9fafb; --gray-200: #e5e7eb; --gray-500: #6b7280; --gray-600: #4b5563; --gray-900: #111827;
+    --blue-50: #eff6ff; --blue-100: #dbeafe; --blue-200: #bfdbfe; --blue-300: #93c5fd; --blue-600: #2563eb; --blue-700: #1d4ed8;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    min-height: 100vh; display: grid; place-items: center; padding: 24px;
+    background: var(--gray-50); color: var(--gray-900);
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.5;
+  }
+  .panel { width: 100%; max-width: 40rem; background: #fff; border-radius: 12px; box-shadow: 0 1px 2px rgba(17,24,39,.06), 0 1px 3px rgba(17,24,39,.1); }
+  .panel__head { display: flex; justify-content: space-between; align-items: baseline; padding: 20px 24px; border-bottom: 1px solid var(--gray-200); }
+  .panel__title { font-size: 18px; font-weight: 600; }
+  .panel__head a { font-size: 14px; font-weight: 500; color: var(--gray-500); text-decoration: none; }
+  .empty { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 48px 24px 56px; }
+  .empty__art { width: 112px; height: 112px; }
+  .empty__title { margin-top: 24px; font-size: 20px; font-weight: 600; line-height: 1.3; }
+  .empty__text { margin-top: 8px; max-width: 28rem; font-size: 16px; color: var(--gray-600); }
+  .empty__actions { margin-top: 24px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px 20px; }
+  .btn {
+    display: inline-block; padding: 10px 20px; font-size: 16px; font-weight: 600; text-decoration: none;
+    color: #fff; background: var(--blue-600); border-radius: 8px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.15), 0 1px 3px rgba(17,24,39,.2);
+  }
+  .btn:hover { background: var(--blue-700); }
+  .link { font-size: 14px; font-weight: 500; color: var(--blue-700); text-decoration: none; }
+  .link:hover { text-decoration: underline; }
+  .btn:focus-visible, .link:focus-visible { outline: 2px solid var(--blue-600); outline-offset: 2px; border-radius: 4px; }
+  .hint { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--gray-200); width: 100%; max-width: 28rem; font-size: 14px; color: var(--gray-500); }
+</style>
+</head>
+<body>
+  <section class="panel" aria-labelledby="tx-title">
+    <header class="panel__head">
+      <h2 class="panel__title" id="tx-title">Recent Transactions</h2>
+      <a href="#all">View all</a>
+    </header>
+    <div class="empty">
+      <svg class="empty__art" viewBox="0 0 112 112" fill="none" aria-hidden="true">
+        <circle cx="56" cy="56" r="52" fill="#eff6ff"/>
+        <rect x="28" y="26" width="56" height="64" rx="8" fill="#fff" stroke="#93c5fd" stroke-width="2"/>
+        <rect x="38" y="40" width="24" height="5" rx="2.5" fill="#bfdbfe"/>
+        <rect x="38" y="54" width="36" height="5" rx="2.5" fill="#dbeafe"/>
+        <rect x="38" y="66" width="30" height="5" rx="2.5" fill="#dbeafe"/>
+        <circle cx="82" cy="82" r="14" fill="#2563eb"/>
+        <path d="M82 75v14M75 82h14" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <h3 class="empty__title">No transactions yet</h3>
+      <p class="empty__text">Payments, transfers, and refunds will show up here as they happen, so you can see where your money is going at a glance.</p>
+      <div class="empty__actions">
+        <a class="btn" href="#add">Add your first transaction</a>
+        <a class="link" href="#import">Import from CSV</a>
+      </div>
+      <p class="hint">Connected a bank account? New activity can take up to 24 hours to appear.</p>
+    </div>
+  </section>
+</body>
+</html>

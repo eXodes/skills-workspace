@@ -1,0 +1,687 @@
+{
+  "metadata": {
+    "skill_name": "strudel",
+    "skill_path": "<path/to/skill>",
+    "executor_model": "claude-sonnet-5-5",
+    "analyzer_model": "claude-sonnet-5-5",
+    "timestamp": "2026-12-02T13:09:13Z",
+    "evals_run": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "runs_per_configuration": 1
+  },
+  "runs": [
+    {
+      "eval_id": 1,
+      "eval_name": "drum-beat",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": null,
+        "tokens": null,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Response includes s(\"...\") or sound(\"...\") with drum abbreviations",
+          "passed": true,
+          "evidence": "$: s(\"bd*4\"), s(\"~ sd ~ sd\"), s(\"hh*8\")"
+        },
+        {
+          "text": "Response mentions or uses bd (kick), sd (snare), and hh (hi-hat)",
+          "passed": true,
+          "evidence": "'`bd` = kick, `sd` = snare, `hh` = closed hi-hat'"
+        },
+        {
+          "text": "Response demonstrates the comma separator for parallel patterns (e.g., s(\"bd*4, [~ sd]*2, hh*8\"))",
+          "passed": true,
+          "evidence": "s(\"bd*4, ~ sd ~ sd, hh*8\"); '`,` layers patterns on top of each other'"
+        },
+        {
+          "text": "Response contains a working Strudel code snippet in a code block",
+          "passed": true,
+          "evidence": "setcpm(120/4) + $: lines in javascript block"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 2,
+      "eval_name": "euclidean-rhythm",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": null,
+        "tokens": null,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Response explains beats and segments/steps parameters of Euclidean notation",
+          "passed": true,
+          "evidence": "'Syntax is (beats, segments, offset)': beats = events, segments = equal slots"
+        },
+        {
+          "text": "Response mentions Euclidean rhythm or the distributing-evenly concept",
+          "passed": true,
+          "evidence": "'a **Euclidean rhythm**: 3 hits spread as evenly as possible over 8 steps'"
+        },
+        {
+          "text": "Response mentions the optional third offset parameter (e.g., (3,8,2))",
+          "passed": true,
+          "evidence": "'**offset** (optional): rotates the pattern start'; bd(3,8,3)"
+        },
+        {
+          "text": "Response provides at least one code example with Euclidean notation",
+          "passed": true,
+          "evidence": "s(\"bd(3,8)\")"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 3,
+      "eval_name": "reverb-delay",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": null,
+        "tokens": null,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Response includes .room() with an example value",
+          "passed": true,
+          "evidence": ".room(.5)"
+        },
+        {
+          "text": "Response includes .delay() with an example value",
+          "passed": true,
+          "evidence": ".delay(.4)"
+        },
+        {
+          "text": "Response explains what the room or delay value controls (e.g., amount, 0-1)",
+          "passed": true,
+          "evidence": "'`.room(0-1)` sets reverb level', '`.delay(0-1)` sets delay level'"
+        },
+        {
+          "text": "Response contains a code example using note(\"c e g b\").s(\"piano\") with room and/or delay chained",
+          "passed": true,
+          "evidence": "note(\"c e g b\").s(\"piano\").room(.5).delay(.4)"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 4,
+      "eval_name": "scale-notes",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": null,
+        "tokens": null,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Response demonstrates n() combined with .scale(\"C:minor\") or similar",
+          "passed": true,
+          "evidence": "n(\"0 2 4 7\").scale(\"C:minor\").s(\"piano\")"
+        },
+        {
+          "text": "Response explains that n() numbers are scale degrees where 0 is the root",
+          "passed": true,
+          "evidence": "'`0` is the root (C), `1` is D, `2` is Eb'"
+        },
+        {
+          "text": "Response contains .scale(\"C:minor\") or equivalent",
+          "passed": true,
+          "evidence": ".scale(\"C:minor\")"
+        },
+        {
+          "text": "Response indicates that any integer can be used and it will stay in scale",
+          "passed": true,
+          "evidence": "'Degrees above 7 or below 0 wrap into other octaves'; 'every note is in key'; 'you cannot hit a wrong note'"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 5,
+      "eval_name": "multiply-replicate",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": null,
+        "tokens": null,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Response explains that * plays the event N times faster (within the same duration slot)",
+          "passed": true,
+          "evidence": "'`*` (multiply) speeds up: squeezes 3 repeats into the same slot'"
+        },
+        {
+          "text": "Response explains that ! adds N identical events at normal speed (same duration each)",
+          "passed": true,
+          "evidence": "'`!` (replicate) adds slots: repeats the event at the same speed'"
+        },
+        {
+          "text": "Response makes clear that * is faster while ! keeps the same tempo",
+          "passed": true,
+          "evidence": "'speeds up' vs 'at the same speed'; c!3 e = 'four equal slots'"
+        },
+        {
+          "text": "Response includes code examples showing both * and ! usage",
+          "passed": true,
+          "evidence": "note(\"c*3 e\") and note(\"c!3 e\")"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 6,
+      "eval_name": "synth-bass",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": null,
+        "tokens": null,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Response mentions sawtooth, square, triangle, or sine as available waveforms",
+          "passed": true,
+          "evidence": "'`sawtooth`, `square`, `triangle`, `sine`'"
+        },
+        {
+          "text": "Response shows note(\"...\").s(\"sawtooth\") or similar combination",
+          "passed": true,
+          "evidence": "note(\"g1 bb1 <c2 eb2> d2\").s(\"sawtooth\")"
+        },
+        {
+          "text": "Response includes .lpf() or other filter to shape the synth sound",
+          "passed": true,
+          "evidence": ".lpf(400).lpenv(4)"
+        },
+        {
+          "text": "Response contains a complete runnable synth bass code snippet",
+          "passed": true,
+          "evidence": "note(\"g1 bb1 <c2 eb2> d2\").s(\"sawtooth\").lpf(400).lpenv(4)"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 7,
+      "eval_name": "custom-samples",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": null,
+        "tokens": null,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Response demonstrates the samples() function",
+          "passed": true,
+          "evidence": "samples('github:tidalcycles/dirt-samples')"
+        },
+        {
+          "text": "Response shows samples('github:user/repo') syntax",
+          "passed": true,
+          "evidence": "'`github:user/repo` loads from the `main` branch'; samples('github:you/repo')"
+        },
+        {
+          "text": "Response mentions that a strudel.json file needs to exist in the repository",
+          "passed": true,
+          "evidence": "'Your repo needs a `strudel.json` at the root.'"
+        },
+        {
+          "text": "Response shows how to play the loaded samples using s() after calling samples()",
+          "passed": true,
+          "evidence": "samples('github:you/repo') then s(\"kick snare:0 kick snare:1\")"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 8,
+      "eval_name": "house-pattern",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 5,
+        "failed": 0,
+        "total": 5,
+        "time_seconds": null,
+        "tokens": null,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Response uses $: prefix to run multiple patterns simultaneously",
+          "passed": true,
+          "evidence": "Four `$:` blocks; '`$:` runs each part in parallel'"
+        },
+        {
+          "text": "Response includes a drum pattern with bd (kick) and other drum elements",
+          "passed": true,
+          "evidence": "$: s(\"bd*4, [~ cp]*2, [~ hh]*4, hh*8\").bank(\"RolandTR909\")"
+        },
+        {
+          "text": "Response includes a bass element (low note pattern)",
+          "passed": true,
+          "evidence": "note(\"<a1 a1 f1 g1>*4\").s(\"sawtooth\").lpf(300)"
+        },
+        {
+          "text": "Response includes four-on-the-floor kick (bd*4) or other house music characteristic patterns",
+          "passed": true,
+          "evidence": "bd*4 'four-on-the-floor kick'"
+        },
+        {
+          "text": "Response uses at least one effect like lpf, room, delay, or filter",
+          "passed": true,
+          "evidence": ".lpf(300), .room(.4), .delay(.4)"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 1,
+      "eval_name": "drum-beat",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": null,
+        "tokens": null,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Response includes s(\"...\") or sound(\"...\") with drum abbreviations",
+          "passed": true,
+          "evidence": "s(\"bd ~ ~ ~ bd ~ ~ ~\"), s(\"hh*8\")"
+        },
+        {
+          "text": "Response mentions or uses bd (kick), sd (snare), and hh (hi-hat)",
+          "passed": true,
+          "evidence": "bd, sd, hh used in code"
+        },
+        {
+          "text": "Response demonstrates the comma separator for parallel patterns (e.g., s(\"bd*4, [~ sd]*2, hh*8\"))",
+          "passed": true,
+          "evidence": "s(\"bd hh sd hh, bd hh sd hh\") // comma = layers in parallel"
+        },
+        {
+          "text": "Response contains a working Strudel code snippet in a code block",
+          "passed": true,
+          "evidence": "stack(...) javascript block"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 2,
+      "eval_name": "euclidean-rhythm",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": null,
+        "tokens": null,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Response explains beats and segments/steps parameters of Euclidean notation",
+          "passed": true,
+          "evidence": "'Format: (pulses, steps)'; '3 hits ... across 8 steps'"
+        },
+        {
+          "text": "Response mentions Euclidean rhythm or the distributing-evenly concept",
+          "passed": true,
+          "evidence": "'is a Euclidean rhythm'; 'spread as evenly as possible'"
+        },
+        {
+          "text": "Response mentions the optional third offset parameter (e.g., (3,8,2))",
+          "passed": true,
+          "evidence": "s(\"bd(3,8,2)\") // optional 3rd arg = rotation"
+        },
+        {
+          "text": "Response provides at least one code example with Euclidean notation",
+          "passed": true,
+          "evidence": "s(\"bd(3,8)\")"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 3,
+      "eval_name": "reverb-delay",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": null,
+        "tokens": null,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Response includes .room() with an example value",
+          "passed": true,
+          "evidence": ".room(0.5)"
+        },
+        {
+          "text": "Response includes .delay() with an example value",
+          "passed": true,
+          "evidence": ".delay(0.5)"
+        },
+        {
+          "text": "Response explains what the room or delay value controls (e.g., amount, 0-1)",
+          "passed": true,
+          "evidence": "'.room(0-1): reverb send level', '.delay(0-1): delay level'"
+        },
+        {
+          "text": "Response contains a code example using note(\"c e g b\").s(\"piano\") with room and/or delay chained",
+          "passed": true,
+          "evidence": "note(\"c e g b\").s(\"piano\").room(0.5)....delay(0.5)"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 4,
+      "eval_name": "scale-notes",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": null,
+        "tokens": null,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Response demonstrates n() combined with .scale(\"C:minor\") or similar",
+          "passed": true,
+          "evidence": "n(\"0 2 4 7 4 2\").scale(\"C:minor\").s(\"piano\")"
+        },
+        {
+          "text": "Response explains that n() numbers are scale degrees where 0 is the root",
+          "passed": true,
+          "evidence": "'`n()` numbers are degrees of the scale (0 = root, 1 = second note, ...)'"
+        },
+        {
+          "text": "Response contains .scale(\"C:minor\") or equivalent",
+          "passed": true,
+          "evidence": ".scale(\"C:minor\")"
+        },
+        {
+          "text": "Response indicates that any integer can be used and it will stay in scale",
+          "passed": true,
+          "evidence": "'Use scale degrees with `.scale()` so every note is in key'; 'Negative numbers and numbers above 6 wrap into other octaves.'"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 5,
+      "eval_name": "multiply-replicate",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": null,
+        "tokens": null,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Response explains that * plays the event N times faster (within the same duration slot)",
+          "passed": true,
+          "evidence": "'`c*3` = speed up: fit 3 repetitions of `c` into the one step's time'"
+        },
+        {
+          "text": "Response explains that ! adds N identical events at normal speed (same duration each)",
+          "passed": true,
+          "evidence": "'`c!3` = replicate: copy `c` as 3 separate steps, each taking a normal step's time'"
+        },
+        {
+          "text": "Response makes clear that * is faster while ! keeps the same tempo",
+          "passed": true,
+          "evidence": "'speed up' vs 'normal step's time'; c*3 e = 2 steps, c!3 e = 4 steps"
+        },
+        {
+          "text": "Response includes code examples showing both * and ! usage",
+          "passed": true,
+          "evidence": "note(\"c*3 e\"), note(\"c!3 e\")"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 6,
+      "eval_name": "synth-bass",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": null,
+        "tokens": null,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Response mentions sawtooth, square, triangle, or sine as available waveforms",
+          "passed": true,
+          "evidence": "'Built-in waveforms: `sine`, `sawtooth`, `square`, `triangle`'"
+        },
+        {
+          "text": "Response shows note(\"...\").s(\"sawtooth\") or similar combination",
+          "passed": true,
+          "evidence": "note(\"c2 c2 eb2 g2\").s(\"sawtooth\")"
+        },
+        {
+          "text": "Response includes .lpf() or other filter to shape the synth sound",
+          "passed": true,
+          "evidence": ".lpf(400) // low-pass filter"
+        },
+        {
+          "text": "Response contains a complete runnable synth bass code snippet",
+          "passed": true,
+          "evidence": "note(...).s(\"sawtooth\").lpf(400).lpq(8).lpenv(4) with ADSR and gain"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 7,
+      "eval_name": "custom-samples",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": null,
+        "tokens": null,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Response demonstrates the samples() function",
+          "passed": true,
+          "evidence": "samples('github:username/repo')"
+        },
+        {
+          "text": "Response shows samples('github:user/repo') syntax",
+          "passed": true,
+          "evidence": "samples('github:username/repo')"
+        },
+        {
+          "text": "Response mentions that a strudel.json file needs to exist in the repository",
+          "passed": true,
+          "evidence": "'The repo needs a `strudel.json` at its root mapping sample names to files'"
+        },
+        {
+          "text": "Response shows how to play the loaded samples using s() after calling samples()",
+          "passed": true,
+          "evidence": "samples('github:username/repo') then s(\"kick snare:1\")"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 8,
+      "eval_name": "house-pattern",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 5,
+        "failed": 0,
+        "total": 5,
+        "time_seconds": null,
+        "tokens": null,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Response uses $: prefix to run multiple patterns simultaneously",
+          "passed": true,
+          "evidence": "Seven separate `$:` lines for drums, bass, chords, melody"
+        },
+        {
+          "text": "Response includes a drum pattern with bd (kick) and other drum elements",
+          "passed": true,
+          "evidence": "s(\"bd*4\"), s(\"~ cp ~ cp\"), hh patterns"
+        },
+        {
+          "text": "Response includes a bass element (low note pattern)",
+          "passed": true,
+          "evidence": "note(\"c2 ~ c2 [~ c2] eb2 ~ c2 ~\").s(\"sawtooth\")"
+        },
+        {
+          "text": "Response includes four-on-the-floor kick (bd*4) or other house music characteristic patterns",
+          "passed": true,
+          "evidence": "s(\"bd*4\") // four on the floor"
+        },
+        {
+          "text": "Response uses at least one effect like lpf, room, delay, or filter",
+          "passed": true,
+          "evidence": ".lpf(sine.range(300, 900)...), .room(.4), .delay(.4)"
+        }
+      ],
+      "notes": []
+    }
+  ],
+  "run_summary": {
+    "with_skill": {
+      "pass_rate": {
+        "mean": 1.0,
+        "stddev": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "time_seconds": null,
+      "tokens": null
+    },
+    "without_skill": {
+      "pass_rate": {
+        "mean": 1.0,
+        "stddev": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "time_seconds": null,
+      "tokens": null
+    },
+    "delta": {
+      "pass_rate": "+0.00",
+      "time_seconds": null,
+      "tokens": null
+    }
+  },
+  "notes": [
+    "Time recorded for 0 of 8 with_skill runs, 0 of 8 without_skill runs, so there is no time delta.",
+    "Token count recorded for 0 of 8 with_skill runs, 0 of 8 without_skill runs, so there is no token count delta."
+  ]
+}

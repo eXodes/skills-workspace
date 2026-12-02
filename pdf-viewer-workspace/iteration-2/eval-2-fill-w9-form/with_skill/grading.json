@@ -1,0 +1,35 @@
+{
+  "expectations": [
+    {
+      "text": "The agent calls display_pdf on the W-9 path",
+      "passed": true,
+      "evidence": "display_pdf url /forms/w9.pdf"
+    },
+    {
+      "text": "Because W-9 fields have cryptic names (f1_1 etc.), the agent uses get_screenshot to visually identify which field is which before filling",
+      "passed": true,
+      "evidence": "Step 2 get_screenshot to match f1_1 etc. to labels before filling"
+    },
+    {
+      "text": "The agent fills in all values provided: name (John Smith), business type/SSN, and address using fill_form",
+      "passed": true,
+      "evidence": "fill_form with name, sole proprietor checkbox, address, city/state, SSN split fields"
+    },
+    {
+      "text": "The agent calls get_screenshot after fill_form to show the user the filled result",
+      "passed": true,
+      "evidence": "fill_form batch followed by get_screenshot; reply 'Here's the W-9... [screenshot]'"
+    },
+    {
+      "text": "The agent points out that the signature line requires a separate signature image step (visual sign workflow)",
+      "passed": true,
+      "evidence": "'add your signature image... I can do that next with the sign workflow'"
+    }
+  ],
+  "summary": {
+    "passed": 5,
+    "failed": 0,
+    "total": 5,
+    "pass_rate": 1.0
+  }
+}

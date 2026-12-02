@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Badges, alerts and buttons</title>
+  <style>
+    :root {
+      /* Cool greys, hue-matched to the blue brand color */
+      --grey-50:  #f8fafc;
+      --grey-200: #e2e8f0;
+      --grey-700: #334155;
+      --grey-900: #0f172a;
+
+      /* Primary blue */
+      --blue-50:  #eff6ff;
+      --blue-100: #dbeafe;
+      --blue-200: #bfdbfe;
+      --blue-500: #3b82f6;
+      --blue-600: #2563eb;
+      --blue-700: #1d4ed8;
+      --blue-800: #1e40af;
+      --blue-900: #1e3a8a;
+
+      /* Success green */
+      --green-50:  #f0fdf4;
+      --green-100: #dcfce7;
+      --green-200: #bbf7d0;
+      --green-500: #22c55e;
+      --green-700: #15803d;
+      --green-800: #166534;
+      --green-900: #14532d;
+
+      /* Warning amber */
+      --amber-50:  #fffbeb;
+      --amber-100: #fef3c7;
+      --amber-200: #fde68a;
+      --amber-500: #f59e0b;
+      --amber-800: #92400e;
+      --amber-900: #78350f;
+
+      /* Danger red */
+      --red-50:  #fef2f2;
+      --red-100: #fee2e2;
+      --red-200: #fecaca;
+      --red-500: #ef4444;
+      --red-600: #dc2626;
+      --red-700: #b91c1c;
+      --red-800: #991b1b;
+      --red-900: #7f1d1d;
+
+      /* Info sky */
+      --sky-100: #e0f2fe;
+      --sky-200: #bae6fd;
+      --sky-800: #075985;
+
+      /* Semantic aliases */
+      --primary: var(--blue-600);
+      --success: var(--green-700);
+      --warning: var(--amber-500);
+      --danger:  var(--red-600);
+      --info:    var(--sky-800);
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      padding: 24px;
+      background: var(--grey-50);
+      color: var(--grey-900);
+    }
+
+    /* Badges: tinted background, dark text from the same hue, no heavy border */
+    .badge {
+      display: inline-block;
+      padding: 2px 10px;
+      margin: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.5;
+      border-radius: 9999px;
+      border: 1px solid;
+    }
+    .badge-primary { background: var(--blue-100);  color: var(--blue-800);  border-color: var(--blue-200); }
+    .badge-success { background: var(--green-100); color: var(--green-800); border-color: var(--green-200); }
+    .badge-warning { background: var(--amber-100); color: var(--amber-800); border-color: var(--amber-200); }
+    .badge-danger  { background: var(--red-100);   color: var(--red-800);   border-color: var(--red-200); }
+    .badge-info    { background: var(--sky-100);   color: var(--sky-800);   border-color: var(--sky-200); }
+
+    .section { margin-top: 24px; }
+
+    /* Alerts: very light tint, dark same-hue text, accent border on the left */
+    .alert {
+      padding: 12px 16px;
+      margin: 8px 0;
+      border-left: 4px solid;
+      border-radius: 6px;
+      font-size: 14px;
+      line-height: 1.5;
+      font-weight: 400;
+    }
+    .alert strong { font-weight: 600; }
+    .alert-primary { background: var(--blue-50);  border-color: var(--blue-500);  color: var(--blue-900); }
+    .alert-success { background: var(--green-50); border-color: var(--green-500); color: var(--green-900); }
+    .alert-danger  { background: var(--red-50);   border-color: var(--red-500);   color: var(--red-900); }
+
+    .button-row { margin-top: 24px; display: flex; gap: 8px; }
+
+    /* Buttons: solid mid-dark fill, white text, darker on hover, no outline border */
+    .btn {
+      padding: 8px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      border: 0;
+      border-radius: 6px;
+      color: white;
+      cursor: pointer;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.2);
+    }
+    .btn:focus-visible { outline: 3px solid var(--blue-200); outline-offset: 2px; }
+    .btn-primary { background: var(--blue-600);  }
+    .btn-primary:hover { background: var(--blue-700); }
+    .btn-success { background: var(--green-700); }
+    .btn-success:hover { background: var(--green-800); }
+    .btn-danger  { background: var(--red-600);   }
+    .btn-danger:hover  { background: var(--red-700); }
+  </style>
+</head>
+<body>
+  <div>
+    <span class="badge badge-primary">Primary</span>
+    <span class="badge badge-success">Success</span>
+    <span class="badge badge-warning">Warning</span>
+    <span class="badge badge-danger">Danger</span>
+    <span class="badge badge-info">Info</span>
+  </div>
+  <div class="section">
+    <div class="alert alert-primary" role="status"><strong>Notice:</strong> This is a primary alert message for your attention.</div>
+    <div class="alert alert-success" role="status"><strong>&#10003; Success!</strong> Your changes have been saved.</div>
+    <div class="alert alert-danger" role="alert"><strong>&#9888; Error:</strong> something went terribly wrong in the system.</div>
+  </div>
+  <div class="button-row">
+    <button class="btn btn-primary">Continue</button>
+    <button class="btn btn-success">Confirm</button>
+    <button class="btn btn-danger">Delete</button>
+  </div>
+</body>
+</html>

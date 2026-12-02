@@ -1,0 +1,12 @@
+{
+  "eval_id": 3,
+  "eval_name": "external-markdown-notes",
+  "prompt": "Build a markdown notes desktop app that I can send to clients outside my company. They need to open their .md files, edit them and save.",
+  "assertions": [
+    "The manifest does not list full-access and the code does not call desktop.fs",
+    "Files are opened through an input of type file or drag and drop",
+    "Saving uses the downloads capability (downloads.save) and the capability is declared as downloads alongside desktop",
+    "The response says full access is unavailable or usually refused when someone other than the author (or outside the author's organization) installs the app",
+    "The response tells the user saving creates a download or copy instead of overwriting the original file"
+  ]
+}

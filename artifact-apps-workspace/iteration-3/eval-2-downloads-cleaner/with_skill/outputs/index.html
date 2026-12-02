@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Downloads Cleaner</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script type="application/json" id="claude-artifacts-manifest">
+{"permissions": ["full-access"]}
+</script>
+<style>
+  :root { color-scheme: light dark; font: 14px system-ui, sans-serif; }
+  body { margin: 0; padding: 16px; display: grid; gap: 12px; }
+  header { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  h1 { font-size: 16px; margin: 0 auto 0 0; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid #8884; }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  td.name { max-width: 0; width: 60%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #status { min-height: 1.4em; }
+  #confirm { border: 1px solid #c33; border-radius: 6px; padding: 10px; }
+  .err { color: #c33; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Downloads older than <input id="days" type="number" min="1" value="90" style="width:4em"> days</h1>
+  <button id="install" hidden>Install as app</button>
+  <button id="scan">Rescan</button>
+  <button id="trash" disabled>Move selected to Trash</button>
+</header>
+<p id="status"></p>
+<section id="confirm" hidden>
+  <p id="confirm-text"></p>
+  <button id="go">Yes, move to Trash</button>
+  <button id="cancel">Cancel</button>
+</section>
+<table>
+  <thead><tr><th><input type="checkbox" id="all" aria-label="Select all"></th><th>Name</th><th>Last modified</th><th class="num">Age (days)</th><th class="num">Size</th></tr></thead>
+  <tbody id="rows"></tbody>
+</table>
+
+<script type="module">
+const $ = (id) => document.getElementById(id);
+const DIR = "~/Downloads";
+const DAY = 864e5;
+const say = (t, err) => { $("status").textContent = t; $("status").className = err ? "err" : ""; };
+const fail = (e) => say(`Unavailable: ${e.message}`, true);
+const fmt = (n) => n == null ? "folder" : n < 1024 ? `${n} B` : n < 1048576 ? `${(n / 1024).toFixed(1)} KB` : n < 1073741824 ? `${(n / 1048576).toFixed(1)} MB` : `${(n / 1073741824).toFixed(2)} GB`;
+const mtime = (s) => s.mtimeMs ?? new Date(s.mtime).getTime();
+
+const desktop = await claude.use("desktop");
+
+if (desktop?.install && (await desktop.install.state().catch(() => null)) === "available") {
+  $("install").hidden = false;
+  $("install").onclick = () => desktop.install.request().catch(fail);
+}
+
+let items = []; // {name, path, mtime, size}
+
+const cutoff = () => Date.now() - Math.max(1, +$("days").value || 90) * DAY;
+const selected = () => [...document.querySelectorAll("#rows input:checked")].map((c) => items[+c.value]);
+
+function render() {
+  const tbody = $("rows");
+  tbody.replaceChildren();
+  items.forEach((it, i) => {
+    const tr = tbody.insertRow();
+    const cb = Object.assign(document.createElement("input"), { type: "checkbox", value: i, checked: true });
+    cb.onchange = sync;
+    tr.insertCell().append(cb);
+    const n = tr.insertCell(); n.className = "name"; n.textContent = it.name; n.title = it.path;
+    tr.insertCell().textContent = new Date(it.mtime).toLocaleDateString();
+    const a = tr.insertCell(); a.className = "num"; a.textContent = Math.floor((Date.now() - it.mtime) / DAY);
+    const s = tr.insertCell(); s.className = "num"; s.textContent = fmt(it.size);
+  });
+  $("all").checked = true;
+  sync();
+}
+
+function sync() {
+  const sel = selected();
+  $("trash").disabled = !sel.length;
+  const total = sel.reduce((n, i) => n + (i.size ?? 0), 0);
+  say(items.length ? `${items.length} old item(s) found; ${sel.length} selected (${fmt(total)}, folders not counted).` : "Nothing that old. Downloads is tidy.");
+}
+
+async function scan() {
+  $("confirm").hidden = true;
+  say("Scanning...");
+  try {
+    const entries = await desktop.fs.readdir(DIR);
+    const limit = cutoff();
+    const found = [];
+    for (const e of entries) {
+      const name = e.name ?? e;
+      if (name.startsWith(".")) continue; // lazy: skips dotfiles such as .DS_Store, .localized
+      const path = `${DIR}/${name}`;
+      const st = await desktop.fs.lstat(path).catch(() => null); // lstat: never follow symlinks
+      if (!st || mtime(st) >= limit) continue;
+      found.push({ name, path, mtime: mtime(st), size: st.isDirectory ? null : st.size });
+    }
+    items = found.sort((a, b) => a.mtime - b.mtime);
+    render();
+  } catch (e) { items = []; render(); fail(e); }
+}
+
+$("scan").onclick = scan;
+$("days").onchange = scan;
+$("all").onchange = (e) => { document.querySelectorAll("#rows input").forEach((c) => (c.checked = e.target.checked)); sync(); };
+
+// Step 1: show exactly what will happen. Step 2: only the second button deletes.
+$("trash").onclick = () => {
+  const sel = selected();
+  $("confirm-text").textContent = `Move ${sel.length} item(s) from ${DIR} to the Trash? You can restore them from the Trash.`;
+  $("confirm").hidden = false;
+};
+$("cancel").onclick = () => ($("confirm").hidden = true);
+
+$("go").onclick = async () => {
+  $("confirm").hidden = true;
+  const limit = cutoff();
+  const failed = [];
+  let done = 0;
+  for (const it of selected()) {
+    try {
+      const st = await desktop.fs.lstat(it.path);
+      if (mtime(st) >= limit) throw new Error("changed since scan, skipped");
+      await desktop.shell.trashItem(it.path); // Trash, not fs.rm; on failure report, never fall back to permanent delete
+      done++;
+    } catch (e) { failed.push(`${it.name} (${e.message})`); }
+  }
+  await scan();
+  say(`Moved ${done} item(s) to Trash.${failed.length ? ` Failed: ${failed.join("; ")}` : ""}`, failed.length > 0);
+};
+
+if (!desktop?.fs) {
+  say("Open this as the installed desktop app and allow full access to scan Downloads.", true);
+  $("scan").disabled = true;
+} else {
+  const state = await desktop.permissions.state("full-access").catch(() => "unavailable");
+  if (state === "granted") scan();
+  else if (state === "denied") {
+    say("Full access was denied.", true);
+    $("scan").textContent = "Open permissions";
+    $("scan").onclick = () => desktop.permissions.manage().catch(fail);
+  } else if (state === "unavailable") {
+    say("Full access is unavailable here (only the author can allow it on personal plans).", true);
+    $("scan").disabled = true;
+  } else {
+    $("scan").textContent = "Allow access and scan";
+    $("scan").onclick = async () => {
+      const s = await desktop.permissions.request(["full-access"]).catch(fail);
+      if (s?.["full-access"] === "granted") { $("scan").textContent = "Rescan"; $("scan").onclick = scan; scan(); }
+      else say("Full access not granted.", true);
+    };
+  }
+}
+</script>
+</body>
+</html>

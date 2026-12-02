@@ -1,0 +1,11 @@
+{
+  "eval_id": 1,
+  "eval_name": "drum-beat",
+  "prompt": "How do I make a basic drum beat in Strudel with a kick, snare, and hi-hats?",
+  "assertions": [
+    "Response includes s(\"...\") or sound(\"...\") with drum abbreviations",
+    "Response mentions or uses bd (kick), sd (snare), and hh (hi-hat)",
+    "Response demonstrates the comma separator for parallel patterns (e.g., s(\"bd*4, [~ sd]*2, hh*8\"))",
+    "Response contains a working Strudel code snippet in a code block"
+  ]
+}

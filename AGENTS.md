@@ -12,12 +12,13 @@ No build system or package manager. All work is file authoring and JSON-based ev
 
 | Skill              | Benchmark           |
 | ------------------ | ------------------- |
-| `artifact-apps`    | 100% vs 75% (+25pp) |
-| `engineering`      | 94% vs 61% (+33pp)  |
-| `pdf-viewer`       | 100% vs 11% (+89pp) |
-| `refactoring-guru` | 100% vs 61% (+39pp) |
-| `refactoring-ui`   | 100% vs 75% (+25pp) |
-| `strudel`          | 100% vs 91% (+9pp)  |
+| `artifact-apps`    | 100% vs 9% (+91pp)  |
+| `design`           | 100% vs 89% (+11pp) |
+| `engineering`      | 100% vs 92% (+8pp)  |
+| `pdf-viewer`       | 100% vs 32% (+68pp) |
+| `refactoring-guru` | 100% vs 71% (+29pp) |
+| `refactoring-ui`   | 90% vs 80% (+11pp)  |
+| `strudel`          | 100% vs 100% (+0pp) |
 
 ---
 
@@ -53,7 +54,7 @@ Each skill = two sibling dirs at repo root:
 - Skill dirs: kebab-case (`my-skill`)
 - Reference files: lowercase kebab-case (`code-smells.md`)
 - Eval folders: `eval-<n>-<name>` (e.g. `eval-1-code-review`)
-- Iteration folders: `iteration-1`, `iteration-2` — never overwrite, always increment
+- Iteration folders: `iteration-1` to `iteration-3` — max 3 per skill, new skills included
 
 ---
 

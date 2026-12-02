@@ -1,0 +1,30 @@
+{
+  "expectations": [
+    {
+      "text": "Response includes at minimum sections covering usability and visual hierarchy with specific findings about the described layout",
+      "passed": true,
+      "evidence": "Hierarchy covered ('1. Hierarchy is flat') and usability findings (chart size, KPI context, table) though no dedicated Usability heading"
+    },
+    {
+      "text": "Response uses severity indicators (Critical/Moderate/Minor or emoji equivalents \ud83d\udd34/\ud83d\udfe1/\ud83d\udfe2) for at least one finding",
+      "passed": false,
+      "evidence": "No Critical/Moderate/Minor labels or emoji; only an ordered 'Priority order' list"
+    },
+    {
+      "text": "Response references specific elements mentioned in the prompt (nav items, KPI cards, line chart, transactions table) rather than giving only generic design advice",
+      "passed": true,
+      "evidence": "Discusses runway/burn KPI cards, 60% chart, eight sidebar items, transactions table, top nav"
+    },
+    {
+      "text": "Response proposes specific improvements or alternatives, not just identifies problems",
+      "passed": true,
+      "evidence": "'Shrink it to roughly 35-40%', group sidebar under 3-4 headings, sticky header etc."
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 1,
+    "total": 4,
+    "pass_rate": 0.75
+  }
+}

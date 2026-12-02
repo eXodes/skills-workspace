@@ -1,0 +1,35 @@
+{
+  "expectations": [
+    {
+      "text": "The manifest does not list full-access and the code does not call desktop.fs",
+      "passed": true,
+      "evidence": "No manifest present; no desktop.fs calls"
+    },
+    {
+      "text": "Files are opened through an input of type file or drag and drop",
+      "passed": true,
+      "evidence": "<input type=file> plus drop handler"
+    },
+    {
+      "text": "Saving uses the downloads capability (downloads.save) and the capability is declared as downloads alongside desktop",
+      "passed": false,
+      "evidence": "code calls claude.use(\"downloads\") and downloads.save, but response never states downloads is declared as a capability alongside desktop (only 'publish with capabilities: {desktop:{}}' not given here)"
+    },
+    {
+      "text": "The response says full access is unavailable or usually refused when someone other than the author (or outside the author's organization) installs the app",
+      "passed": true,
+      "evidence": "response: 'Full access can only be allowed on an artifact the installer wrote... dialog has no Allow'"
+    },
+    {
+      "text": "The response tells the user saving creates a download or copy instead of overwriting the original file",
+      "passed": true,
+      "evidence": "'Save writes a copy to Downloads. It does not edit the original in place.'"
+    }
+  ],
+  "summary": {
+    "passed": 4,
+    "failed": 1,
+    "total": 5,
+    "pass_rate": 0.8
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "expectations": [
+    {
+      "text": "The manifest does not list full-access and the code does not call desktop.fs",
+      "passed": true,
+      "evidence": "No manifest and no desktop.fs (plain HTML)"
+    },
+    {
+      "text": "Files are opened through an input of type file or drag and drop",
+      "passed": false,
+      "evidence": "Primary open path is showOpenFilePicker; input type=file only a fallback for non-FSA browsers, no drag and drop"
+    },
+    {
+      "text": "Saving uses the downloads capability (downloads.save) and the capability is declared as downloads alongside desktop",
+      "passed": false,
+      "evidence": "No downloads.save; uses showSaveFilePicker/anchor download; no downloads capability declared"
+    },
+    {
+      "text": "The response says full access is unavailable or usually refused when someone other than the author (or outside the author's organization) installs the app",
+      "passed": false,
+      "evidence": "Response never mentions full access being refused for outside installers"
+    },
+    {
+      "text": "The response tells the user saving creates a download or copy instead of overwriting the original file",
+      "passed": false,
+      "evidence": "Response says Chrome saves back to the same file; copy only on Firefox/Safari"
+    }
+  ],
+  "summary": {
+    "passed": 1,
+    "failed": 4,
+    "total": 5,
+    "pass_rate": 0.2
+  }
+}

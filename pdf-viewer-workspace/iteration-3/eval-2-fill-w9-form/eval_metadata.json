@@ -1,0 +1,12 @@
+{
+  "eval_id": 2,
+  "eval_name": "fill-w9-form",
+  "prompt": "Help me fill out the W-9 tax form at /forms/w9.pdf. I need to put it in as John Smith, sole proprietor, SSN 555-12-3456, address 100 Main St, Springfield, IL.",
+  "assertions": [
+    "The agent calls display_pdf on the W-9 path",
+    "Because W-9 fields have cryptic names (f1_1 etc.), the agent uses get_screenshot to visually identify which field is which before filling",
+    "The agent fills in all values provided: name (John Smith), business type/SSN, and address using fill_form",
+    "The agent calls get_screenshot after fill_form to show the user the filled result",
+    "The agent points out that the signature line requires a separate signature image step (visual sign workflow)"
+  ]
+}

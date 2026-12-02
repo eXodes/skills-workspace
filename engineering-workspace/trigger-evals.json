@@ -1,0 +1,58 @@
+[
+  {
+    "query": "I'm about to deploy our API to prod, what should I check first?",
+    "should_trigger": true
+  },
+  {
+    "query": "can you review this PR diff for security issues?",
+    "should_trigger": true
+  },
+  {
+    "query": "write a blameless postmortem for last night's outage",
+    "should_trigger": true
+  },
+  {
+    "query": "how should we architect a notification service that handles 10k events per second?",
+    "should_trigger": true
+  },
+  {
+    "query": "what tests do we need for this payment flow?",
+    "should_trigger": true
+  },
+  {
+    "query": "help me write a README for this repo",
+    "should_trigger": true
+  },
+  {
+    "query": "this endpoint works locally but returns 500 in staging, how do I debug it?",
+    "should_trigger": true
+  },
+  {
+    "query": "draft my standup from yesterday's commits",
+    "should_trigger": true
+  },
+  {
+    "query": "how do I learn Python coming from JavaScript?",
+    "should_trigger": false
+  },
+  {
+    "query": "what's the best way to cook risotto?",
+    "should_trigger": false
+  },
+  {
+    "query": "pick a color palette for my landing page",
+    "should_trigger": false
+  },
+  {
+    "query": "explain the difference between TCP and UDP",
+    "should_trigger": false
+  },
+  {
+    "query": "help me write a cover letter for a PM role",
+    "should_trigger": false
+  },
+  {
+    "query": "which design pattern fits a plugin system?",
+    "should_trigger": false
+  }
+]

@@ -1,0 +1,30 @@
+{
+  "expectations": [
+    {
+      "text": "Contains a button or link element as a primary call-to-action",
+      "passed": true,
+      "evidence": "button.btn-primary 'Add your first transaction'"
+    },
+    {
+      "text": "The text is more than a terse error message \u2014 it explains what will appear and encourages action",
+      "passed": true,
+      "evidence": "Explains 'your latest activity will show up here so you can track it at a glance' plus CTA"
+    },
+    {
+      "text": "Includes a visual element: icon, illustration, SVG, or decorative graphic area",
+      "passed": true,
+      "evidence": "Ghost-row illustration block with aria-hidden"
+    },
+    {
+      "text": "The CSS uses hsl() notation for color values",
+      "passed": true,
+      "evidence": "Color tokens/palette defined in hsl() (e.g. hsl(220, 9%, 42%)); only incidental #fff/rgba shadow values remain"
+    }
+  ],
+  "summary": {
+    "passed": 4,
+    "failed": 0,
+    "total": 4,
+    "pass_rate": 1.0
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "expectations": [
+    {
+      "text": "The response explicitly identifies the issue as a visual hierarchy problem, not just generic 'it looks flat'",
+      "passed": true,
+      "evidence": "Opens by naming 'Flat Hierarchy'; hierarchy defined"
+    },
+    {
+      "text": "The response mentions at least two of the three hierarchy tools: font size, font weight, and color/contrast",
+      "passed": true,
+      "evidence": "Names size, weight (600-700), color tools"
+    },
+    {
+      "text": "The response discusses different levels of content importance (primary, secondary, tertiary) and how to visually distinguish them",
+      "passed": true,
+      "evidence": "Resulting levels table primary/secondary/tertiary"
+    },
+    {
+      "text": "The response gives specific, actionable recommendations (e.g., specific font weights like 600-700, or specific color approaches like grey for secondary text) rather than only vague suggestions",
+      "passed": true,
+      "evidence": "Concrete px, weights, hex values given"
+    }
+  ],
+  "summary": {
+    "passed": 4,
+    "failed": 0,
+    "total": 4,
+    "pass_rate": 1.0
+  }
+}

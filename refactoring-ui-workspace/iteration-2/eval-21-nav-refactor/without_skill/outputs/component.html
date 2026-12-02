@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>App navigation</title>
+  <style>
+    body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; margin: 0; background: #f9fafb; color: #111827; }
+    nav { background: #fff; border-bottom: 1px solid #e5e7eb; box-shadow: 0 1px 2px rgba(0,0,0,.04); }
+    .nav-inner { display: flex; align-items: center; gap: 32px; max-width: 1200px; margin: 0 auto; padding: 0 24px; height: 64px; }
+    .nav-logo { display: flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 800; letter-spacing: -.02em; color: #111827; }
+    .nav-logo::before { content: ""; width: 28px; height: 28px; border-radius: 8px; background: linear-gradient(135deg, #6366f1, #4338ca); }
+    .nav-list { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; gap: 4px; flex: 1; }
+    .nav-item a { display: block; padding: 8px 12px; font-size: 14px; font-weight: 500; color: #4b5563; text-decoration: none; border-radius: 8px; }
+    .nav-item a:hover { background: #f3f4f6; color: #111827; }
+    .nav-item a:focus-visible { outline: 2px solid #4f46e5; outline-offset: 2px; }
+    .nav-item.active a { background: #eef2ff; color: #4338ca; font-weight: 600; }
+    .nav-item.cta { margin-left: auto; }
+    .nav-item.cta a { background: #4f46e5; color: #fff; font-weight: 600; padding: 8px 16px; }
+    .nav-item.cta a:hover { background: #4338ca; color: #fff; }
+
+    .page { max-width: 1200px; margin: 0 auto; padding: 32px 24px; }
+    h1 { font-size: 28px; font-weight: 700; letter-spacing: -.01em; margin: 0 0 8px; }
+    p { font-size: 15px; line-height: 1.6; color: #6b7280; margin: 0; }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-inner">
+      <div class="nav-logo">MyApp</div>
+      <ul class="nav-list">
+        <li class="nav-item active"><a href="#" aria-current="page">Dashboard</a></li>
+        <li class="nav-item"><a href="#">Projects</a></li>
+        <li class="nav-item"><a href="#">Team</a></li>
+        <li class="nav-item"><a href="#">Analytics</a></li>
+        <li class="nav-item"><a href="#">Settings</a></li>
+        <li class="nav-item cta"><a href="#">Upgrade</a></li>
+      </ul>
+    </div>
+  </nav>
+  <div class="page">
+    <h1>Dashboard</h1>
+    <p>Welcome back. Here's what's happening with your projects today.</p>
+  </div>
+</body>
+</html>

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recent Transactions - Empty State</title>
+<style>
+  :root {
+    --grey-50: hsl(220, 25%, 97%);
+    --grey-100: hsl(220, 20%, 94%);
+    --grey-200: hsl(220, 16%, 90%);
+    --grey-500: hsl(220, 9%, 42%);
+    --grey-900: hsl(220, 26%, 12%);
+    --blue-50: hsl(214, 100%, 96%);
+    --blue-100: hsl(214, 95%, 92%);
+    --blue-300: hsl(212, 96%, 78%);
+    --blue-600: hsl(221, 83%, 48%);
+    --blue-700: hsl(224, 76%, 40%);
+
+    --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+    --space-6: 24px; --space-8: 32px; --space-12: 48px; --space-16: 64px;
+
+    --shadow-sm: 0 1px 3px rgba(16, 24, 40, 0.1), 0 1px 2px rgba(16, 24, 40, 0.06);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: var(--space-6);
+    background: var(--grey-50);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--grey-900);
+    line-height: 1.5;
+  }
+
+  .panel {
+    width: 100%;
+    max-width: 640px;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+  }
+
+  .panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-4) var(--space-6);
+    border-bottom: 1px solid var(--grey-200);
+  }
+  .panel-header h2 { margin: 0; font-size: 16px; font-weight: 600; }
+  .panel-header a {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--grey-500);
+    text-decoration: none;
+  }
+  .panel-header a:hover { text-decoration: underline; }
+
+  .empty {
+    padding: var(--space-12) var(--space-6) var(--space-16);
+    text-align: center;
+  }
+
+  /* Illustration: a ghost transaction list, not a scaled-up UI icon */
+  .illustration {
+    width: 240px;
+    margin: 0 auto var(--space-8);
+    padding: var(--space-4);
+    background: var(--grey-50);
+    border-radius: 12px;
+    text-align: left;
+  }
+  .ghost-row {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-3);
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: var(--shadow-sm);
+  }
+  .ghost-row + .ghost-row { margin-top: var(--space-2); }
+  .ghost-row:nth-child(2) { opacity: 0.6; }
+  .ghost-row:nth-child(3) { opacity: 0.3; }
+  .ghost-dot { flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--blue-100); }
+  .ghost-lines { flex: 1; }
+  .ghost-lines i { display: block; height: 8px; border-radius: 4px; background: var(--grey-200); }
+  .ghost-lines i + i { width: 60%; margin-top: 6px; background: var(--grey-100); }
+  .ghost-amount { flex: none; width: 40px; height: 8px; border-radius: 4px; background: var(--grey-200); }
+
+  .empty h3 {
+    margin: 0 0 var(--space-2);
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+  .empty p {
+    margin: 0 auto var(--space-8);
+    max-width: 40ch;
+    font-size: 16px;
+    color: var(--grey-500);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: var(--space-4) var(--space-6);
+  }
+
+  .btn-primary {
+    padding: var(--space-3) var(--space-6);
+    font: inherit;
+    font-size: 16px;
+    font-weight: 600;
+    color: #fff;
+    background: var(--blue-600);
+    border: 0;
+    border-radius: 8px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15), 0 1px 3px rgba(16, 24, 40, 0.2);
+    cursor: pointer;
+  }
+  .btn-primary:hover { background: var(--blue-700); }
+
+  .link-secondary {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--blue-700);
+    text-decoration: none;
+  }
+  .link-secondary:hover { text-decoration: underline; }
+
+  .btn-primary:focus-visible,
+  .link-secondary:focus-visible { outline: 3px solid var(--blue-300); outline-offset: 2px; border-radius: 4px; }
+</style>
+</head>
+<body>
+  <section class="panel" aria-labelledby="tx-title">
+    <header class="panel-header">
+      <h2 id="tx-title">Recent Transactions</h2>
+      <a href="#">View all</a>
+    </header>
+
+    <div class="empty">
+      <div class="illustration" aria-hidden="true">
+        <div class="ghost-row"><span class="ghost-dot"></span><span class="ghost-lines"><i></i><i></i></span><span class="ghost-amount"></span></div>
+        <div class="ghost-row"><span class="ghost-dot"></span><span class="ghost-lines"><i></i><i></i></span><span class="ghost-amount"></span></div>
+        <div class="ghost-row"><span class="ghost-dot"></span><span class="ghost-lines"><i></i><i></i></span><span class="ghost-amount"></span></div>
+      </div>
+
+      <h3>No transactions yet</h3>
+      <p>When you send or receive money, your latest activity will show up here so you can track it at a glance.</p>
+
+      <div class="actions">
+        <button class="btn-primary" type="button">Add your first transaction</button>
+        <a class="link-secondary" href="#">Import from a bank account</a>
+      </div>
+    </div>
+  </section>
+</body>
+</html>

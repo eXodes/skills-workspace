@@ -1,0 +1,30 @@
+{
+  "expectations": [
+    {
+      "text": "response lists security checks such as authorization on the endpoint, input validation, or cache poisoning/cross-user leakage",
+      "passed": true,
+      "evidence": "IDOR, cache key scoping, Cache-Control private, schema validation, key injection"
+    },
+    {
+      "text": "response covers performance concerns such as cache keys, TTL, invalidation, or stampedes",
+      "passed": true,
+      "evidence": "Invalidation, TTL, stampede, negative caching"
+    },
+    {
+      "text": "response mentions stale data, invalidation on preference update, or error handling",
+      "passed": true,
+      "evidence": "'Writes must invalidate...', 'serves stale data', cache failure fallback"
+    },
+    {
+      "text": "response gives concrete things to check or fix, not generic advice",
+      "passed": true,
+      "evidence": "Specific checks (Vary: Authorization, ETag, hash keys); caveat: no diff provided"
+    }
+  ],
+  "summary": {
+    "passed": 4,
+    "failed": 0,
+    "total": 4,
+    "pass_rate": 1.0
+  }
+}

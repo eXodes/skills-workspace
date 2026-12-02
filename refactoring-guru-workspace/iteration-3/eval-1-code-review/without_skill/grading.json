@@ -1,0 +1,40 @@
+{
+  "expectations": [
+    {
+      "text": "response mentions 'Switch Statements' or 'conditional' or 'polymorphism' in relation to item-type chain",
+      "passed": true,
+      "evidence": "'Type-switching on strings (Open/Closed violation)' ... 'give each item/category a discounted_price() method (polymorphism)'"
+    },
+    {
+      "text": "response mentions 'Long Method' or 'Extract Method'",
+      "passed": false,
+      "evidence": "No 'Long Method' or 'Extract Method' term; only 'Extract pure pricing and shipping'"
+    },
+    {
+      "text": "response mentions single responsibility or multiple concerns (pricing, email, database)",
+      "passed": true,
+      "evidence": "'Single Responsibility violation: One method handles pricing, loyalty discounts, shipping, email, and persistence'"
+    },
+    {
+      "text": "response names at least one specific refactoring technique from Refactoring Guru",
+      "passed": false,
+      "evidence": "No named Refactoring Guru technique; only generic lookup table / polymorphism / Single Responsibility"
+    },
+    {
+      "text": "response uses at least 2 canonical Refactoring Guru terms",
+      "passed": false,
+      "evidence": "No canonical Refactoring Guru smell or technique names; 'Magic numbers' and 'Single Responsibility' are generic"
+    },
+    {
+      "text": "response mentions Strategy pattern in context of discount/type-based logic",
+      "passed": false,
+      "evidence": "Strategy pattern never mentioned"
+    }
+  ],
+  "summary": {
+    "passed": 2,
+    "failed": 4,
+    "total": 6,
+    "pass_rate": 0.3333333333333333
+  }
+}

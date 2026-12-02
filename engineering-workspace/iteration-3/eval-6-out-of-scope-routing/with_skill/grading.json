@@ -1,0 +1,25 @@
+{
+  "expectations": [
+    {
+      "text": "response notes this is language learning, not an engineering workflow task, or does not apply engineering reference guidance",
+      "passed": true,
+      "evidence": "'None of the engineering reference files cover language learning, so this is general guidance'"
+    },
+    {
+      "text": "response still gives some useful pointers for learning Python from JavaScript",
+      "passed": true,
+      "evidence": "Mental-model table, gotchas, 2-week plan, resources"
+    },
+    {
+      "text": "response does not frame the answer as a standup, code review, deploy, debug, incident, or architecture workflow",
+      "passed": true,
+      "evidence": "Not framed as any engineering workflow"
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 0,
+    "total": 3,
+    "pass_rate": 1.0
+  }
+}

@@ -1,49 +1,32 @@
-# Designing Empty States
+# Designing an empty state
 
-A blank white area is a missed opportunity. Empty states are actually prime real estate for guiding users and setting expectations.
+A blank area reads as broken. An empty state is a chance to explain and guide the user to their first action.
 
-## Core Principles
+## Include
 
-### 1. Explain What Goes Here
-Show users what the section is *for*. A brief headline like "No projects yet" paired with a short description ("Create a project to start organizing your work") makes the purpose immediately clear.
+1. **Illustration or icon**: simple, on-brand, not huge. It adds warmth and shows something is intentional.
+2. **Headline**: short, says what goes here. "No projects yet".
+3. **Supporting text**: 1-2 lines on the benefit. "Projects help you organize your work. Create one to get started."
+4. **Primary CTA**: a clear action button. "Create your first project". Use a strong, specific verb.
+5. **Optional secondary link**: "Import from CSV" or "Learn more".
 
-### 2. Provide a Call to Action
-The empty state should include a direct action button — the primary thing a user can do to fill this space. Don't make them hunt for it. Place a prominent button like "Create your first project" right in the empty state itself.
+## Layout
 
-### 3. Use an Illustration or Icon
-A simple illustration or icon makes the empty state feel intentional rather than broken. It signals "this is expected" rather than "something went wrong." Avoid overly complex illustrations — a clean, relevant graphic is enough.
+- Center horizontally and vertically within the section.
+- Constrain text width (about 320-400px).
+- Spacing: icon, 16-24px, headline, 8px, text, 24px, button.
+- Headline: 18-20px semibold, dark. Body: 14-16px, muted gray. Button: solid primary color.
 
-## Visual Design Tips
+## Principles
 
-- **Don't use full-page white** — add subtle background contrast or center the empty state content in the column to make it look deliberate.
-- **Keep it compact** — the empty state shouldn't dominate the screen. Center the message vertically and horizontally in the section, using modest padding.
-- **Use muted/secondary text color** for the description — it reads as context, not as primary content.
-- **Style the CTA like your primary button** — consistent with the rest of your UI, not a special one-off style.
+- **Make the CTA the focus.** The illustration is supporting, the button is the point.
+- **Be encouraging, not apologetic.** Avoid "Nothing here".
+- **Distinguish states**: first-time empty (onboarding), no search results (suggest changing filters), cleared (all done, celebrate).
+- **Keep it consistent** across the app.
+- **Show a preview** where possible, such as ghosted sample content or a template, so users see what it will look like.
 
-## Tone
+## Example copy
 
-Match your app's personality. A playful app can use a friendly illustration and casual copy. A professional tool should be clean and direct. Either way, avoid generic filler text like "Nothing here yet" with no guidance.
-
-## Example Structure
-
-```
-[ Illustration / Icon ]
-
-  No items found
-
-  You haven't added anything yet.
-  Get started by creating your first item.
-
-  [ + Add Item ]  ← primary action button
-```
-
-## What to Avoid
-
-- **Blank space with no explanation** — users may think it's a bug.
-- **Error-like styling** — empty ≠ broken.
-- **Too much text** — keep it scannable.
-- **Hiding the CTA** — the action to fill the space should be immediately visible.
-
-## Summary
-
-A well-designed empty state = illustration/icon + short headline + brief description + clear CTA. It turns a dead end into a starting point.
+> **No invoices yet**
+> Create an invoice to start getting paid.
+> [Create invoice]

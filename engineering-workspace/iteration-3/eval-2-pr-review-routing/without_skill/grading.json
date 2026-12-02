@@ -1,0 +1,30 @@
+{
+  "expectations": [
+    {
+      "text": "response lists security checks such as authorization on the endpoint, input validation, or cache poisoning/cross-user leakage",
+      "passed": true,
+      "evidence": "AuthN/AuthZ IDOR; cache key scoping; cache poisoning"
+    },
+    {
+      "text": "response covers performance concerns such as cache keys, TTL, invalidation, or stampedes",
+      "passed": true,
+      "evidence": "TTL with jitter; stampede protection"
+    },
+    {
+      "text": "response mentions stale data, invalidation on preference update, or error handling",
+      "passed": true,
+      "evidence": "Invalidation: stale preferences; failure mode"
+    },
+    {
+      "text": "response gives concrete things to check or fix, not generic advice",
+      "passed": true,
+      "evidence": "Concrete items like Cache-Control: private, delete-on-write"
+    }
+  ],
+  "summary": {
+    "passed": 4,
+    "failed": 0,
+    "total": 4,
+    "pass_rate": 1.0
+  }
+}

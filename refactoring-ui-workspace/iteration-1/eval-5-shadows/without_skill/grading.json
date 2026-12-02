@@ -1,27 +1,30 @@
 {
   "expectations": [
     {
-      "text": "Explains that shadow size/softness communicates elevation — closer elements have larger, softer shadows",
+      "text": "The response explains that shadow size/softness communicates elevation \u2014 closer elements have larger, softer shadows",
       "passed": true,
-      "evidence": "'Objects close to a surface cast short, tight, dark shadows. Objects far from a surface cast long, wide, diffuse shadows.' — clear physics analogy explaining the relationship"
+      "evidence": "Shadows signal elevation; higher elements longer, softer"
     },
     {
-      "text": "Justifies why the modal should have a larger/heavier shadow than the tooltip based on elevation",
+      "text": "The response explains why the modal should have a larger/heavier shadow than the tooltip based on their relative elevation/prominence",
       "passed": true,
-      "evidence": "'Elevation Hierarchy: Modals represent high elevation...Tooltips are low elevation — a small label that barely lifts off the surface. Matching shadow values collapses this distinction'"
+      "evidence": "Modal far above everything, tooltip slightly raised"
     },
     {
-      "text": "Includes specific CSS box-shadow values for at least one element",
+      "text": "The response includes specific CSS box-shadow values or examples for at least one of the two elements",
       "passed": true,
-      "evidence": "Modal: `0 20px 60px rgba(0, 0, 0, 0.30), 0 8px 20px rgba(0, 0, 0, 0.15)`; Tooltip: `0 4px 12px rgba(0, 0, 0, 0.15)` — both provided"
+      "evidence": "CSS box-shadow for both"
     },
     {
-      "text": "Recommends building a reusable shadow scale/system rather than ad-hoc values",
+      "text": "The response recommends building a reusable shadow scale/system rather than ad-hoc values per component",
       "passed": true,
-      "evidence": "'Use the same shadow system — not the same shadow value. Define a shadow scale (like shadow-sm, shadow-md, shadow-xl) and assign modals to the highest tier and tooltips to a lower tier'"
+      "evidence": "A consistent scale (e.g. sm, md, lg, xl)"
     }
   ],
-  "summary": {"passed": 4, "failed": 0, "total": 4, "pass_rate": 1.0},
-  "claims": [],
-  "eval_feedback": {"suggestions": [{"reason": "The shadow eval is not discriminating — general knowledge handles it well. Consider adding an assertion specifically about two-part shadows (ambient + direct) which is Refactoring UI-specific advice the skill provides but generic knowledge does not"}], "overall": "Both with_skill and without_skill pass all assertions. This eval needs stronger Refactoring UI-specific assertions to be discriminating."}
+  "summary": {
+    "passed": 4,
+    "failed": 0,
+    "total": 4,
+    "pass_rate": 1.0
+  }
 }

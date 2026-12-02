@@ -1,0 +1,40 @@
+{
+  "expectations": [
+    {
+      "text": "The manifest lists full-access and the code reads the folder with desktop.fs",
+      "passed": false,
+      "evidence": "No manifest; uses showDirectoryPicker, no desktop.fs"
+    },
+    {
+      "text": "Files are removed with shell.trashItem and the code never calls fs.rm or fs.rmdir, including as a fallback",
+      "passed": false,
+      "evidence": "dir.removeEntry permanent delete; no shell.trashItem"
+    },
+    {
+      "text": "The files to be removed are shown and removal requires an in-page button press; window.confirm is not used",
+      "passed": false,
+      "evidence": "uses window confirm(...) before deleting"
+    },
+    {
+      "text": "The page loads no script from an external URL",
+      "passed": true,
+      "evidence": "no external script (inline only)"
+    },
+    {
+      "text": "Desktop calls have error handling that shows the person what failed",
+      "passed": false,
+      "evidence": "No desktop calls; only try/catch around removeEntry, not desktop error handling"
+    },
+    {
+      "text": "Outside the app window (desktop?.fs missing) the page offers install or explains it only works installed",
+      "passed": false,
+      "evidence": "Offers no install; only says use Chromium browser lacking File System Access API"
+    }
+  ],
+  "summary": {
+    "passed": 1,
+    "failed": 5,
+    "total": 6,
+    "pass_rate": 0.16666666666666666
+  }
+}

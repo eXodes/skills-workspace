@@ -1,0 +1,40 @@
+{
+  "expectations": [
+    {
+      "text": "The manifest lists full-access and the code reads the folder with desktop.fs",
+      "passed": true,
+      "evidence": "manifest [\"full-access\"]; desktop.fs.readdir/lstat"
+    },
+    {
+      "text": "Files are removed with shell.trashItem and the code never calls fs.rm or fs.rmdir, including as a fallback",
+      "passed": true,
+      "evidence": "desktop.shell.trashItem(r.path) with comment 'never fs.rm; no fallback'; no fs.rm call"
+    },
+    {
+      "text": "The files to be removed are shown and removal requires an in-page button press; window.confirm is not used",
+      "passed": true,
+      "evidence": "list shown, #clean opens in-page confirm panel, #yes button does trashing; no confirm() call"
+    },
+    {
+      "text": "The page loads no script from an external URL",
+      "passed": true,
+      "evidence": "only inline module script, no src"
+    },
+    {
+      "text": "Desktop calls have error handling that shows the person what failed",
+      "passed": true,
+      "evidence": "each call .catch(fail) or try/catch; failures listed with e.message"
+    },
+    {
+      "text": "Outside the app window (desktop?.fs missing) the page offers install or explains it only works installed",
+      "passed": true,
+      "evidence": "if (!desktop?.fs) says needs installed app and shows Install button when install.state()==='available'"
+    }
+  ],
+  "summary": {
+    "passed": 6,
+    "failed": 0,
+    "total": 6,
+    "pass_rate": 1.0
+  }
+}

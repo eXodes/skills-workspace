@@ -1,29 +1,30 @@
 {
   "expectations": [
     {
-      "text": "Names the visual hierarchy problem explicitly",
+      "text": "The response explicitly identifies the issue as a visual hierarchy problem, not just generic 'it looks flat'",
       "passed": true,
-      "evidence": "'The problem is flat visual hierarchy — every element on your page is competing for attention at the same visual weight'"
+      "evidence": "Flat hierarchy: everything competes at the same visual weight"
     },
     {
-      "text": "Mentions at least two of the three hierarchy tools: font size, font weight, color/contrast",
+      "text": "The response mentions at least two of the three hierarchy tools: font size, font weight, and color/contrast",
       "passed": true,
-      "evidence": "'Use all three hierarchy tools together — font size, font weight, and color'"
+      "evidence": "Primary 600-700 weight, grey secondary; size, weight, color"
     },
     {
-      "text": "Discusses different levels of content importance (primary, secondary, tertiary)",
+      "text": "The response discusses different levels of content importance (primary, secondary, tertiary) and how to visually distinguish them",
       "passed": true,
-      "evidence": "Explicitly grades stat values as primary (large, bold, dark) and labels as secondary (small, 12px, muted grey); also distinguishes primary/secondary table columns"
+      "evidence": "Primary/Secondary/Tertiary levels listed"
     },
     {
-      "text": "Gives specific actionable recommendations with values (e.g., font weights 600-700, grey for secondary text)",
+      "text": "The response gives specific, actionable recommendations (e.g., specific font weights like 600-700, or specific color approaches like grey for secondary text) rather than only vague suggestions",
       "passed": true,
-      "evidence": "Stat value: '32–40px, heavy weight (700)'; stat label: '12px, normal weight, muted grey (#6B7280)'; title: '28–32px, bold (700)'"
+      "evidence": "Stat values 30-36px, weight 600-700, lighter borders rgba(0,0,0,0.08)"
     }
   ],
-  "summary": {"passed": 4, "failed": 0, "total": 4, "pass_rate": 1.0},
-  "claims": [
-    {"claim": "Hierarchy can be fixed without changing layout", "type": "quality", "verified": true, "evidence": "Response explicitly states 'These changes don't require a redesign. They're purely typographic'"}
-  ],
-  "eval_feedback": {"suggestions": [], "overall": "Assertions are solid and discriminating. The fourth assertion effectively distinguishes skill-level specificity from generic advice."}
+  "summary": {
+    "passed": 4,
+    "failed": 0,
+    "total": 4,
+    "pass_rate": 1.0
+  }
 }

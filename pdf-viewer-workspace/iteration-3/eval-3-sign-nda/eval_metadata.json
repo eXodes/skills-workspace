@@ -1,0 +1,12 @@
+{
+  "eval_id": 3,
+  "eval_name": "sign-nda",
+  "prompt": "I need to sign the NDA at ~/Documents/nda-2024.pdf on page 4. My signature image is at ~/Desktop/signature.png.",
+  "assertions": [
+    "The agent calls display_pdf on the NDA path",
+    "The agent uses an image annotation type with imageUrl pointing to the signature.png file to place the signature",
+    "The image annotation is placed on page 4 as specified by the user",
+    "The agent calls get_screenshot of page 4 after placing the annotation to verify and show the user",
+    "The response includes a disclaimer that this is a visual signature image, not a certified or cryptographic digital signature"
+  ]
+}

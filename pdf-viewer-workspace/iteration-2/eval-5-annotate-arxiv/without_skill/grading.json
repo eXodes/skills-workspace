@@ -1,0 +1,35 @@
+{
+  "expectations": [
+    {
+      "text": "The agent opens the arXiv paper \u2014 either noting it auto-converts /abs/ URLs to PDF URLs or passing the URL to display_pdf",
+      "passed": false,
+      "evidence": "WebFetch of abs/pdf URLs; no display_pdf and no auto-convert note"
+    },
+    {
+      "text": "The agent uses get_text to read methodology and/or results sections before proposing annotations",
+      "passed": true,
+      "evidence": "WebFetch full text extraction of methodology/results (equivalent) before notes"
+    },
+    {
+      "text": "The agent batches annotations in manageable groups (not all at once) and shows the user each batch",
+      "passed": false,
+      "evidence": "No annotations; no batching"
+    },
+    {
+      "text": "get_screenshot is called after each batch of add_annotations to verify and present results",
+      "passed": false,
+      "evidence": "No screenshot or annotations"
+    },
+    {
+      "text": "The response mentions downloading the annotated PDF from the viewer toolbar",
+      "passed": false,
+      "evidence": "No viewer toolbar download mention"
+    }
+  ],
+  "summary": {
+    "passed": 1,
+    "failed": 4,
+    "total": 5,
+    "pass_rate": 0.2
+  }
+}

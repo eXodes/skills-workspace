@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login</title>
+  <style>
+    :root {
+      --grey-50: hsl(220, 20%, 97%);
+      --grey-200: hsl(220, 14%, 88%);
+      --grey-300: hsl(220, 12%, 80%);
+      --grey-500: hsl(220, 9%, 46%);
+      --grey-600: hsl(220, 10%, 38%);
+      --grey-900: hsl(222, 28%, 14%);
+      --blue-100: hsl(220, 90%, 92%);
+      --blue-500: hsl(222, 82%, 52%);
+      --blue-600: hsl(222, 80%, 44%);
+      --blue-700: hsl(222, 78%, 36%);
+      --red-600: hsl(0, 70%, 42%);
+      --red-500: hsl(0, 72%, 52%);
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      margin: 0; padding: 48px 16px; background: var(--grey-50); color: var(--grey-900);
+      line-height: 1.5;
+    }
+    .form-container {
+      background: #fff; width: 100%; max-width: 384px; margin: 0 auto; padding: 32px;
+      border-radius: 12px;
+      box-shadow: 0 1px 3px hsla(222, 28%, 14%, .08), 0 10px 24px -6px hsla(222, 28%, 14%, .12);
+    }
+    h1 { font-size: 24px; line-height: 1.2; font-weight: 700; margin: 0 0 24px; letter-spacing: -0.01em; }
+    .field { margin-bottom: 20px; }
+    label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+    input {
+      width: 100%; font: inherit; font-size: 16px; color: var(--grey-900);
+      padding: 10px 12px; background: #fff;
+      border: 1px solid var(--grey-300); border-radius: 8px;
+    }
+    input::placeholder { color: var(--grey-500); opacity: .7; }
+    input:focus { outline: 3px solid var(--blue-100); border-color: var(--blue-500); }
+    input[aria-invalid="true"] { border-color: var(--red-500); }
+    input[aria-invalid="true"]:focus { outline-color: hsl(0, 90%, 92%); }
+    .error { display: flex; align-items: center; gap: 6px; margin-top: 6px; font-size: 14px; color: var(--red-600); }
+    .helper { display: block; margin-top: 6px; font-size: 14px; color: var(--grey-600); }
+    button {
+      width: 100%; font: inherit; font-size: 16px; font-weight: 600; color: #fff;
+      background: var(--blue-600); border: 0; border-radius: 8px; padding: 12px 16px;
+      margin-top: 8px; cursor: pointer;
+      box-shadow: 0 1px 2px hsla(222, 60%, 20%, .2);
+    }
+    button:hover { background: var(--blue-700); }
+    button:focus-visible { outline: 3px solid var(--blue-100); outline-offset: 2px; }
+    a { color: var(--blue-600); font-weight: 500; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .footer { margin-top: 20px; font-size: 14px; text-align: center; }
+    .footer.secondary { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--grey-200); color: var(--grey-600); }
+  </style>
+</head>
+<body>
+  <div class="form-container">
+    <h1>Log in to your account</h1>
+    <form>
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" type="email" placeholder="you@example.com" aria-invalid="true" aria-describedby="email-error">
+        <span class="error" id="email-error">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1a7 7 0 100 14A7 7 0 008 1zm-.75 3.5h1.5v4.5h-1.5V4.5zm.75 7.25a.9.9 0 110-1.8.9.9 0 010 1.8z"/></svg>
+          Email is required
+        </span>
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <input id="password" type="password" placeholder="••••••••" aria-describedby="password-help">
+        <span class="helper" id="password-help">Must be at least 8 characters</span>
+      </div>
+      <button type="submit">Log in</button>
+    </form>
+    <div class="footer"><a href="#">Forgot password?</a></div>
+    <div class="footer secondary">Don't have an account? <a href="#">Sign up</a></div>
+  </div>
+</body>
+</html>

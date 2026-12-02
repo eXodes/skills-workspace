@@ -1,0 +1,11 @@
+{
+  "eval_id": 5,
+  "eval_name": "multiply-replicate",
+  "prompt": "What's the difference between `*` and `!` in Strudel mini-notation? Like `note(\"c*3\")` vs `note(\"c!3\")`?",
+  "assertions": [
+    "Response explains that * plays the event N times faster (within the same duration slot)",
+    "Response explains that ! adds N identical events at normal speed (same duration each)",
+    "Response makes clear that * is faster while ! keeps the same tempo",
+    "Response includes code examples showing both * and ! usage"
+  ]
+}

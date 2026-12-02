@@ -1,0 +1,30 @@
+{
+  "expectations": [
+    {
+      "text": "The card uses box-shadow CSS property to create a sense of elevation",
+      "passed": true,
+      "evidence": "box-shadow on card"
+    },
+    {
+      "text": "The post title has a larger font-size or heavier font-weight than the excerpt text",
+      "passed": true,
+      "evidence": "title 20px vs excerpt 15px"
+    },
+    {
+      "text": "The author name or post metadata uses a lighter/muted color compared to the main body text",
+      "passed": false,
+      "evidence": "Author name inherits dark #111827, no lighter metadata color; only tag/excerpt colored"
+    },
+    {
+      "text": "The CSS uses hsl() notation for color values",
+      "passed": false,
+      "evidence": "All hex/rgba"
+    }
+  ],
+  "summary": {
+    "passed": 2,
+    "failed": 2,
+    "total": 4,
+    "pass_rate": 0.5
+  }
+}

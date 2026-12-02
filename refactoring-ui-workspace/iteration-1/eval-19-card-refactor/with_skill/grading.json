@@ -1,0 +1,30 @@
+{
+  "expectations": [
+    {
+      "text": "the CSS shown or saved in the response uses hsl() colors and no raw hex values for the main palette",
+      "passed": true,
+      "evidence": "Colors hsl() vars, e.g. --grey-900: hsl(222, 25%, 12%), hover hsl(217, 95%, 92%); no hex"
+    },
+    {
+      "text": "the card uses box-shadow for elevation",
+      "passed": true,
+      "evidence": ".card { box-shadow: var(--shadow-md) }"
+    },
+    {
+      "text": "muted or helper text is given a lighter color value and the response does not use opacity to fade text",
+      "passed": true,
+      "evidence": ".card-body p color: var(--grey-600); .author-time grey-500; no opacity"
+    },
+    {
+      "text": "the output has fewer border declarations than the input, which had 8 or more",
+      "passed": true,
+      "evidence": "Only one border declaration (button border: none) vs 8+ in input"
+    }
+  ],
+  "summary": {
+    "passed": 4,
+    "failed": 0,
+    "total": 4,
+    "pass_rate": 1.0
+  }
+}

@@ -1,0 +1,322 @@
+{
+  "metadata": {
+    "skill_name": "refactoring-guru",
+    "skill_path": "<path/to/skill>",
+    "executor_model": "claude-sonnet-5-5",
+    "analyzer_model": "claude-sonnet-5-5",
+    "timestamp": "2026-12-02T08:48:06Z",
+    "evals_run": [
+      1,
+      2,
+      3
+    ],
+    "runs_per_configuration": 1
+  },
+  "runs": [
+    {
+      "eval_id": 1,
+      "eval_name": "code-review",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 6,
+        "failed": 0,
+        "total": 6,
+        "time_seconds": null,
+        "tokens": null,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "response mentions 'Switch Statements' or 'conditional' or 'polymorphism' in relation to item-type chain",
+          "passed": true,
+          "evidence": "Names 'Switch Statements' for the item.type if/elif chain"
+        },
+        {
+          "text": "response mentions 'Long Method' or 'Extract Method'",
+          "passed": true,
+          "evidence": "Heading 'Long Method'; fix 'Extract Method'"
+        },
+        {
+          "text": "response mentions single responsibility or multiple concerns (pricing, email, database)",
+          "passed": true,
+          "evidence": "'does five jobs in one method: pricing, discounts, shipping, email, persistence'"
+        },
+        {
+          "text": "response names at least one specific refactoring technique from Refactoring Guru",
+          "passed": true,
+          "evidence": "Names Extract Method, Extract Class, Replace Conditional with Polymorphism, Move Method"
+        },
+        {
+          "text": "response uses at least 2 canonical Refactoring Guru terms",
+          "passed": true,
+          "evidence": "Uses Long Method, Switch Statements, Primitive Obsession, Feature Envy, Duplicate Code"
+        },
+        {
+          "text": "response mentions Strategy pattern in context of discount/type-based logic",
+          "passed": true,
+          "evidence": "'Replace Type Code with Strategy' and 'real Strategy classes' for type discounts"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 2,
+      "eval_name": "pattern-selection",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.6,
+        "passed": 3,
+        "failed": 2,
+        "total": 5,
+        "time_seconds": null,
+        "tokens": null,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "response recommends the Strategy pattern for export formats",
+          "passed": false,
+          "evidence": "Recommends Visitor; Strategy appears only as a rejected alternative"
+        },
+        {
+          "text": "response explains export format is the varying algorithm and the document is the context",
+          "passed": false,
+          "evidence": "Never frames the export format as the varying algorithm with the document as context"
+        },
+        {
+          "text": "response shows an exporter interface with format-specific implementations such as PDF, HTML, Markdown",
+          "passed": true,
+          "evidence": "Pseudo-code shows ExportVisitor with PdfExporter, HtmlExporter, MarkdownExporter"
+        },
+        {
+          "text": "response says new formats like DOCX or EPUB are added as new classes without modifying existing ones",
+          "passed": true,
+          "evidence": "'Adding DOCX means adding one class. No existing element or exporter changes (Open/Closed)'"
+        },
+        {
+          "text": "response mentions Template Method or Visitor as an alternative with a trade-off",
+          "passed": true,
+          "evidence": "Template Method listed as alternative: inheritance, one subclass per format, fixed skeleton"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 3,
+      "eval_name": "smell-and-pattern",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.8,
+        "passed": 4,
+        "failed": 1,
+        "total": 5,
+        "time_seconds": null,
+        "tokens": null,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "response names Shotgun Surgery for touching every method when adding a channel",
+          "passed": true,
+          "evidence": "Heading 'Shotgun Surgery: significant'"
+        },
+        {
+          "text": "response names Divergent Change because the methods change for both rules and channels",
+          "passed": true,
+          "evidence": "Heading 'Divergent Change / Large Class': changes for user-data, notification, audit, security reasons"
+        },
+        {
+          "text": "response names Feature Envy or says UserService does notification work",
+          "passed": true,
+          "evidence": "'Extract Class for notification'; UserService mixes in notification fan-out"
+        },
+        {
+          "text": "response recommends Observer, with events like EmailChanged and notification channels as subscribers",
+          "passed": false,
+          "evidence": "Recommends Strategy-style channels; Observer is mentioned only to skip it ('I'd skip a full event bus')"
+        },
+        {
+          "text": "response says adding a channel means registering a new subscriber without touching UserService",
+          "passed": true,
+          "evidence": "'New channel = one new class plus one line... No UserService edits'"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 1,
+      "eval_name": "code-review",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.3333333333333333,
+        "passed": 2,
+        "failed": 4,
+        "total": 6,
+        "time_seconds": null,
+        "tokens": null,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "response mentions 'Switch Statements' or 'conditional' or 'polymorphism' in relation to item-type chain",
+          "passed": false,
+          "evidence": "Calls it 'Type-based if/elif chain' and 'per-type pricing strategy'; never says Switch Statements, conditional or polymorphism"
+        },
+        {
+          "text": "response mentions 'Long Method' or 'Extract Method'",
+          "passed": false,
+          "evidence": "Neither 'Long Method' nor 'Extract Method' appears"
+        },
+        {
+          "text": "response mentions single responsibility or multiple concerns (pricing, email, database)",
+          "passed": true,
+          "evidence": "'One method does everything... violates single responsibility'"
+        },
+        {
+          "text": "response names at least one specific refactoring technique from Refactoring Guru",
+          "passed": false,
+          "evidence": "No named Refactoring Guru technique; only generic advice (inject a mailer, rate table)"
+        },
+        {
+          "text": "response uses at least 2 canonical Refactoring Guru terms",
+          "passed": false,
+          "evidence": "Only generic terms (magic numbers, redundant branch); no canonical smell or refactoring names"
+        },
+        {
+          "text": "response mentions Strategy pattern in context of discount/type-based logic",
+          "passed": true,
+          "evidence": "'Use a rate table or a per-type pricing strategy' for the type-based discount logic"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 2,
+      "eval_name": "pattern-selection",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.8,
+        "passed": 4,
+        "failed": 1,
+        "total": 5,
+        "time_seconds": null,
+        "tokens": null,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "response recommends the Strategy pattern for export formats",
+          "passed": true,
+          "evidence": "'Use Strategy (one exporter class per format)... Strategy + Visitor'"
+        },
+        {
+          "text": "response explains export format is the varying algorithm and the document is the context",
+          "passed": false,
+          "evidence": "Does not state that the format is the varying algorithm with the document as context"
+        },
+        {
+          "text": "response shows an exporter interface with format-specific implementations such as PDF, HTML, Markdown",
+          "passed": true,
+          "evidence": "Exporter interface with PdfExporter, HtmlExporter, MarkdownExporter and TS code"
+        },
+        {
+          "text": "response says new formats like DOCX or EPUB are added as new classes without modifying existing ones",
+          "passed": true,
+          "evidence": "'Adding DOCX: write DocxExporter, add one line to the registry. Nothing else changes.'"
+        },
+        {
+          "text": "response mentions Template Method or Visitor as an alternative with a trade-off",
+          "passed": true,
+          "evidence": "Template Method covered with a trade-off; Visitor trade-off table also given"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 3,
+      "eval_name": "smell-and-pattern",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 5,
+        "failed": 0,
+        "total": 5,
+        "time_seconds": null,
+        "tokens": null,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "response names Shotgun Surgery for touching every method when adding a channel",
+          "passed": true,
+          "evidence": "'Shotgun Surgery: one change (new channel) touches many places'"
+        },
+        {
+          "text": "response names Divergent Change because the methods change for both rules and channels",
+          "passed": true,
+          "evidence": "'Divergent Change: UserService changes for user rules, notification rules, audit and security'"
+        },
+        {
+          "text": "response names Feature Envy or says UserService does notification work",
+          "passed": true,
+          "evidence": "'Feature Envy / Data Clumps: ... Channel details leak into the service'"
+        },
+        {
+          "text": "response recommends Observer, with events like EmailChanged and notification channels as subscribers",
+          "passed": true,
+          "evidence": "'Observer-style fan-out'; optional full Observer with EmailChanged/PasswordChanged events"
+        },
+        {
+          "text": "response says adding a channel means registering a new subscriber without touching UserService",
+          "passed": true,
+          "evidence": "'New channel: one new class plus one line in the composition root. UserService is untouched.'"
+        }
+      ],
+      "notes": []
+    }
+  ],
+  "run_summary": {
+    "with_skill": {
+      "pass_rate": {
+        "mean": 0.8,
+        "stddev": 0.2,
+        "min": 0.6,
+        "max": 1.0
+      },
+      "time_seconds": null,
+      "tokens": null
+    },
+    "without_skill": {
+      "pass_rate": {
+        "mean": 0.7111,
+        "stddev": 0.3421,
+        "min": 0.3333,
+        "max": 1.0
+      },
+      "time_seconds": null,
+      "tokens": null
+    },
+    "delta": {
+      "pass_rate": "+0.09",
+      "time_seconds": null,
+      "tokens": null
+    }
+  },
+  "notes": [
+    "Time recorded for 0 of 3 with_skill runs, 0 of 3 without_skill runs, so there is no time delta.",
+    "Token count recorded for 0 of 3 with_skill runs, 0 of 3 without_skill runs, so there is no token count delta."
+  ]
+}

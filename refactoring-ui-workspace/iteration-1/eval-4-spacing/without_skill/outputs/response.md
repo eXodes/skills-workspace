@@ -1,75 +1,31 @@
-# Fixing Form Label-to-Input Spacing
+# Fixing jumbled spacing
 
-## The Core Problem: Proximity
+Core principle: **proximity signals relationship**. Space between related things should be smaller than space between unrelated things.
 
-When labels and inputs feel jumbled, it's almost always a **proximity problem**. The visual distance between a label and its input should be *smaller* than the distance between consecutive form groups. If all gaps are equal, the eye can't group them.
+## Form fields: label belongs to its input
 
-## The Fix: Unequal Spacing
+The usual bug is equal spacing above and below the label.
 
-Use the **law of proximity** deliberately:
-
-```
-[Label A]        ← close to its input (e.g., 4–6px gap)
-[Input A]
-
-                 ← larger gap between groups (e.g., 24–32px)
-
-[Label B]        ← close to its input (e.g., 4–6px gap)
-[Input B]
-```
-
-The space *between* groups should be **3–5× larger** than the space between a label and its own input.
-
-### Recommended values (as a starting point):
-- Label → Input gap: `4px–8px`
-- Input → Next label gap: `20px–32px`
-
----
-
-## Specific Techniques
-
-### 1. Reduce label-to-input spacing
-Set `margin-bottom` on labels to a small value (e.g., `4px`). This visually "attaches" the label to its field.
+- Label to its input: **4 to 8px**
+- Between one field group and the next: **20 to 24px** (at least 2-3x the label gap)
 
 ```css
-label {
-  display: block;
-  margin-bottom: 4px;
-}
+.field { display: flex; flex-direction: column; gap: 6px; }
+.form  { display: grid; gap: 24px; }
 ```
 
-### 2. Increase spacing between form groups
-Wrap each label+input pair in a container and space those containers apart.
+Also:
+- Put the label **above** the input, left-aligned, small and medium weight.
+- Keep helper/error text close to the input (4px), below it.
+- Group related fields (address, payment) with extra space or a heading between groups.
 
-```css
-.form-group {
-  margin-bottom: 24px;
-}
-```
+## Page sections
 
-### 3. Use consistent alignment
-- **Left-aligned labels above inputs** are the easiest to scan and pair visually — especially in single-column forms.
-- Avoid inline labels at the same size/weight as surrounding text; they blend in.
+- Use a **spacing scale**, not arbitrary values: 4, 8, 12, 16, 24, 32, 48, 64, 96 (multiples of 4 or 8).
+- Rule: **spacing between sections > spacing within sections > spacing between elements within a group**. For example: 64px between sections, 24px between cards, 8px inside a card between title and body.
+- Err on the side of more whitespace. Start generous, then reduce.
+- Don't fix with borders or dividers first. Try spacing, then a background change, then a border as last resort.
 
-### 4. Differentiate label typography
-Make labels visually distinct from input text so the hierarchy is clear:
-- Slightly smaller font size (e.g., `12px–13px` vs `16px` for input text)
-- Heavier weight (`500` or `600`)
-- Muted color (e.g., `#6B7280` instead of full black)
+## Check
 
----
-
-## Quick Diagnostic Checklist
-
-| Problem | Fix |
-|---|---|
-| Label floats far above input | Reduce `margin-bottom` on label |
-| Groups bleed into each other | Increase `margin-bottom` on `.form-group` |
-| Can't tell label from regular text | Adjust weight, size, or color of labels |
-| Inline labels feel cramped | Switch to stacked (label above input) layout |
-
----
-
-## Summary
-
-The single most impactful change: **make the gap between a label and its input smaller than the gap between two separate form groups.** Everything else (typography, color) is secondary to getting the spatial relationships right.
+Squint. Groups should appear as distinct clusters with clear gaps between them. If everything is evenly spaced, nothing groups.

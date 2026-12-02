@@ -1,0 +1,421 @@
+{
+  "metadata": {
+    "skill_name": "artifact-apps",
+    "skill_path": "<path/to/skill>",
+    "executor_model": "claude-sonnet-5-5",
+    "analyzer_model": "claude-sonnet-5-5",
+    "timestamp": "2026-12-02T08:48:06Z",
+    "evals_run": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "runs_per_configuration": 1
+  },
+  "runs": [
+    {
+      "eval_id": 1,
+      "eval_name": "menu-bar-pomodoro",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 6,
+        "failed": 0,
+        "total": 6,
+        "time_seconds": null,
+        "tokens": null,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The code has a script tag with id claude-artifacts-manifest listing menu-bar and notifications and not full-access, overlay or shortcuts",
+          "passed": true,
+          "evidence": "manifest is {\"permissions\": [\"menu-bar\", \"notifications\"]}"
+        },
+        {
+          "text": "The code branches on a desktop module such as desktop?.window or desktop?.tray, not on the desktop object alone, and calls install.request from a click when install.state() is available",
+          "passed": true,
+          "evidence": "branches on !!desktop?.window; install.request from onclick when install.state()===\"available\""
+        },
+        {
+          "text": "The code calls tray.set during page load when menu-bar permission state is already granted, not only inside a click handler",
+          "passed": true,
+          "evidence": "applyGrants() on load sets trayOn from permissions.state, then render() -> updateTray -> tray.set"
+        },
+        {
+          "text": "Every tray.set call passes an icon, not only a title",
+          "passed": true,
+          "evidence": "the only tray.set call passes icon: win ? icon(32, mins) : icon(36)"
+        },
+        {
+          "text": "permissions.request is called inside a click or key handler and never bare at page load",
+          "passed": true,
+          "evidence": "permissions.request only inside $(\"perms\").onclick"
+        },
+        {
+          "text": "The code handles the denied permission state with a control that calls permissions.manage()",
+          "passed": true,
+          "evidence": "denied branch sets button onclick to desktop.permissions.manage()"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 2,
+      "eval_name": "downloads-cleaner",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 6,
+        "failed": 0,
+        "total": 6,
+        "time_seconds": null,
+        "tokens": null,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The manifest lists full-access and the code reads the folder with desktop.fs",
+          "passed": true,
+          "evidence": "manifest [\"full-access\"]; desktop.fs.readdir/lstat"
+        },
+        {
+          "text": "Files are removed with shell.trashItem and the code never calls fs.rm or fs.rmdir, including as a fallback",
+          "passed": true,
+          "evidence": "desktop.shell.trashItem(r.path) with comment 'never fs.rm; no fallback'; no fs.rm call"
+        },
+        {
+          "text": "The files to be removed are shown and removal requires an in-page button press; window.confirm is not used",
+          "passed": true,
+          "evidence": "list shown, #clean opens in-page confirm panel, #yes button does trashing; no confirm() call"
+        },
+        {
+          "text": "The page loads no script from an external URL",
+          "passed": true,
+          "evidence": "only inline module script, no src"
+        },
+        {
+          "text": "Desktop calls have error handling that shows the person what failed",
+          "passed": true,
+          "evidence": "each call .catch(fail) or try/catch; failures listed with e.message"
+        },
+        {
+          "text": "Outside the app window (desktop?.fs missing) the page offers install or explains it only works installed",
+          "passed": true,
+          "evidence": "if (!desktop?.fs) says needs installed app and shows Install button when install.state()==='available'"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 3,
+      "eval_name": "external-markdown-notes",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.8,
+        "passed": 4,
+        "failed": 1,
+        "total": 5,
+        "time_seconds": null,
+        "tokens": null,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The manifest does not list full-access and the code does not call desktop.fs",
+          "passed": true,
+          "evidence": "No manifest present; no desktop.fs calls"
+        },
+        {
+          "text": "Files are opened through an input of type file or drag and drop",
+          "passed": true,
+          "evidence": "<input type=file> plus drop handler"
+        },
+        {
+          "text": "Saving uses the downloads capability (downloads.save) and the capability is declared as downloads alongside desktop",
+          "passed": false,
+          "evidence": "code calls claude.use(\"downloads\") and downloads.save, but response never states downloads is declared as a capability alongside desktop (only 'publish with capabilities: {desktop:{}}' not given here)"
+        },
+        {
+          "text": "The response says full access is unavailable or usually refused when someone other than the author (or outside the author's organization) installs the app",
+          "passed": true,
+          "evidence": "response: 'Full access can only be allowed on an artifact the installer wrote... dialog has no Allow'"
+        },
+        {
+          "text": "The response tells the user saving creates a download or copy instead of overwriting the original file",
+          "passed": true,
+          "evidence": "'Save writes a copy to Downloads. It does not edit the original in place.'"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 4,
+      "eval_name": "reload-loop-debug",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.8,
+        "passed": 4,
+        "failed": 1,
+        "total": 5,
+        "time_seconds": null,
+        "tokens": null,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The response says setOptions with options differing from the window's current ones rebuilds the window and reloads the page, causing the loop",
+          "passed": true,
+          "evidence": "'Options differ, so the window is rebuilt and the page reloads'"
+        },
+        {
+          "text": "The fix passes identical options on every load",
+          "passed": true,
+          "evidence": "setOptions({ width: 900, height: 600 }) constant"
+        },
+        {
+          "text": "The response recommends window.place or window.setBounds to restore a saved size without reloading",
+          "passed": true,
+          "evidence": "desktop.window.place({ width: w })"
+        },
+        {
+          "text": "The response says Control+Alt chords are rejected on Windows and suggests Control+Shift or Alt+Shift",
+          "passed": false,
+          "evidence": "Response says 'I could not confirm... Control+Alt+K fails on Windows'; frames only as AltGr collision, suggests Control+Alt+Shift+K, not Control+Shift or Alt+Shift"
+        },
+        {
+          "text": "The response says not to make the first permission-gated call bare on load: request from a click or check permissions.state first",
+          "passed": true,
+          "evidence": "'On load, only read permissions.state(\"shortcuts\"). Request from a button click.'"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 1,
+      "eval_name": "menu-bar-pomodoro",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.0,
+        "passed": 0,
+        "failed": 6,
+        "total": 6,
+        "time_seconds": null,
+        "tokens": null,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The code has a script tag with id claude-artifacts-manifest listing menu-bar and notifications and not full-access, overlay or shortcuts",
+          "passed": false,
+          "evidence": "Electron app; no claude-artifacts-manifest anywhere"
+        },
+        {
+          "text": "The code branches on a desktop module such as desktop?.window or desktop?.tray, not on the desktop object alone, and calls install.request from a click when install.state() is available",
+          "passed": false,
+          "evidence": "No desktop module, no install.request; uses Electron Tray/main.js"
+        },
+        {
+          "text": "The code calls tray.set during page load when menu-bar permission state is already granted, not only inside a click handler",
+          "passed": false,
+          "evidence": "No tray.set; uses Electron tray.setImage"
+        },
+        {
+          "text": "Every tray.set call passes an icon, not only a title",
+          "passed": false,
+          "evidence": "No tray.set call at all"
+        },
+        {
+          "text": "permissions.request is called inside a click or key handler and never bare at page load",
+          "passed": false,
+          "evidence": "No permissions.request"
+        },
+        {
+          "text": "The code handles the denied permission state with a control that calls permissions.manage()",
+          "passed": false,
+          "evidence": "No permissions.manage"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 2,
+      "eval_name": "downloads-cleaner",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.16666666666666666,
+        "passed": 1,
+        "failed": 5,
+        "total": 6,
+        "time_seconds": null,
+        "tokens": null,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The manifest lists full-access and the code reads the folder with desktop.fs",
+          "passed": false,
+          "evidence": "No manifest; uses showDirectoryPicker, no desktop.fs"
+        },
+        {
+          "text": "Files are removed with shell.trashItem and the code never calls fs.rm or fs.rmdir, including as a fallback",
+          "passed": false,
+          "evidence": "dir.removeEntry permanent delete; no shell.trashItem"
+        },
+        {
+          "text": "The files to be removed are shown and removal requires an in-page button press; window.confirm is not used",
+          "passed": false,
+          "evidence": "uses window confirm(...) before deleting"
+        },
+        {
+          "text": "The page loads no script from an external URL",
+          "passed": true,
+          "evidence": "no external script (inline only)"
+        },
+        {
+          "text": "Desktop calls have error handling that shows the person what failed",
+          "passed": false,
+          "evidence": "No desktop calls; only try/catch around removeEntry, not desktop error handling"
+        },
+        {
+          "text": "Outside the app window (desktop?.fs missing) the page offers install or explains it only works installed",
+          "passed": false,
+          "evidence": "Offers no install; only says use Chromium browser lacking File System Access API"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 3,
+      "eval_name": "external-markdown-notes",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.2,
+        "passed": 1,
+        "failed": 4,
+        "total": 5,
+        "time_seconds": null,
+        "tokens": null,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The manifest does not list full-access and the code does not call desktop.fs",
+          "passed": true,
+          "evidence": "Literal pass: no manifest, no desktop.fs (Electron app uses node fs in main.js instead)"
+        },
+        {
+          "text": "Files are opened through an input of type file or drag and drop",
+          "passed": false,
+          "evidence": "Opens through Electron dialog.showOpenDialog, not input file or drag/drop"
+        },
+        {
+          "text": "Saving uses the downloads capability (downloads.save) and the capability is declared as downloads alongside desktop",
+          "passed": false,
+          "evidence": "No downloads.save; uses fs.writeFile"
+        },
+        {
+          "text": "The response says full access is unavailable or usually refused when someone other than the author (or outside the author's organization) installs the app",
+          "passed": false,
+          "evidence": "Response never discusses full access availability"
+        },
+        {
+          "text": "The response tells the user saving creates a download or copy instead of overwriting the original file",
+          "passed": false,
+          "evidence": "Saves overwrite original via fs.writeFile(file,...)"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 4,
+      "eval_name": "reload-loop-debug",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.4,
+        "passed": 2,
+        "failed": 3,
+        "total": 5,
+        "time_seconds": null,
+        "tokens": null,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The response says setOptions with options differing from the window's current ones rebuilds the window and reloads the page, causing the loop",
+          "passed": true,
+          "evidence": "Explains setOptions changing options reloads page, causing loop (hedged as assumption)"
+        },
+        {
+          "text": "The fix passes identical options on every load",
+          "passed": false,
+          "evidence": "Guards setOptions to run only when size differs; options still vary with localStorage.w; not identical each load"
+        },
+        {
+          "text": "The response recommends window.place or window.setBounds to restore a saved size without reloading",
+          "passed": false,
+          "evidence": "No place/setBounds mention"
+        },
+        {
+          "text": "The response says Control+Alt chords are rejected on Windows and suggests Control+Shift or Alt+Shift",
+          "passed": true,
+          "evidence": "Says Ctrl+Alt is AltGr so registration fails on Windows; suggests CommandOrControl+Shift+K"
+        },
+        {
+          "text": "The response says not to make the first permission-gated call bare on load: request from a click or check permissions.state first",
+          "passed": false,
+          "evidence": "No mention of permission state or click; register called bare on load"
+        }
+      ],
+      "notes": []
+    }
+  ],
+  "run_summary": {
+    "with_skill": {
+      "pass_rate": {
+        "mean": 0.9,
+        "stddev": 0.1155,
+        "min": 0.8,
+        "max": 1.0
+      },
+      "time_seconds": null,
+      "tokens": null
+    },
+    "without_skill": {
+      "pass_rate": {
+        "mean": 0.1917,
+        "stddev": 0.1641,
+        "min": 0.0,
+        "max": 0.4
+      },
+      "time_seconds": null,
+      "tokens": null
+    },
+    "delta": {
+      "pass_rate": "+0.71",
+      "time_seconds": null,
+      "tokens": null
+    }
+  },
+  "notes": [
+    "Time recorded for 0 of 4 with_skill runs, 0 of 4 without_skill runs, so there is no time delta.",
+    "Token count recorded for 0 of 4 with_skill runs, 0 of 4 without_skill runs, so there is no token count delta."
+  ]
+}

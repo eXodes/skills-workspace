@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pomodoro</title>
+<script type="application/json" id="claude-artifacts-manifest">
+{"permissions": ["menu-bar", "notifications"]}
+</script>
+<style>
+  :root { color-scheme: light dark; font-family: system-ui, sans-serif; }
+  body { margin: 0; min-height: 100vh; display: grid; place-content: center; gap: 1rem; text-align: center; }
+  #time { font-size: 4.5rem; font-variant-numeric: tabular-nums; margin: 0; }
+  #mode { margin: 0; opacity: .7; }
+  .row { display: flex; gap: .5rem; justify-content: center; }
+  button { font: inherit; padding: .5rem 1rem; }
+  #status { min-height: 1.2em; font-size: .85rem; opacity: .7; max-width: 22rem; }
+</style>
+</head>
+<body>
+<p id="mode">Focus</p>
+<p id="time">25:00</p>
+<div class="row">
+  <button id="toggle">Start</button>
+  <button id="reset">Reset</button>
+</div>
+<div class="row">
+  <button id="install" hidden>Install as app</button>
+  <button id="perms" hidden>Enable menu bar and notifications</button>
+</div>
+<p id="status"></p>
+
+<script type="module">
+const $ = (id) => document.getElementById(id);
+const note = (t) => ($("status").textContent = t);
+const report = (e) => note(`Unavailable: ${e.message}`);
+
+const SESSIONS = { Focus: 25 * 60, Break: 5 * 60 }; // seconds
+let mode = "Focus";
+let left = SESSIONS[mode];
+let endsAt = null; // wall-clock end; the interval can be throttled while the window is hidden
+
+const fmt = (s) => `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+
+// Black on transparent suits the Mac tray; Windows draws no title, so the
+// remaining minutes go into the icon itself.
+const icon = (size, text = "") => {
+  const c = Object.assign(document.createElement("canvas"), { width: size, height: size });
+  const g = c.getContext("2d");
+  if (text) {
+    g.font = `bold ${size * 0.7}px system-ui, sans-serif`;
+    g.textAlign = "center";
+    g.textBaseline = "middle";
+    g.fillText(text, size / 2, size / 2 + size * 0.04);
+  } else {
+    g.beginPath();
+    g.arc(size / 2, size / 2, size * 0.4, 0, 2 * Math.PI);
+    g.fill();
+  }
+  return c.toDataURL("image/png");
+};
+
+const desktop = await claude.use("desktop");
+const isDesktop = !!desktop?.window;
+const platform = isDesktop ? await desktop.os.platform().catch(() => "") : "";
+const win = platform === "win32";
+
+let trayOn = false;
+let notifyOn = false;
+let lastIconKey = "";
+
+const toggle = () => (endsAt ? pause() : start());
+const start = () => { endsAt = Date.now() + left * 1000; render(); };
+const pause = () => { left = Math.max(0, Math.ceil((endsAt - Date.now()) / 1000)); endsAt = null; render(); };
+const reset = () => { endsAt = null; left = SESSIONS[mode]; render(); };
+
+function render() {
+  const t = fmt(left);
+  $("time").textContent = t;
+  $("mode").textContent = mode;
+  $("toggle").textContent = endsAt ? "Pause" : "Start";
+  document.title = `${t} Pomodoro`;
+  if (trayOn) updateTray(t);
+}
+
+function updateTray(t) {
+  const mins = String(Math.ceil(left / 60));
+  // Re-set the tray only when something visible changed: Mac shows the title, Windows the minutes icon.
+  const key = win ? `${mins}|${endsAt ? 1 : 0}` : `${t}|${endsAt ? 1 : 0}`;
+  if (key === lastIconKey) return;
+  lastIconKey = key;
+  desktop.tray.set({
+    icon: win ? icon(32, mins) : icon(36),
+    iconIsTemplate: !win,
+    title: `${t}`,
+    toolTip: `${mode} ${t}`,
+    click: () => desktop.window.show(),
+    menu: [
+      { label: endsAt ? "Pause" : "Start", click: toggle },
+      { label: "Reset", click: reset },
+      { label: "Show", click: () => desktop.window.show() },
+    ],
+  }).catch(report);
+}
+
+async function sessionDone() {
+  endsAt = null;
+  const finished = mode;
+  mode = mode === "Focus" ? "Break" : "Focus";
+  left = SESSIONS[mode];
+  lastIconKey = "";
+  render();
+  if (notifyOn) {
+    await desktop.notification
+      .show({ body: finished === "Focus" ? "Focus session done. Take a 5 minute break." : "Break over. Ready for the next focus session?" })
+      .catch(report);
+  } else {
+    note(`${finished} finished.`);
+  }
+}
+
+setInterval(() => {
+  if (!endsAt) return;
+  left = Math.max(0, Math.ceil((endsAt - Date.now()) / 1000));
+  if (left === 0) sessionDone();
+  else render();
+}, 500);
+
+$("toggle").onclick = toggle;
+$("reset").onclick = reset;
+
+async function applyGrants() {
+  const [mb, n] = await Promise.all([
+    desktop.permissions.state("menu-bar"),
+    desktop.permissions.state("notifications"),
+  ]);
+  trayOn = mb === "granted";
+  notifyOn = n === "granted";
+  lastIconKey = "";
+  render();
+  return { mb, n };
+}
+
+if (!isDesktop) {
+  if ((await desktop?.install?.state()) === "available") {
+    $("install").hidden = false;
+    $("install").onclick = () => desktop.install.request().catch(report);
+  }
+  note("Timer works here. Install as an app for the menu bar and notifications.");
+} else {
+  desktop.app.dock.setIcon(icon(256, "25")).catch(report);
+  // Constant options: changing them reloads the page and would loop.
+  await desktop.window.setOptions({ width: 320, height: 340 }).catch(report);
+
+  const { mb, n } = await applyGrants().catch((e) => (report(e), {}));
+  if (mb === "denied" || n === "denied") {
+    $("perms").textContent = "Open permissions";
+    $("perms").hidden = false;
+    $("perms").onclick = () => desktop.permissions.manage().catch(report);
+  } else if (mb === "prompt" || n === "prompt") {
+    $("perms").hidden = false;
+    // Must come from a click: the window is hidden during install and asking then rejects ENOTSUP.
+    $("perms").onclick = async () => {
+      await desktop.permissions.request(["menu-bar", "notifications"]).catch(report);
+      await applyGrants().catch(report);
+      $("perms").hidden = trayOn && notifyOn;
+    };
+  }
+}
+render();
+</script>
+</body>
+</html>

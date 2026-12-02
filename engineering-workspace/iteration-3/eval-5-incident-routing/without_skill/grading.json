@@ -1,0 +1,30 @@
+{
+  "expectations": [
+    {
+      "text": "response starts with severity assessment and stabilizing or mitigating the outage before root-causing",
+      "passed": false,
+      "evidence": "Starts with 'Declare the incident' then 'Check the blast radius'; no severity level or severity assessment anywhere"
+    },
+    {
+      "text": "response mentions status updates, stakeholders, or an incident channel/commander",
+      "passed": true,
+      "evidence": "Incident commander, channel, status updates every 15 to 30 minutes"
+    },
+    {
+      "text": "response describes how to investigate the cache failure, such as timeline, logs, metrics, or recent changes",
+      "passed": true,
+      "evidence": "Preserve evidence, timeline correlation, recent changes, Redis INFO/SLOWLOG, cause table"
+    },
+    {
+      "text": "response mentions a blameless postmortem after resolution",
+      "passed": true,
+      "evidence": "Hold a blameless postmortem within a few days"
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 1,
+    "total": 4,
+    "pass_rate": 0.75
+  }
+}

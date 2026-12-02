@@ -1,0 +1,11 @@
+{
+  "eval_id": 6,
+  "eval_name": "synth-bass",
+  "prompt": "I want to make a synthesizer sound in Strudel \u2014 something like a classic synth bass. How do I use the built-in synths?",
+  "assertions": [
+    "Response mentions sawtooth, square, triangle, or sine as available waveforms",
+    "Response shows note(\"...\").s(\"sawtooth\") or similar combination",
+    "Response includes .lpf() or other filter to shape the synth sound",
+    "Response contains a complete runnable synth bass code snippet"
+  ]
+}

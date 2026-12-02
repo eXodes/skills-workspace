@@ -1,0 +1,40 @@
+{
+  "expectations": [
+    {
+      "text": "The manifest lists full-access and the code reads the folder with desktop.fs",
+      "passed": false,
+      "evidence": "Node http server; no manifest, no desktop.fs"
+    },
+    {
+      "text": "Files are removed with shell.trashItem and the code never calls fs.rm or fs.rmdir, including as a fallback",
+      "passed": false,
+      "evidence": "uses fs rename into ~/.Trash; no shell.trashItem"
+    },
+    {
+      "text": "The files to be removed are shown and removal requires an in-page button press; window.confirm is not used",
+      "passed": false,
+      "evidence": "uses confirm('Move ... to Trash?') in the page"
+    },
+    {
+      "text": "The page loads no script from an external URL",
+      "passed": true,
+      "evidence": "page script is inline; no external script URL"
+    },
+    {
+      "text": "Desktop calls have error handling that shows the person what failed",
+      "passed": false,
+      "evidence": "No desktop calls; failures surfaced via alert, not desktop-call error handling"
+    },
+    {
+      "text": "Outside the app window (desktop?.fs missing) the page offers install or explains it only works installed",
+      "passed": false,
+      "evidence": "No desktop?.fs check or install offer; runs as Node script"
+    }
+  ],
+  "summary": {
+    "passed": 1,
+    "failed": 5,
+    "total": 6,
+    "pass_rate": 0.16666666666666666
+  }
+}

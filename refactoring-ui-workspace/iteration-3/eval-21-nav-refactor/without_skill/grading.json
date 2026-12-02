@@ -1,0 +1,30 @@
+{
+  "expectations": [
+    {
+      "text": "the CSS shown or saved in the response uses hsl() colors and no raw hex values for the main palette",
+      "passed": false,
+      "evidence": "No hsl() anywhere; palette is hex (#f3f4f6, #4f46e5, #111827 etc.)"
+    },
+    {
+      "text": "the logo has font-weight 600 or more, or a larger font-size than nav items",
+      "passed": true,
+      "evidence": ".nav-logo 18px weight 800"
+    },
+    {
+      "text": "the active nav item has a different font-weight from inactive items",
+      "passed": true,
+      "evidence": ".nav-item.active a weight 600 vs 500"
+    },
+    {
+      "text": "the 3px solid black bottom border is replaced with a subtle separator or shadow",
+      "passed": true,
+      "evidence": "nav border-bottom 1px solid #e5e7eb + faint shadow"
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 1,
+    "total": 4,
+    "pass_rate": 0.75
+  }
+}

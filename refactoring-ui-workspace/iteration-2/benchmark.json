@@ -2,23 +2,38 @@
   "metadata": {
     "skill_name": "refactoring-ui",
     "skill_path": "<path/to/skill>",
-    "executor_model": "<model-name>",
-    "analyzer_model": "<model-name>",
-    "timestamp": "2026-04-15T17:01:42Z",
+    "executor_model": "claude-sonnet-5-5",
+    "analyzer_model": "claude-sonnet-5-5",
+    "timestamp": "2026-12-02T13:37:09Z",
     "evals_run": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
       8,
       9,
       10,
       11,
       12,
       13,
-      14
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21
     ],
-    "runs_per_configuration": 3
+    "runs_per_configuration": 1
   },
   "runs": [
     {
-      "eval_id": 10,
+      "eval_id": 1,
+      "eval_name": "visual-hierarchy",
       "configuration": "with_skill",
       "run_number": 1,
       "result": {
@@ -26,341 +41,803 @@
         "passed": 4,
         "failed": 0,
         "total": 4,
-        "time_seconds": 0.0,
-        "tokens": 0,
+        "time_seconds": null,
+        "tokens": null,
         "tool_calls": 0,
         "errors": 0
       },
       "expectations": [
         {
-          "text": "All color values use hsl() notation exclusively (not hex or rgb)",
+          "text": "The response explicitly identifies the issue as a visual hierarchy problem, not just generic 'it looks flat'",
           "passed": true,
-          "evidence": "101 hsl() uses; only 2 hex values in entire file (non-color usage in markup)"
+          "evidence": "Opens by naming 'Flat Hierarchy'; hierarchy defined"
         },
         {
-          "text": "Defines at least 5 distinct shades of the primary blue (light to dark)",
+          "text": "The response mentions at least two of the three hierarchy tools: font size, font weight, and color/contrast",
           "passed": true,
-          "evidence": "35 primary/blue CSS custom properties defined \u2014 full 9+ shade scale from 50 to 950"
+          "evidence": "Names size, weight (600-700), color tools"
         },
         {
-          "text": "Includes a neutral grey scale with at least 4 shades",
+          "text": "The response discusses different levels of content importance (primary, secondary, tertiary) and how to visually distinguish them",
           "passed": true,
-          "evidence": "Grey scale present with named variables; grey/neutral CSS variables found throughout"
+          "evidence": "Resulting levels table primary/secondary/tertiary"
         },
         {
-          "text": "Includes semantic colors for at least success (green) and danger/error (red)",
+          "text": "The response gives specific, actionable recommendations (e.g., specific font weights like 600-700, or specific color approaches like grey for secondary text) rather than only vague suggestions",
           "passed": true,
-          "evidence": "Semantic color section present with success, danger/error hsl() values defined"
-        }
-      ],
-      "notes": []
-    },
-    {
-      "eval_id": 11,
-      "configuration": "with_skill",
-      "run_number": 1,
-      "result": {
-        "pass_rate": 1.0,
-        "passed": 4,
-        "failed": 0,
-        "total": 4,
-        "time_seconds": 0.0,
-        "tokens": 0,
-        "tool_calls": 0,
-        "errors": 0
-      },
-      "expectations": [
-        {
-          "text": "The price/value element has the largest font-size in the card",
-          "passed": true,
-          "evidence": ".price-amount { font-size: 56px } \u2014 largest in the card; plan name is 30px, items are 15px"
-        },
-        {
-          "text": "Uses at least two distinct font-weight levels to establish hierarchy",
-          "passed": true,
-          "evidence": "Font-weights 400, 600, 700 \u2014 three distinct levels used across name, price, features, CTA"
-        },
-        {
-          "text": "CTA button is visually prominent (strong background color, not just outlined)",
-          "passed": true,
-          "evidence": "CTA button has solid hsl() background color \u2014 not an outline-only style"
-        },
-        {
-          "text": "Uses hsl() color notation",
-          "passed": true,
-          "evidence": "13 hsl() color values used throughout; only 2 hex values in file"
-        }
-      ],
-      "notes": []
-    },
-    {
-      "eval_id": 12,
-      "configuration": "with_skill",
-      "run_number": 1,
-      "result": {
-        "pass_rate": 1.0,
-        "passed": 4,
-        "failed": 0,
-        "total": 4,
-        "time_seconds": 0.0,
-        "tokens": 0,
-        "tool_calls": 0,
-        "errors": 0
-      },
-      "expectations": [
-        {
-          "text": "Body text has line-height of 1.5 or greater",
-          "passed": true,
-          "evidence": "body/paragraph uses line-height: var(--leading-relaxed) = 1.65, well above 1.5"
-        },
-        {
-          "text": "Defines at least 4 distinct font-size values across the type scale",
-          "passed": true,
-          "evidence": "7 distinct font-size values defined (22px, 13px, 11px, 36px, 12px, etc.)"
-        },
-        {
-          "text": "Body text container has a max-width to constrain line length",
-          "passed": true,
-          "evidence": "max-width applied to prose/body container, preventing overly long lines"
-        },
-        {
-          "text": "Uses at least 3 distinct font-weight values across heading levels and body",
-          "passed": true,
-          "evidence": "--weight-regular(400), --weight-medium(500), --weight-semibold(600), --weight-bold(700) \u2014 4 distinct weights"
-        }
-      ],
-      "notes": []
-    },
-    {
-      "eval_id": 13,
-      "configuration": "with_skill",
-      "run_number": 1,
-      "result": {
-        "pass_rate": 1.0,
-        "passed": 4,
-        "failed": 0,
-        "total": 4,
-        "time_seconds": 0.0,
-        "tokens": 0,
-        "tool_calls": 0,
-        "errors": 0
-      },
-      "expectations": [
-        {
-          "text": "Contains a call-to-action element (button or link) encouraging the user to take action",
-          "passed": true,
-          "evidence": "Two CTAs: 'Add Transaction' button and 'Connect Bank Account' button"
-        },
-        {
-          "text": "The copy is friendly and explanatory \u2014 not just a terse message like 'No transactions found'",
-          "passed": true,
-          "evidence": "'Your payments, transfers, and purchases will show up here. Add one manually or connect your bank to import automatically.' \u2014 explains what will appear and provides next steps"
-        },
-        {
-          "text": "Includes a visual element beyond just text (icon placeholder, illustration area, or decorative graphic)",
-          "passed": true,
-          "evidence": "SVG icon present in empty state area; decorative visual element in the component"
-        },
-        {
-          "text": "Uses hsl() color notation for colors",
-          "passed": true,
-          "evidence": "18 hsl() uses; 0 hex values \u2014 fully HSL-based color palette"
-        }
-      ],
-      "notes": []
-    },
-    {
-      "eval_id": 14,
-      "configuration": "with_skill",
-      "run_number": 1,
-      "result": {
-        "pass_rate": 1.0,
-        "passed": 4,
-        "failed": 0,
-        "total": 4,
-        "time_seconds": 0.0,
-        "tokens": 0,
-        "tool_calls": 0,
-        "errors": 0
-      },
-      "expectations": [
-        {
-          "text": "Uses box-shadow for card elevation/depth",
-          "passed": true,
-          "evidence": "box-shadow property present in card CSS"
-        },
-        {
-          "text": "Post title has higher visual weight than the excerpt (larger font-size or heavier font-weight)",
-          "passed": true,
-          "evidence": "5 distinct font-sizes used; title uses larger size/heavier weight than excerpt body text"
-        },
-        {
-          "text": "Author/metadata uses a visually muted color (lighter than body text) for secondary hierarchy",
-          "passed": true,
-          "evidence": "grey scale CSS variables present; author/metadata section uses a lighter hsl() color than main content"
-        },
-        {
-          "text": "Uses hsl() color notation",
-          "passed": true,
-          "evidence": "19 hsl() uses; 0 hex values \u2014 fully HSL-based"
-        }
-      ],
-      "notes": []
-    },
-    {
-      "eval_id": 8,
-      "configuration": "with_skill",
-      "run_number": 1,
-      "result": {
-        "pass_rate": 1.0,
-        "passed": 4,
-        "failed": 0,
-        "total": 4,
-        "time_seconds": 0.0,
-        "tokens": 0,
-        "tool_calls": 0,
-        "errors": 0
-      },
-      "expectations": [
-        {
-          "text": "Uses hsl() color notation for CSS color values",
-          "passed": true,
-          "evidence": "23 hsl() uses found; only 1 hex value in file (used in icon/SVG fill, not layout color)"
-        },
-        {
-          "text": "Applies at least two distinct font-weight values (heavier for value, lighter for label)",
-          "passed": true,
-          "evidence": "font-weight: 600 and 700 both present \u2014 metric value uses 700, label/secondary uses 600"
-        },
-        {
-          "text": "The metric value uses a visibly larger font-size than the label text",
-          "passed": true,
-          "evidence": "Metric value: 36px, label: 13px \u2014 clear size hierarchy"
-        },
-        {
-          "text": "Secondary text (label, metadata) uses a muted/lighter color distinct from primary value",
-          "passed": true,
-          "evidence": "Has distinct grey-scale colors for labels; grey scale variables present throughout"
-        }
-      ],
-      "notes": []
-    },
-    {
-      "eval_id": 9,
-      "configuration": "with_skill",
-      "run_number": 1,
-      "result": {
-        "pass_rate": 1.0,
-        "passed": 4,
-        "failed": 0,
-        "total": 4,
-        "time_seconds": 0.0,
-        "tokens": 0,
-        "tool_calls": 0,
-        "errors": 0
-      },
-      "expectations": [
-        {
-          "text": "Uses hsl() color notation for color values",
-          "passed": true,
-          "evidence": "13 hsl() uses; only 3 hex values in file"
-        },
-        {
-          "text": "Primary button uses font-weight >= 600 for strong visual emphasis",
-          "passed": true,
-          "evidence": "Font-weight values 400, 500, 600, 700 all present; button uses 600+ per CSS"
-        },
-        {
-          "text": "Label-to-input spacing is visually tighter than the spacing between separate form groups",
-          "passed": true,
-          "evidence": "CSS comment explicitly states 'tight label\u2192input spacing (4px), wider group\u2192group spacing (20px)'; .form-group uses gap: var(--space-1) \u2248 4px while .form uses gap: var(--space-5) \u2248 20px"
-        },
-        {
-          "text": "Input fields have a visible focus state or border styling",
-          "passed": true,
-          "evidence": "Inputs have explicit :focus state styling with box-shadow and border color change per CSS"
+          "evidence": "Concrete px, weights, hex values given"
         }
       ],
       "notes": []
     },
     {
       "eval_id": 10,
-      "configuration": "without_skill",
+      "eval_name": "color-system",
+      "configuration": "with_skill",
       "run_number": 1,
       "result": {
         "pass_rate": 0.75,
         "passed": 3,
         "failed": 1,
         "total": 4,
-        "time_seconds": 0.0,
-        "tokens": 0,
+        "time_seconds": null,
+        "tokens": null,
         "tool_calls": 0,
         "errors": 0
       },
       "expectations": [
         {
-          "text": "All color values use hsl() notation exclusively (not hex or rgb)",
+          "text": "All color variable values use hsl() notation \u2014 not hex or rgb",
           "passed": false,
-          "evidence": "0 hsl() uses; 134 hex color values \u2014 uses Tailwind-style hex palette (e.g. --color-primary-500: #3b82f6)"
+          "evidence": "Nearly all hsl but --color-surface: #fff is a hex color variable"
         },
         {
-          "text": "Defines at least 5 distinct shades of the primary blue (light to dark)",
+          "text": "At least 5 distinct shades of the primary blue are defined (from light to dark)",
           "passed": true,
-          "evidence": "--color-primary-50 through --color-primary-950: 11 shades defined (using hex)"
+          "evidence": "blue-50 to 900, 10 shades"
         },
         {
-          "text": "Includes a neutral grey scale with at least 4 shades",
+          "text": "A grey/neutral scale with at least 4 shades is defined",
           "passed": true,
-          "evidence": "--color-neutral-50 through --color-neutral-800: 8+ shades of neutral grey defined"
+          "evidence": "grey-50 to 900, 10 shades"
         },
         {
           "text": "Includes semantic colors for at least success (green) and danger/error (red)",
           "passed": true,
-          "evidence": "Semantic color section with success, warning, error/danger variables present"
+          "evidence": "green and red scales, plus amber, sky"
         }
       ],
       "notes": []
     },
     {
       "eval_id": 11,
-      "configuration": "without_skill",
+      "eval_name": "pricing-card",
+      "configuration": "with_skill",
       "run_number": 1,
       "result": {
-        "pass_rate": 0.75,
-        "passed": 3,
-        "failed": 1,
+        "pass_rate": 1.0,
+        "passed": 4,
+        "failed": 0,
         "total": 4,
-        "time_seconds": 0.0,
-        "tokens": 0,
+        "time_seconds": null,
+        "tokens": null,
         "tool_calls": 0,
         "errors": 0
       },
       "expectations": [
         {
-          "text": "The price/value element has the largest font-size in the card",
+          "text": "The price element ($49) has the largest font-size in the card",
           "passed": true,
-          "evidence": ".amount { font-size: 52px } \u2014 largest element; other text 11px-26px range"
+          "evidence": "amount 48px vs next largest 16px"
         },
         {
-          "text": "Uses at least two distinct font-weight levels to establish hierarchy",
+          "text": "At least two distinct font-weight values are used to establish visual hierarchy",
           "passed": true,
-          "evidence": "Font-weights 500, 700, 800, 900 \u2014 strong hierarchy, though heavier side of the scale"
+          "evidence": "700, 600 weights"
         },
         {
-          "text": "CTA button is visually prominent (strong background color, not just outlined)",
+          "text": "The Get Started button has a solid, high-contrast background color \u2014 not just an outline",
           "passed": true,
-          "evidence": ".cta-button { background: linear-gradient(135deg, #6366f1, #8b5cf6) } \u2014 solid gradient background"
+          "evidence": "cta solid blue-600 bg, white text"
         },
         {
-          "text": "Uses hsl() color notation",
-          "passed": false,
-          "evidence": "0 hsl() uses; 23 hex values \u2014 all colors in hex"
+          "text": "The CSS uses hsl() color notation",
+          "passed": true,
+          "evidence": "palette hsl(); #fff/rgba minor"
         }
       ],
       "notes": []
     },
     {
       "eval_id": 12,
+      "eval_name": "typography",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": null,
+        "tokens": null,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The body or paragraph text has a line-height of 1.5 or greater",
+          "passed": true,
+          "evidence": "body line-height 1.6"
+        },
+        {
+          "text": "The CSS defines at least 4 distinct font-size values across the type scale",
+          "passed": true,
+          "evidence": "9 font-size tokens"
+        },
+        {
+          "text": "Body text is constrained with a max-width to prevent overly long lines",
+          "passed": true,
+          "evidence": "p max-width: 65ch"
+        },
+        {
+          "text": "At least 3 different font-weight values appear across the type scale",
+          "passed": true,
+          "evidence": "weights 700, 600, 500 used"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 13,
+      "eval_name": "empty-state",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": null,
+        "tokens": null,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Contains a button or link element as a primary call-to-action",
+          "passed": true,
+          "evidence": "button.btn 'Add funds'"
+        },
+        {
+          "text": "The text is more than a terse error message \u2014 it explains what will appear and encourages action",
+          "passed": true,
+          "evidence": "Explains transactions will show up; encourages adding funds"
+        },
+        {
+          "text": "Includes a visual element: icon, illustration, SVG, or decorative graphic area",
+          "passed": true,
+          "evidence": "Inline SVG illustration"
+        },
+        {
+          "text": "The CSS uses hsl() notation for color values",
+          "passed": true,
+          "evidence": "palette hsl(); #fff minor"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 14,
+      "eval_name": "blog-card",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": null,
+        "tokens": null,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The card uses box-shadow CSS property to create a sense of elevation",
+          "passed": true,
+          "evidence": "box-shadow on card plus hover"
+        },
+        {
+          "text": "The post title has a larger font-size or heavier font-weight than the excerpt text",
+          "passed": true,
+          "evidence": "h2 20px/700 vs excerpt 16px"
+        },
+        {
+          "text": "The author name or post metadata uses a lighter/muted color compared to the main body text",
+          "passed": true,
+          "evidence": "date grey-500 lighter than body; excerpt grey-600"
+        },
+        {
+          "text": "The CSS uses hsl() notation for color values",
+          "passed": true,
+          "evidence": "palette hsl(); #fff/rgba minor"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 15,
+      "eval_name": "form-refactor",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.75,
+        "passed": 3,
+        "failed": 1,
+        "total": 4,
+        "time_seconds": null,
+        "tokens": null,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "the CSS shown or saved in the response uses hsl() colors and no raw hex values for the main palette",
+          "passed": true,
+          "evidence": "Palette in :root is all hsl(); only #fff for surfaces remains"
+        },
+        {
+          "text": "muted or helper text is given a lighter color value and the response does not use opacity to fade text",
+          "passed": false,
+          "evidence": "Helper uses solid grey-600, but input::placeholder sets opacity: .7 to fade text"
+        },
+        {
+          "text": "the CSS uses at least 2 distinct font-weight values, such as 400 and 600 or higher",
+          "passed": true,
+          "evidence": "font-weight 700, 600, 500 used"
+        },
+        {
+          "text": "the input border is no longer 2px solid #000000, and uses a lighter or thinner treatment",
+          "passed": true,
+          "evidence": "input border: 1px solid var(--grey-300)"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 16,
+      "eval_name": "dashboard-card-refactor",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": null,
+        "tokens": null,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "the CSS shown or saved in the response uses hsl() colors and no raw hex values for the main palette",
+          "passed": true,
+          "evidence": "Palette in :root is all hsl(); only #fff for surfaces remains"
+        },
+        {
+          "text": "the multi-color rainbow gradient background is not present in the output CSS",
+          "passed": true,
+          "evidence": "Card background #fff, no gradient"
+        },
+        {
+          "text": "the CSS uses at least 3 distinct font-size values",
+          "passed": true,
+          "evidence": "font sizes 12px, 36px, 14px"
+        },
+        {
+          "text": "muted or helper text is given a lighter color value and the response does not use opacity to fade text",
+          "passed": true,
+          "evidence": ".card-meta solid grey-600, no opacity"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 17,
+      "eval_name": "typography-refactor",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": null,
+        "tokens": null,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "the CSS shown or saved in the response uses hsl() colors and no raw hex values for the main palette",
+          "passed": true,
+          "evidence": "Palette in :root is all hsl(); only #fff for surfaces remains"
+        },
+        {
+          "text": "body text has line-height of 1.5 or more",
+          "passed": true,
+          "evidence": "body line-height 1.6"
+        },
+        {
+          "text": "the CSS uses at least 3 distinct font-size values",
+          "passed": true,
+          "evidence": "sizes 36, 24, 20, 16, 14, 12px"
+        },
+        {
+          "text": "the article has a max-width of 65ch or less, or 720px or less",
+          "passed": true,
+          "evidence": "article max-width: 65ch"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 18,
+      "eval_name": "cta-refactor",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": null,
+        "tokens": null,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "the CSS shown or saved in the response uses hsl() colors and no raw hex values for the main palette",
+          "passed": true,
+          "evidence": "Palette in :root is all hsl(); only #fff for surfaces remains"
+        },
+        {
+          "text": "at least one button has a solid filled background color as the primary action",
+          "passed": true,
+          "evidence": ".btn-primary background var(--blue-600), white text"
+        },
+        {
+          "text": "muted or helper text is given a lighter color value and the response does not use opacity to fade text",
+          "passed": true,
+          "evidence": "p uses solid grey-600; no opacity"
+        },
+        {
+          "text": "the CSS uses at least 2 distinct font-weight values, such as 400 and 600 or higher",
+          "passed": true,
+          "evidence": "font-weight 600, 500, 700 used"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 19,
+      "eval_name": "card-refactor",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": null,
+        "tokens": null,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "the CSS shown or saved in the response uses hsl() colors and no raw hex values for the main palette",
+          "passed": true,
+          "evidence": "Palette in :root is all hsl(); only #fff for surfaces remains"
+        },
+        {
+          "text": "the card uses box-shadow for elevation",
+          "passed": true,
+          "evidence": ".card has two-part box-shadow"
+        },
+        {
+          "text": "muted or helper text is given a lighter color value and the response does not use opacity to fade text",
+          "passed": true,
+          "evidence": "body p solid grey-600; no opacity"
+        },
+        {
+          "text": "the output has fewer border declarations than the input, which had 8 or more",
+          "passed": true,
+          "evidence": "Only 'border: 0' on button remains vs 11 in input"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 2,
+      "eval_name": "color-palette",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": null,
+        "tokens": null,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The response recommends using HSL (not hex or RGB) for defining the palette, with an explanation of why",
+          "passed": true,
+          "evidence": "'Work in HSL, not hex'; rationale: fix hue, vary saturation/lightness (thin but present)"
+        },
+        {
+          "text": "The response explains a multi-shade scale (e.g., 50 to 900, or 9 shades) and mentions different use cases for light vs dark shades",
+          "passed": true,
+          "evidence": "50-900 table with per-step use cases"
+        },
+        {
+          "text": "The response mentions that saturation needs to be adjusted as lightness changes to prevent shades from looking washed out or muddy",
+          "passed": true,
+          "evidence": "Light shades go grey/muddy; raise saturation for tints, lower for darkest"
+        },
+        {
+          "text": "The response mentions that the palette needs more than just the primary blue \u2014 including greys and/or semantic colors (danger, success, warning)",
+          "passed": true,
+          "evidence": "Greys plus danger/success/warning groups"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 20,
+      "eval_name": "color-palette-refactor",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": null,
+        "tokens": null,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "the CSS shown or saved in the response uses hsl() colors and no raw hex values for the main palette",
+          "passed": true,
+          "evidence": "Palette in :root is all hsl(); only #fff for surfaces remains (#fff for body bg and button text)"
+        },
+        {
+          "text": "#0000FF, #FF0000, #00FF00, #FFFF00 and #00FFFF are not present in the output",
+          "passed": true,
+          "evidence": "None of those hex values appear in CSS"
+        },
+        {
+          "text": "colors are defined as CSS custom properties like --color-primary and referenced with var()",
+          "passed": true,
+          "evidence": "--blue-*, --green-*, etc. defined in :root and used via var()"
+        },
+        {
+          "text": "alert backgrounds use light tinted versions of the semantic color",
+          "passed": true,
+          "evidence": "alerts use --blue-50, --green-50, --red-50"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 21,
+      "eval_name": "nav-refactor",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": null,
+        "tokens": null,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "the CSS shown or saved in the response uses hsl() colors and no raw hex values for the main palette",
+          "passed": true,
+          "evidence": "Palette in :root is all hsl(); only #fff for surfaces remains"
+        },
+        {
+          "text": "the logo has font-weight 600 or more, or a larger font-size than nav items",
+          "passed": true,
+          "evidence": ".nav-logo 18px / 800 vs 14px items"
+        },
+        {
+          "text": "the active nav item has a different font-weight from inactive items",
+          "passed": true,
+          "evidence": "active 600 vs inactive 500"
+        },
+        {
+          "text": "the 3px solid black bottom border is replaced with a subtle separator or shadow",
+          "passed": true,
+          "evidence": "nav uses hairline box-shadow, no border-bottom on nav"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 3,
+      "eval_name": "typography",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": null,
+        "tokens": null,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The response identifies that full-width text is too wide and recommends a maximum line length (around 45-75 characters or ~65ch)",
+          "passed": true,
+          "evidence": "Cap 45-75 chars, max-width: 65ch"
+        },
+        {
+          "text": "The response identifies that 1.2 line-height is too tight for body text and recommends a higher value (around 1.5-1.6)",
+          "passed": true,
+          "evidence": "1.2 is headline value; use 1.5-1.6"
+        },
+        {
+          "text": "The response explains that line-height should be proportional to line length (wider lines need more line-height)",
+          "passed": true,
+          "evidence": "'Line height should be proportional to line length'; table by width"
+        },
+        {
+          "text": "The response gives specific numeric recommendations (e.g., max-width: 65ch, line-height: 1.5)",
+          "passed": true,
+          "evidence": "65ch, 1.6 numeric CSS"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 4,
+      "eval_name": "spacing",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 3,
+        "failed": 0,
+        "total": 3,
+        "time_seconds": null,
+        "tokens": null,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The response identifies the issue as ambiguous spacing or unclear proximity between related elements",
+          "passed": true,
+          "evidence": "Titled Ambiguous Spacing; proximity explained"
+        },
+        {
+          "text": "The response explains that related elements (label + input) should be closer to each other than to unrelated elements (other form groups)",
+          "passed": true,
+          "evidence": "Closer to what they belong to than what they do not"
+        },
+        {
+          "text": "The response gives specific spacing values for label-to-input (small, e.g., 4-8px) vs group-to-group (larger, e.g., 16-24px)",
+          "passed": true,
+          "evidence": "Label 4-8px, groups 16-24px"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 5,
+      "eval_name": "shadows",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": null,
+        "tokens": null,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The response explains that shadow size/softness communicates elevation \u2014 closer elements have larger, softer shadows",
+          "passed": true,
+          "evidence": "Closer to user means larger, softer shadow"
+        },
+        {
+          "text": "The response explains why the modal should have a larger/heavier shadow than the tooltip based on their relative elevation/prominence",
+          "passed": true,
+          "evidence": "Modal topmost layer needs separation; tooltip low"
+        },
+        {
+          "text": "The response includes specific CSS box-shadow values or examples for at least one of the two elements",
+          "passed": true,
+          "evidence": "Full box-shadow CSS for both"
+        },
+        {
+          "text": "The response recommends building a reusable shadow scale/system rather than ad-hoc values per component",
+          "passed": true,
+          "evidence": "Named sm/md/lg/xl scale, 'Make it a system'"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 6,
+      "eval_name": "empty-state",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 3,
+        "failed": 0,
+        "total": 3,
+        "time_seconds": null,
+        "tokens": null,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The response frames the empty state as an important design opportunity, not just a fallback to handle",
+          "passed": true,
+          "evidence": "Blank area wastes first impression; 'treat this as a feature, not an afterthought'"
+        },
+        {
+          "text": "The response mentions at least two of the three components: acknowledging emptiness, explaining what will appear, and providing a call-to-action",
+          "passed": true,
+          "evidence": "Acknowledge, explain, one clear action"
+        },
+        {
+          "text": "The response gives guidance on the copy/text for the empty state, either with examples or principles (avoid terse messages like 'No items found')",
+          "passed": true,
+          "evidence": "Copy weak vs better example"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 7,
+      "eval_name": "design-process",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 3,
+        "failed": 0,
+        "total": 3,
+        "time_seconds": null,
+        "tokens": null,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The response identifies the issue as decision fatigue caused by unlimited choices, not a lack of design skill",
+          "passed": true,
+          "evidence": "'Cause: unlimited choices'; decision fatigue; not taste"
+        },
+        {
+          "text": "The response recommends defining design systems upfront (type scale, color palette, spacing scale) before starting to design",
+          "passed": true,
+          "evidence": "Define type, spacing, color systems up front"
+        },
+        {
+          "text": "The response explains how constrained options make decisions easier \u2014 process of elimination from a small set rather than choosing from unlimited values",
+          "passed": true,
+          "evidence": "Compare 2-3 neighbouring values in scale instead of limitless pool"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 8,
+      "eval_name": "stat-card",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": null,
+        "tokens": null,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The HTML/CSS uses hsl() color notation for color values rather than hex or rgb",
+          "passed": true,
+          "evidence": "Palette vars all hsl(); only #fff card bg and rgba shadow outside"
+        },
+        {
+          "text": "At least two distinct font-weight values are used \u2014 heavier weight for the primary metric value, lighter for the label",
+          "passed": true,
+          "evidence": "Label 500, value 700, badge 600"
+        },
+        {
+          "text": "The numeric metric value uses a larger font-size than the label text",
+          "passed": true,
+          "evidence": "Value 36px vs label 14px"
+        },
+        {
+          "text": "The label or secondary text uses a noticeably lighter/muted color than the primary metric value",
+          "passed": true,
+          "evidence": "Label grey-500 vs value grey-900"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 9,
+      "eval_name": "login-form",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": null,
+        "tokens": null,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The CSS uses hsl() notation for color values",
+          "passed": true,
+          "evidence": "Palette hsl(); only #fff and rgba shadows non-hsl"
+        },
+        {
+          "text": "The Sign In button uses font-weight 600 or higher, establishing it as the primary action",
+          "passed": true,
+          "evidence": "button font-weight 600"
+        },
+        {
+          "text": "The spacing between a label and its input is smaller than the spacing between separate form groups (proximity principle)",
+          "passed": true,
+          "evidence": "label margin-bottom 8px vs field gap 20px"
+        },
+        {
+          "text": "Input fields have visible border or background styling that distinguishes them from the form background",
+          "passed": true,
+          "evidence": "input border 1px grey-300"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 1,
+      "eval_name": "visual-hierarchy",
       "configuration": "without_skill",
       "run_number": 1,
       "result": {
@@ -368,37 +845,155 @@
         "passed": 4,
         "failed": 0,
         "total": 4,
-        "time_seconds": 0.0,
-        "tokens": 0,
+        "time_seconds": null,
+        "tokens": null,
         "tool_calls": 0,
         "errors": 0
       },
       "expectations": [
         {
-          "text": "Body text has line-height of 1.5 or greater",
+          "text": "The response explicitly identifies the issue as a visual hierarchy problem, not just generic 'it looks flat'",
           "passed": true,
-          "evidence": "body uses line-height: var(--leading-normal) where --leading-normal: 1.5; body line-height resolves to 1.5"
+          "evidence": "'Almost certainly hierarchy'"
         },
         {
-          "text": "Defines at least 4 distinct font-size values across the type scale",
+          "text": "The response mentions at least two of the three hierarchy tools: font size, font weight, and color/contrast",
           "passed": true,
-          "evidence": "8 font-size variables defined via CSS custom properties: --text-xs through --text-4xl"
+          "evidence": "Levers: size, weight, color listed"
         },
         {
-          "text": "Body text container has a max-width to constrain line length",
+          "text": "The response discusses different levels of content importance (primary, secondary, tertiary) and how to visually distinguish them",
           "passed": true,
-          "evidence": "max-width constraint applied to the main text container"
+          "evidence": "Primary/Secondary/Tertiary section"
         },
         {
-          "text": "Uses at least 3 distinct font-weight values across heading levels and body",
+          "text": "The response gives specific, actionable recommendations (e.g., specific font weights like 600-700, or specific color approaches like grey for secondary text) rather than only vague suggestions",
           "passed": true,
-          "evidence": "5 weight variables: --weight-regular(400), --weight-medium(500), --weight-semibold(600), --weight-bold(700), --weight-extrabold(800)"
+          "evidence": "Starter values table with px/weight/hex"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 10,
+      "eval_name": "color-system",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.75,
+        "passed": 3,
+        "failed": 1,
+        "total": 4,
+        "time_seconds": null,
+        "tokens": null,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "All color variable values use hsl() notation \u2014 not hex or rgb",
+          "passed": false,
+          "evidence": "All hex"
+        },
+        {
+          "text": "At least 5 distinct shades of the primary blue are defined (from light to dark)",
+          "passed": true,
+          "evidence": "primary 50-900, 10 shades"
+        },
+        {
+          "text": "A grey/neutral scale with at least 4 shades is defined",
+          "passed": true,
+          "evidence": "neutral 0-900"
+        },
+        {
+          "text": "Includes semantic colors for at least success (green) and danger/error (red)",
+          "passed": true,
+          "evidence": "success and danger scales"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 11,
+      "eval_name": "pricing-card",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.75,
+        "passed": 3,
+        "failed": 1,
+        "total": 4,
+        "time_seconds": null,
+        "tokens": null,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The price element ($49) has the largest font-size in the card",
+          "passed": true,
+          "evidence": "plan__amount 48px vs name 20px"
+        },
+        {
+          "text": "At least two distinct font-weight values are used to establish visual hierarchy",
+          "passed": true,
+          "evidence": "700, 600"
+        },
+        {
+          "text": "The Get Started button has a solid, high-contrast background color \u2014 not just an outline",
+          "passed": true,
+          "evidence": "solid #4f46e5 bg, white text"
+        },
+        {
+          "text": "The CSS uses hsl() color notation",
+          "passed": false,
+          "evidence": "All hex/rgba"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 12,
+      "eval_name": "typography",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": null,
+        "tokens": null,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The body or paragraph text has a line-height of 1.5 or greater",
+          "passed": true,
+          "evidence": "body line-height 1.65"
+        },
+        {
+          "text": "The CSS defines at least 4 distinct font-size values across the type scale",
+          "passed": true,
+          "evidence": "7 font-size tokens"
+        },
+        {
+          "text": "Body text is constrained with a max-width to prevent overly long lines",
+          "passed": true,
+          "evidence": "p max-width: 65ch"
+        },
+        {
+          "text": "At least 3 different font-weight values appear across the type scale",
+          "passed": true,
+          "evidence": "weights 800, 700, 600"
         }
       ],
       "notes": []
     },
     {
       "eval_id": 13,
+      "eval_name": "empty-state",
       "configuration": "without_skill",
       "run_number": 1,
       "result": {
@@ -406,37 +1001,77 @@
         "passed": 3,
         "failed": 1,
         "total": 4,
-        "time_seconds": 0.0,
-        "tokens": 0,
+        "time_seconds": null,
+        "tokens": null,
         "tool_calls": 0,
         "errors": 0
       },
       "expectations": [
         {
-          "text": "Contains a call-to-action element (button or link) encouraging the user to take action",
+          "text": "Contains a button or link element as a primary call-to-action",
           "passed": true,
-          "evidence": "'Make Your First Transaction' button present; also has 'Send Money', 'Request Payment', 'Schedule Payment' action shortcuts"
+          "evidence": "a.btn--primary 'Add funds'"
         },
         {
-          "text": "The copy is friendly and explanatory \u2014 not just a terse message like 'No transactions found'",
+          "text": "The text is more than a terse error message \u2014 it explains what will appear and encourages action",
           "passed": true,
-          "evidence": "'Once you send, receive, or schedule a payment it will appear here so you can track every move of your money.' \u2014 warm, explanatory copy"
+          "evidence": "Explains activity will appear and encourages action"
         },
         {
-          "text": "Includes a visual element beyond just text (icon placeholder, illustration area, or decorative graphic)",
+          "text": "Includes a visual element: icon, illustration, SVG, or decorative graphic area",
           "passed": true,
-          "evidence": "SVG element present: .card-header-icon with SVG content"
+          "evidence": "SVG icon in circle"
         },
         {
-          "text": "Uses hsl() color notation for colors",
+          "text": "The CSS uses hsl() notation for color values",
           "passed": false,
-          "evidence": "0 hsl() uses; 35 hex values \u2014 all colors in hex format"
+          "evidence": "All hex/rgba"
         }
       ],
       "notes": []
     },
     {
       "eval_id": 14,
+      "eval_name": "blog-card",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.5,
+        "passed": 2,
+        "failed": 2,
+        "total": 4,
+        "time_seconds": null,
+        "tokens": null,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The card uses box-shadow CSS property to create a sense of elevation",
+          "passed": true,
+          "evidence": "box-shadow on card"
+        },
+        {
+          "text": "The post title has a larger font-size or heavier font-weight than the excerpt text",
+          "passed": true,
+          "evidence": "title 20px vs excerpt 15px"
+        },
+        {
+          "text": "The author name or post metadata uses a lighter/muted color compared to the main body text",
+          "passed": false,
+          "evidence": "Author name inherits dark #111827, no lighter metadata color; only tag/excerpt colored"
+        },
+        {
+          "text": "The CSS uses hsl() notation for color values",
+          "passed": false,
+          "evidence": "All hex/rgba"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 15,
+      "eval_name": "form-refactor",
       "configuration": "without_skill",
       "run_number": 1,
       "result": {
@@ -444,37 +1079,491 @@
         "passed": 3,
         "failed": 1,
         "total": 4,
-        "time_seconds": 0.0,
-        "tokens": 0,
+        "time_seconds": null,
+        "tokens": null,
         "tool_calls": 0,
         "errors": 0
       },
       "expectations": [
         {
-          "text": "Uses box-shadow for card elevation/depth",
-          "passed": true,
-          "evidence": "box-shadow property found in card CSS"
-        },
-        {
-          "text": "Post title has higher visual weight than the excerpt (larger font-size or heavier font-weight)",
-          "passed": true,
-          "evidence": "Font-weights 600 and 700 present; 4 distinct font-sizes; title is visually heavier than excerpt"
-        },
-        {
-          "text": "Author/metadata uses a visually muted color (lighter than body text) for secondary hierarchy",
-          "passed": true,
-          "evidence": ".card__author-date { color: #94a3b8 } \u2014 light grey-blue muted color for date vs #1e293b for main content"
-        },
-        {
-          "text": "Uses hsl() color notation",
+          "text": "the CSS shown or saved in the response uses hsl() colors and no raw hex values for the main palette",
           "passed": false,
-          "evidence": "0 hsl() uses; 17 hex values \u2014 all colors in hex"
+          "evidence": "Palette is raw hex (#4f46e5, #6b7280, etc.), no hsl()"
+        },
+        {
+          "text": "muted or helper text is given a lighter color value and the response does not use opacity to fade text",
+          "passed": true,
+          "evidence": ".helper color #6b7280 solid, no opacity anywhere"
+        },
+        {
+          "text": "the CSS uses at least 2 distinct font-weight values, such as 400 and 600 or higher",
+          "passed": true,
+          "evidence": "weights 700, 500, 600"
+        },
+        {
+          "text": "the input border is no longer 2px solid #000000, and uses a lighter or thinner treatment",
+          "passed": true,
+          "evidence": "input border: 1px solid #d1d5db"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 16,
+      "eval_name": "dashboard-card-refactor",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.5,
+        "passed": 2,
+        "failed": 2,
+        "total": 4,
+        "time_seconds": null,
+        "tokens": null,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "the CSS shown or saved in the response uses hsl() colors and no raw hex values for the main palette",
+          "passed": false,
+          "evidence": "Palette is raw hex (#4f46e5, #6b7280, etc.), no hsl()"
+        },
+        {
+          "text": "the multi-color rainbow gradient background is not present in the output CSS",
+          "passed": true,
+          "evidence": "Card background #fff, no gradient"
+        },
+        {
+          "text": "the CSS uses at least 3 distinct font-size values",
+          "passed": false,
+          "evidence": "Only 2 distinct sizes: 13px and 32px"
+        },
+        {
+          "text": "muted or helper text is given a lighter color value and the response does not use opacity to fade text",
+          "passed": true,
+          "evidence": ".card-meta color #6b7280, no opacity"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 17,
+      "eval_name": "typography-refactor",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.75,
+        "passed": 3,
+        "failed": 1,
+        "total": 4,
+        "time_seconds": null,
+        "tokens": null,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "the CSS shown or saved in the response uses hsl() colors and no raw hex values for the main palette",
+          "passed": false,
+          "evidence": "Palette is raw hex (#4f46e5, #6b7280, etc.), no hsl()"
+        },
+        {
+          "text": "body text has line-height of 1.5 or more",
+          "passed": true,
+          "evidence": "body line-height 1.7"
+        },
+        {
+          "text": "the CSS uses at least 3 distinct font-size values",
+          "passed": true,
+          "evidence": "sizes 40, 28, 21, 18, 14, 13px"
+        },
+        {
+          "text": "the article has a max-width of 65ch or less, or 720px or less",
+          "passed": true,
+          "evidence": "article max-width: 680px"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 18,
+      "eval_name": "cta-refactor",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.75,
+        "passed": 3,
+        "failed": 1,
+        "total": 4,
+        "time_seconds": null,
+        "tokens": null,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "the CSS shown or saved in the response uses hsl() colors and no raw hex values for the main palette",
+          "passed": false,
+          "evidence": "Palette is raw hex (#4f46e5, #6b7280, etc.), no hsl()"
+        },
+        {
+          "text": "at least one button has a solid filled background color as the primary action",
+          "passed": true,
+          "evidence": ".btn-primary background #4f46e5"
+        },
+        {
+          "text": "muted or helper text is given a lighter color value and the response does not use opacity to fade text",
+          "passed": true,
+          "evidence": "p color #6b7280 solid; no opacity"
+        },
+        {
+          "text": "the CSS uses at least 2 distinct font-weight values, such as 400 and 600 or higher",
+          "passed": true,
+          "evidence": "font-weight 600 and 500"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 19,
+      "eval_name": "card-refactor",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.75,
+        "passed": 3,
+        "failed": 1,
+        "total": 4,
+        "time_seconds": null,
+        "tokens": null,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "the CSS shown or saved in the response uses hsl() colors and no raw hex values for the main palette",
+          "passed": false,
+          "evidence": "Palette is raw hex (#4f46e5, #6b7280, etc.), no hsl()"
+        },
+        {
+          "text": "the card uses box-shadow for elevation",
+          "passed": true,
+          "evidence": ".card has two-part box-shadow"
+        },
+        {
+          "text": "muted or helper text is given a lighter color value and the response does not use opacity to fade text",
+          "passed": true,
+          "evidence": "p #4b5563 and author #6b7280 solid; no opacity"
+        },
+        {
+          "text": "the output has fewer border declarations than the input, which had 8 or more",
+          "passed": true,
+          "evidence": "Only 'border: none' on button remains vs 11 in input"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 2,
+      "eval_name": "color-palette",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.5,
+        "passed": 2,
+        "failed": 2,
+        "total": 4,
+        "time_seconds": null,
+        "tokens": null,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The response recommends using HSL (not hex or RGB) for defining the palette, with an explanation of why",
+          "passed": false,
+          "evidence": "Scale given in hex; only passing 'Work in HSL/OKLCH' tip with no explanation of why"
+        },
+        {
+          "text": "The response explains a multi-shade scale (e.g., 50 to 900, or 9 shades) and mentions different use cases for light vs dark shades",
+          "passed": true,
+          "evidence": "50-900 hex table with uses"
+        },
+        {
+          "text": "The response mentions that saturation needs to be adjusted as lightness changes to prevent shades from looking washed out or muddy",
+          "passed": false,
+          "evidence": "'Reduce saturation at the extremes' with no stated purpose; muddy mentioned only for hue shift; no washed-out explanation"
+        },
+        {
+          "text": "The response mentions that the palette needs more than just the primary blue \u2014 including greys and/or semantic colors (danger, success, warning)",
+          "passed": true,
+          "evidence": "Neutrals and semantic colors covered"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 20,
+      "eval_name": "color-palette-refactor",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.75,
+        "passed": 3,
+        "failed": 1,
+        "total": 4,
+        "time_seconds": null,
+        "tokens": null,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "the CSS shown or saved in the response uses hsl() colors and no raw hex values for the main palette",
+          "passed": false,
+          "evidence": "Entire :root palette is hex (#eef2ff, #4f46e5, ...)"
+        },
+        {
+          "text": "#0000FF, #FF0000, #00FF00, #FFFF00 and #00FFFF are not present in the output",
+          "passed": true,
+          "evidence": "None of those hex values appear"
+        },
+        {
+          "text": "colors are defined as CSS custom properties like --color-primary and referenced with var()",
+          "passed": true,
+          "evidence": "--primary-*, --success-* etc. in :root, used via var()"
+        },
+        {
+          "text": "alert backgrounds use light tinted versions of the semantic color",
+          "passed": true,
+          "evidence": "alerts use --primary-50, --success-50, --danger-50"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 21,
+      "eval_name": "nav-refactor",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.75,
+        "passed": 3,
+        "failed": 1,
+        "total": 4,
+        "time_seconds": null,
+        "tokens": null,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "the CSS shown or saved in the response uses hsl() colors and no raw hex values for the main palette",
+          "passed": false,
+          "evidence": "Palette is raw hex (#4f46e5, #6b7280, etc.), no hsl()"
+        },
+        {
+          "text": "the logo has font-weight 600 or more, or a larger font-size than nav items",
+          "passed": true,
+          "evidence": ".nav-logo 20px / 800 vs 14px items"
+        },
+        {
+          "text": "the active nav item has a different font-weight from inactive items",
+          "passed": true,
+          "evidence": "active 600 vs inactive 500"
+        },
+        {
+          "text": "the 3px solid black bottom border is replaced with a subtle separator or shadow",
+          "passed": true,
+          "evidence": "nav border-bottom 1px #e5e7eb plus faint shadow"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 3,
+      "eval_name": "typography",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": null,
+        "tokens": null,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The response identifies that full-width text is too wide and recommends a maximum line length (around 45-75 characters or ~65ch)",
+          "passed": true,
+          "evidence": "45-75 chars, max-width 65ch"
+        },
+        {
+          "text": "The response identifies that 1.2 line-height is too tight for body text and recommends a higher value (around 1.5-1.6)",
+          "passed": true,
+          "evidence": "1.5 to 1.6 recommended"
+        },
+        {
+          "text": "The response explains that line-height should be proportional to line length (wider lines need more line-height)",
+          "passed": true,
+          "evidence": "'longer the line, the more line height you need'"
+        },
+        {
+          "text": "The response gives specific numeric recommendations (e.g., max-width: 65ch, line-height: 1.5)",
+          "passed": true,
+          "evidence": "max-width 65ch, line-height 1.6 in CSS"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 4,
+      "eval_name": "spacing",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 3,
+        "failed": 0,
+        "total": 3,
+        "time_seconds": null,
+        "tokens": null,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The response identifies the issue as ambiguous spacing or unclear proximity between related elements",
+          "passed": true,
+          "evidence": "Names proximity principle, uniform gaps problem"
+        },
+        {
+          "text": "The response explains that related elements (label + input) should be closer to each other than to unrelated elements (other form groups)",
+          "passed": true,
+          "evidence": "Label gap smaller than group gap"
+        },
+        {
+          "text": "The response gives specific spacing values for label-to-input (small, e.g., 4-8px) vs group-to-group (larger, e.g., 16-24px)",
+          "passed": true,
+          "evidence": "4-8px vs 20-24px"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 5,
+      "eval_name": "shadows",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": null,
+        "tokens": null,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The response explains that shadow size/softness communicates elevation \u2014 closer elements have larger, softer shadows",
+          "passed": true,
+          "evidence": "Elevation signaled by offset/blur"
+        },
+        {
+          "text": "The response explains why the modal should have a larger/heavier shadow than the tooltip based on their relative elevation/prominence",
+          "passed": true,
+          "evidence": "Modal high, tooltip near trigger; same shadow breaks model"
+        },
+        {
+          "text": "The response includes specific CSS box-shadow values or examples for at least one of the two elements",
+          "passed": true,
+          "evidence": "CSS for both"
+        },
+        {
+          "text": "The response recommends building a reusable shadow scale/system rather than ad-hoc values per component",
+          "passed": true,
+          "evidence": "'A small scale to reuse' 4-level table"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 6,
+      "eval_name": "empty-state",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.6666666666666666,
+        "passed": 2,
+        "failed": 1,
+        "total": 3,
+        "time_seconds": null,
+        "tokens": null,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The response frames the empty state as an important design opportunity, not just a fallback to handle",
+          "passed": false,
+          "evidence": "Says blank reads as broken; frames as fix, not as design opportunity"
+        },
+        {
+          "text": "The response mentions at least two of the three components: acknowledging emptiness, explaining what will appear, and providing a call-to-action",
+          "passed": true,
+          "evidence": "Headline, supporting text, CTA"
+        },
+        {
+          "text": "The response gives guidance on the copy/text for the empty state, either with examples or principles (avoid terse messages like 'No items found')",
+          "passed": true,
+          "evidence": "Copy tips and examples, avoids 'Nothing here'"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 7,
+      "eval_name": "design-process",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.6666666666666666,
+        "passed": 2,
+        "failed": 1,
+        "total": 3,
+        "time_seconds": null,
+        "tokens": null,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The response identifies the issue as decision fatigue caused by unlimited choices, not a lack of design skill",
+          "passed": true,
+          "evidence": "'Paralysis comes from having unlimited options'; remove choices"
+        },
+        {
+          "text": "The response recommends defining design systems upfront (type scale, color palette, spacing scale) before starting to design",
+          "passed": true,
+          "evidence": "Tokens defined once before designing"
+        },
+        {
+          "text": "The response explains how constrained options make decisions easier \u2014 process of elimination from a small set rather than choosing from unlimited values",
+          "passed": false,
+          "evidence": "Says 'if not in scale, do not use' but never explains how a small set eases choosing/elimination"
         }
       ],
       "notes": []
     },
     {
       "eval_id": 8,
+      "eval_name": "stat-card",
       "configuration": "without_skill",
       "run_number": 1,
       "result": {
@@ -482,37 +1571,38 @@
         "passed": 3,
         "failed": 1,
         "total": 4,
-        "time_seconds": 0.0,
-        "tokens": 0,
+        "time_seconds": null,
+        "tokens": null,
         "tool_calls": 0,
         "errors": 0
       },
       "expectations": [
         {
-          "text": "Uses hsl() color notation for CSS color values",
+          "text": "The HTML/CSS uses hsl() color notation for color values rather than hex or rgb",
           "passed": false,
-          "evidence": "0 hsl() uses; 29 hex color values \u2014 baseline defaults to hex (#94a3b8, #0f172a, etc.)"
+          "evidence": "All colors hex (#111827, #6b7280, #dcfce7)"
         },
         {
-          "text": "Applies at least two distinct font-weight values (heavier for value, lighter for label)",
+          "text": "At least two distinct font-weight values are used \u2014 heavier weight for the primary metric value, lighter for the label",
           "passed": true,
-          "evidence": "Three font-weight values: 500, 600, 700 \u2014 good hierarchy present"
+          "evidence": "Label 500, value 700"
         },
         {
-          "text": "The metric value uses a visibly larger font-size than the label text",
+          "text": "The numeric metric value uses a larger font-size than the label text",
           "passed": true,
-          "evidence": "6 distinct font sizes used; metric number is the largest element per visual inspection"
+          "evidence": "36px vs 14px"
         },
         {
-          "text": "Secondary text (label, metadata) uses a muted/lighter color distinct from primary value",
+          "text": "The label or secondary text uses a noticeably lighter/muted color than the primary metric value",
           "passed": true,
-          "evidence": "card-label uses color: #94a3b8 (light grey-blue) vs primary value color: #0f172a (near-black)"
+          "evidence": "Label #6b7280 vs value #111827"
         }
       ],
       "notes": []
     },
     {
       "eval_id": 9,
+      "eval_name": "login-form",
       "configuration": "without_skill",
       "run_number": 1,
       "result": {
@@ -520,31 +1610,31 @@
         "passed": 3,
         "failed": 1,
         "total": 4,
-        "time_seconds": 0.0,
-        "tokens": 0,
+        "time_seconds": null,
+        "tokens": null,
         "tool_calls": 0,
         "errors": 0
       },
       "expectations": [
         {
-          "text": "Uses hsl() color notation for color values",
+          "text": "The CSS uses hsl() notation for color values",
           "passed": false,
-          "evidence": "0 hsl() uses; 21 hex values \u2014 no HSL notation used"
+          "evidence": "All hex/rgba"
         },
         {
-          "text": "Primary button uses font-weight >= 600 for strong visual emphasis",
+          "text": "The Sign In button uses font-weight 600 or higher, establishing it as the primary action",
           "passed": true,
-          "evidence": "Font-weight 600 and 700 present in CSS; button has strong visual weight"
+          "evidence": "button font-weight 600"
         },
         {
-          "text": "Label-to-input spacing is visually tighter than the spacing between separate form groups",
+          "text": "The spacing between a label and its input is smaller than the spacing between separate form groups (proximity principle)",
           "passed": true,
-          "evidence": "label has margin-bottom: 6px (tight), .form-group has margin-bottom: 20px (wide) \u2014 proximity principle applied"
+          "evidence": "label 6px vs field 16px"
         },
         {
-          "text": "Input fields have a visible focus state or border styling",
+          "text": "Input fields have visible border or background styling that distinguishes them from the form background",
           "passed": true,
-          "evidence": "Inputs have padding: 10px 14px and CSS transitions/hover states indicating styled inputs with borders"
+          "evidence": "input border #d1d5db"
         }
       ],
       "notes": []
@@ -553,49 +1643,32 @@
   "run_summary": {
     "with_skill": {
       "pass_rate": {
-        "mean": 1.0,
-        "stddev": 0.0,
-        "min": 1.0,
-        "max": 1.0
-      },
-      "time_seconds": {
-        "mean": 0.0,
-        "stddev": 0.0,
-        "min": 0.0,
-        "max": 0.0
-      },
-      "tokens": {
-        "mean": 0.0,
-        "stddev": 0.0,
-        "min": 0,
-        "max": 0
-      }
-    },
-    "without_skill": {
-      "pass_rate": {
-        "mean": 0.7857,
-        "stddev": 0.0945,
+        "mean": 0.9762,
+        "stddev": 0.0752,
         "min": 0.75,
         "max": 1.0
       },
-      "time_seconds": {
-        "mean": 0.0,
-        "stddev": 0.0,
-        "min": 0.0,
-        "max": 0.0
+      "time_seconds": null,
+      "tokens": null
+    },
+    "without_skill": {
+      "pass_rate": {
+        "mean": 0.7659,
+        "stddev": 0.1595,
+        "min": 0.5,
+        "max": 1.0
       },
-      "tokens": {
-        "mean": 0.0,
-        "stddev": 0.0,
-        "min": 0,
-        "max": 0
-      }
+      "time_seconds": null,
+      "tokens": null
     },
     "delta": {
       "pass_rate": "+0.21",
-      "time_seconds": "+0.0",
-      "tokens": "+0"
+      "time_seconds": null,
+      "tokens": null
     }
   },
-  "notes": []
+  "notes": [
+    "Time recorded for 0 of 21 with_skill runs, 0 of 21 without_skill runs, so there is no time delta.",
+    "Token count recorded for 0 of 21 with_skill runs, 0 of 21 without_skill runs, so there is no token count delta."
+  ]
 }

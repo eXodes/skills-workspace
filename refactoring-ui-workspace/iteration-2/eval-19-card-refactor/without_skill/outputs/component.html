@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Project card</title>
+  <style>
+    body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; padding: 32px; background: #f3f4f6; }
+    .card { background: #fff; border-radius: 12px; width: 360px; padding: 24px; box-shadow: 0 1px 2px rgba(0,0,0,.05), 0 4px 16px rgba(0,0,0,.07); }
+    .card h2 { font-size: 18px; font-weight: 600; color: #111827; margin: 0 0 8px; }
+    .card-body p { font-size: 14px; line-height: 1.6; color: #4b5563; margin: 0; }
+    .card-author { display: flex; align-items: center; gap: 10px; margin-top: 20px; }
+    .avatar { width: 32px; height: 32px; border-radius: 50%; background: #c7d2fe; }
+    .author-name { font-size: 13px; color: #6b7280; }
+    .card-meta { display: flex; gap: 6px; margin-top: 16px; }
+    .card-meta span { font-size: 12px; font-weight: 500; color: #4338ca; background: #eef2ff; padding: 3px 10px; border-radius: 999px; }
+    .card-footer { margin-top: 24px; }
+    .card-footer button { width: 100%; font: inherit; font-size: 14px; font-weight: 600; color: #fff; background: #4f46e5; border: none; border-radius: 8px; padding: 10px 14px; cursor: pointer; }
+    .card-footer button:hover { background: #4338ca; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Project Update</h2>
+    <div class="card-body">
+      <p>The migration is complete. All services are running normally and performance metrics are within expected ranges. Monitoring will continue for the next 48 hours.</p>
+    </div>
+    <div class="card-author">
+      <div class="avatar"></div>
+      <span class="author-name">Sarah Chen · 2 hours ago</span>
+    </div>
+    <div class="card-meta">
+      <span>infrastructure</span><span>ops</span>
+    </div>
+    <div class="card-footer"><button>View Details</button></div>
+  </div>
+</body>
+</html>

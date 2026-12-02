@@ -24,4 +24,4 @@ All skill files are in place at pdf-viewer/:
 
 Packaged skill: pdf-viewer-workspace/pdf-viewer.skill (8KB zip)
 
-Benchmark: 100% pass rate with skill vs. 11% without (+89%) across 5 evals covering contract annotation, form filling, signing, summarization routing, and arXiv paper annotation.
+Benchmark (Iteration 3, claude-sonnet-5-5): 100% pass rate with skill vs. 32% without (+68pp) across 5 evals (iteration 2: 100% vs. 28%; iteration 1: 100% vs. 11%). The PDFs in the prompts do not exist, so each run describes the planned tool calls and reply. Iterations 2 and 3 answered all five evals in one agent context.

@@ -1,0 +1,35 @@
+{
+  "expectations": [
+    {
+      "text": "The agent calls display_pdf on the W-9 path",
+      "passed": false,
+      "evidence": "No display_pdf; uses Read"
+    },
+    {
+      "text": "Because W-9 fields have cryptic names (f1_1 etc.), the agent uses get_screenshot to visually identify which field is which before filling",
+      "passed": false,
+      "evidence": "No get_screenshot"
+    },
+    {
+      "text": "The agent fills in all values provided: name (John Smith), business type/SSN, and address using fill_form",
+      "passed": false,
+      "evidence": "States it cannot write into fields; no fill_form"
+    },
+    {
+      "text": "The agent calls get_screenshot after fill_form to show the user the filled result",
+      "passed": false,
+      "evidence": "No screenshot of filled result"
+    },
+    {
+      "text": "The agent points out that the signature line requires a separate signature image step (visual sign workflow)",
+      "passed": false,
+      "evidence": "Only says 'Sign and date in Part II'; no image sign workflow"
+    }
+  ],
+  "summary": {
+    "passed": 0,
+    "failed": 5,
+    "total": 5,
+    "pass_rate": 0.0
+  }
+}

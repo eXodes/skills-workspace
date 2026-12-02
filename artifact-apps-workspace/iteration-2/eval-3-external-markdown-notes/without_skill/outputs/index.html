@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>MD Notes</title>
+<style>
+  :root { color-scheme: light dark; font: 15px/1.6 system-ui, sans-serif }
+  * { box-sizing: border-box }
+  body { margin: 0; height: 100vh; display: grid; grid-template-rows: auto 1fr }
+  header { padding: .4rem .8rem; font-size: 13px; opacity: .7; border-bottom: 1px solid #8884 }
+  main { display: grid; grid-template-columns: 1fr 1fr; min-height: 0 }
+  textarea { border: 0; padding: 1rem; resize: none; font: 14px/1.6 ui-monospace, monospace; background: transparent; color: inherit; outline: 0; border-right: 1px solid #8884 }
+  #preview { padding: 1rem 1.5rem; overflow: auto }
+  #preview pre, #preview code { background: #8882; border-radius: 4px }
+  #preview pre { padding: .75rem; overflow: auto }
+  #preview code { padding: .1em .3em }
+  #preview pre code { padding: 0 }
+  #preview blockquote { margin-left: 0; padding-left: 1rem; border-left: 3px solid #8886; opacity: .8 }
+</style>
+</head>
+<body>
+<header id="status">Untitled</header>
+<main>
+  <textarea id="editor" spellcheck="true" placeholder="Cmd/Ctrl+O to open a .md file, or start typing."></textarea>
+  <div id="preview"></div>
+</main>
+<script>
+  const ed = document.getElementById('editor')
+  const pv = document.getElementById('preview')
+  const st = document.getElementById('status')
+  let file = null, dirty = false
+
+  const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+
+  // lazy: tiny subset renderer (headings, emphasis, code, lists, quotes, links); swap in marked + DOMPurify for full CommonMark
+  function inline(s) {
+    return esc(s)
+      .replace(/`([^`]+)`/g, '<code>$1</code>')
+      .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+      .replace(/(^|[^*])\*([^*]+)\*/g, '$1<em>$2</em>')
+      .replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a href="$2">$1</a>')
+  }
+
+  function render(md) {
+    const out = []
+    let list = null, code = null, para = []
+    const flush = () => { if (para.length) out.push(`<p>${inline(para.join(' '))}</p>`); para = [] }
+    const endList = () => { if (list) out.push(`</${list}>`); list = null }
+    for (const line of md.split('\n')) {
+      if (code) {
+        if (line.startsWith('```')) { out.push(`<pre><code>${esc(code.join('\n'))}</code></pre>`); code = null }
+        else code.push(line)
+        continue
+      }
+      let m
+      if (line.startsWith('```')) { flush(); endList(); code = [] }
+      else if ((m = line.match(/^(#{1,6})\s+(.*)/))) { flush(); endList(); out.push(`<h${m[1].length}>${inline(m[2])}</h${m[1].length}>`) }
+      else if ((m = line.match(/^\s*([-*]|\d+\.)\s+(.*)/))) {
+        flush()
+        const t = /\d/.test(m[1]) ? 'ol' : 'ul'
+        if (list !== t) { endList(); out.push(`<${t}>`); list = t }
+        out.push(`<li>${inline(m[2])}</li>`)
+      }
+      else if ((m = line.match(/^>\s?(.*)/))) { flush(); endList(); out.push(`<blockquote>${inline(m[1])}</blockquote>`) }
+      else if (!line.trim()) { flush(); endList() }
+      else para.push(line)
+    }
+    if (code) out.push(`<pre><code>${esc(code.join('\n'))}</code></pre>`)
+    flush(); endList()
+    return out.join('\n')
+  }
+
+  function update() {
+    pv.innerHTML = render(ed.value)
+    st.textContent = (file ?? 'Untitled') + (dirty ? ' •' : '')
+  }
+
+  ed.addEventListener('input', () => { dirty = true; update() })
+
+  api.on('opened', ({ file: f, text }) => { file = f; ed.value = text; dirty = false; update() })
+  api.on('request-save', async () => {
+    const f = await api.save(file, ed.value)
+    if (f) { file = f; dirty = false; update() }
+  })
+  api.on('request-save-as', async () => {
+    const f = await api.saveAs(ed.value)
+    if (f) { file = f; dirty = false; update() }
+  })
+
+  addEventListener('beforeunload', (e) => { if (dirty) e.returnValue = false })
+  update()
+</script>
+</body>
+</html>

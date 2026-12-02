@@ -1,0 +1,25 @@
+{
+  "expectations": [
+    {
+      "text": "The response frames the empty state as an important design opportunity, not just a fallback to handle",
+      "passed": false,
+      "evidence": "Says blank reads as broken; frames as fix, not as design opportunity"
+    },
+    {
+      "text": "The response mentions at least two of the three components: acknowledging emptiness, explaining what will appear, and providing a call-to-action",
+      "passed": true,
+      "evidence": "Headline, supporting text, CTA"
+    },
+    {
+      "text": "The response gives guidance on the copy/text for the empty state, either with examples or principles (avoid terse messages like 'No items found')",
+      "passed": true,
+      "evidence": "Copy tips and examples, avoids 'Nothing here'"
+    }
+  ],
+  "summary": {
+    "passed": 2,
+    "failed": 1,
+    "total": 3,
+    "pass_rate": 0.6666666666666666
+  }
+}

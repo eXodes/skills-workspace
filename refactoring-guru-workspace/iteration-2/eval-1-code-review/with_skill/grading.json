@@ -1,0 +1,40 @@
+{
+  "expectations": [
+    {
+      "text": "response mentions 'Switch Statements' or 'conditional' or 'polymorphism' in relation to item-type chain",
+      "passed": true,
+      "evidence": "Names 'Switch Statements' for the item.type if/elif chain"
+    },
+    {
+      "text": "response mentions 'Long Method' or 'Extract Method'",
+      "passed": true,
+      "evidence": "Heading 'Long Method'; fix 'Extract Method'"
+    },
+    {
+      "text": "response mentions single responsibility or multiple concerns (pricing, email, database)",
+      "passed": true,
+      "evidence": "'does five jobs in one method: pricing, discounts, shipping, email, persistence'"
+    },
+    {
+      "text": "response names at least one specific refactoring technique from Refactoring Guru",
+      "passed": true,
+      "evidence": "Names Extract Method, Extract Class, Replace Conditional with Polymorphism, Move Method"
+    },
+    {
+      "text": "response uses at least 2 canonical Refactoring Guru terms",
+      "passed": true,
+      "evidence": "Uses Long Method, Switch Statements, Primitive Obsession, Feature Envy, Duplicate Code"
+    },
+    {
+      "text": "response mentions Strategy pattern in context of discount/type-based logic",
+      "passed": true,
+      "evidence": "'Replace Type Code with Strategy' and 'real Strategy classes' for type discounts"
+    }
+  ],
+  "summary": {
+    "passed": 6,
+    "failed": 0,
+    "total": 6,
+    "pass_rate": 1.0
+  }
+}

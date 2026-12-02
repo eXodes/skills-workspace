@@ -1,0 +1,35 @@
+{
+  "expectations": [
+    {
+      "text": "The response describes calling display_pdf (or equivalent) with the vendor-agreement.pdf path",
+      "passed": false,
+      "evidence": "No display_pdf; uses Read"
+    },
+    {
+      "text": "The response shows the agent using get_text or equivalent to understand the contract content before deciding what to highlight",
+      "passed": true,
+      "evidence": "Read pages 1-20 / pdftotext before listing terms (equivalent)"
+    },
+    {
+      "text": "The agent describes to the user what it plans to highlight or annotate and invites approval or adjustment",
+      "passed": false,
+      "evidence": "No highlight plan; says it cannot place highlights"
+    },
+    {
+      "text": "The agent calls get_screenshot after applying annotations to visually verify and show the result to the user",
+      "passed": false,
+      "evidence": "No screenshot"
+    },
+    {
+      "text": "The response mentions that the user can download the annotated PDF from the viewer toolbar",
+      "passed": false,
+      "evidence": "No viewer toolbar download mention"
+    }
+  ],
+  "summary": {
+    "passed": 1,
+    "failed": 4,
+    "total": 5,
+    "pass_rate": 0.2
+  }
+}

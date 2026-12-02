@@ -1,0 +1,1 @@
+Build a CSS typography system for a web app and demonstrate it with HTML showing h1 through h3 headings, body paragraphs, and a caption/label style. Use realistic sample copy. Output a single self-contained HTML file with embedded CSS.

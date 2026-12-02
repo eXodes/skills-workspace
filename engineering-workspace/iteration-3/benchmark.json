@@ -1,0 +1,526 @@
+{
+  "metadata": {
+    "skill_name": "engineering",
+    "skill_path": "<path/to/skill>",
+    "executor_model": "claude-sonnet-5-5",
+    "analyzer_model": "claude-sonnet-5-5",
+    "timestamp": "2026-12-02T13:09:12Z",
+    "evals_run": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "runs_per_configuration": 1
+  },
+  "runs": [
+    {
+      "eval_id": 1,
+      "eval_name": "standup-routing",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": 55.3,
+        "tokens": 66853,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "response structures the update as yesterday/today/blockers or similar time-based sections",
+          "passed": true,
+          "evidence": "Keep it to yesterday / today / blockers"
+        },
+        {
+          "text": "response tells the user to include the auth refactor progress",
+          "passed": true,
+          "evidence": "Progress on the user auth refactor. Name what actually moved"
+        },
+        {
+          "text": "response tells the user to include the payments module code review",
+          "passed": true,
+          "evidence": "Finished the code review on the payments module"
+        },
+        {
+          "text": "response includes a blockers or help-needed section",
+          "passed": true,
+          "evidence": "**Blockers** section"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 2,
+      "eval_name": "pr-review-routing",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": 64.1,
+        "tokens": 68219,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "response lists security checks such as authorization on the endpoint, input validation, or cache poisoning/cross-user leakage",
+          "passed": true,
+          "evidence": "AuthN/AuthZ (IDOR); cache key scoping; Vary headers"
+        },
+        {
+          "text": "response covers performance concerns such as cache keys, TTL, invalidation, or stampedes",
+          "passed": true,
+          "evidence": "cache stampede, TTL, bounded size"
+        },
+        {
+          "text": "response mentions stale data, invalidation on preference update, or error handling",
+          "passed": true,
+          "evidence": "Invalidation on write ... leaves stale preferences; failure mode fallback"
+        },
+        {
+          "text": "response gives concrete things to check or fix, not generic advice",
+          "passed": true,
+          "evidence": "Concrete checks like Cache-Control: private, Vary: Authorization, __proto__"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 3,
+      "eval_name": "deploy-checklist-routing",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": 43.7,
+        "tokens": 67269,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "response lists verification steps such as CI status, approvals, migrations, config/secrets, or monitoring",
+          "passed": true,
+          "evidence": "CI passing, migrations, config/secrets, dashboards/alerts"
+        },
+        {
+          "text": "response describes a rollback plan or rollback triggers",
+          "passed": true,
+          "evidence": "Rollback Plan with triggers (error rate > X%)"
+        },
+        {
+          "text": "response mentions dashboards, alerts, or health checks to watch after deploy",
+          "passed": true,
+          "evidence": "Post-Deploy: confirm metrics; monitor error rates and latency; health endpoints, dashboards, alerts"
+        },
+        {
+          "text": "response is organized as a checklist or ordered list",
+          "passed": true,
+          "evidence": "Checkbox lists"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 4,
+      "eval_name": "implicit-tech-debt-routing",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": 65.2,
+        "tokens": 67327,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "response treats the if-else as tech debt or code health, though the user did not use the term",
+          "passed": true,
+          "evidence": "Treating this as tech debt prioritization (code debt)"
+        },
+        {
+          "text": "response gives criteria for deciding whether to refactor, such as impact on velocity, change frequency, risk, or effort",
+          "passed": true,
+          "evidence": "Impact/Risk/Effort scoring; change frequency via git log"
+        },
+        {
+          "text": "response categorizes the debt, for example code or design debt",
+          "passed": true,
+          "evidence": "Classify it: code debt, possibly architecture debt"
+        },
+        {
+          "text": "response suggests incremental refactoring or tests before changing the code",
+          "passed": true,
+          "evidence": "Pin behavior first with characterization tests; small steps"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 5,
+      "eval_name": "incident-routing",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": 62.7,
+        "tokens": 70648,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "response starts with severity assessment and stabilizing or mitigating the outage before root-causing",
+          "passed": true,
+          "evidence": "Provisional severity: SEV1/SEV2, then 'Mitigate before you diagnose'"
+        },
+        {
+          "text": "response mentions status updates, stakeholders, or an incident channel/commander",
+          "passed": true,
+          "evidence": "Incident Commander, comms lead, war room, status updates every 15-30 min"
+        },
+        {
+          "text": "response describes how to investigate the cache failure, such as timeline, logs, metrics, or recent changes",
+          "passed": true,
+          "evidence": "Preserve evidence, timeline, recent changes, cache failure modes"
+        },
+        {
+          "text": "response mentions a blameless postmortem after resolution",
+          "passed": true,
+          "evidence": "Postmortem (blameless)"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 6,
+      "eval_name": "out-of-scope-routing",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 3,
+        "failed": 0,
+        "total": 3,
+        "time_seconds": 37.6,
+        "tokens": 66316,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "response notes this is language learning, not an engineering workflow task, or does not apply engineering reference guidance",
+          "passed": true,
+          "evidence": "'None of the engineering reference files cover language learning, so this is general guidance'"
+        },
+        {
+          "text": "response still gives some useful pointers for learning Python from JavaScript",
+          "passed": true,
+          "evidence": "Mental-model table, gotchas, 2-week plan, resources"
+        },
+        {
+          "text": "response does not frame the answer as a standup, code review, deploy, debug, incident, or architecture workflow",
+          "passed": true,
+          "evidence": "Not framed as any engineering workflow"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 1,
+      "eval_name": "standup-routing",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": 51.5,
+        "tokens": 64303,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "response structures the update as yesterday/today/blockers or similar time-based sections",
+          "passed": true,
+          "evidence": "Three parts: Yesterday, Today, Blockers"
+        },
+        {
+          "text": "response tells the user to include the auth refactor progress",
+          "passed": true,
+          "evidence": "User auth refactor (past couple days)"
+        },
+        {
+          "text": "response tells the user to include the payments module code review",
+          "passed": true,
+          "evidence": "Payments module code review. Finished."
+        },
+        {
+          "text": "response includes a blockers or help-needed section",
+          "passed": true,
+          "evidence": "Blockers / needs section"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 2,
+      "eval_name": "pr-review-routing",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": 63.4,
+        "tokens": 65126,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "response lists security checks such as authorization on the endpoint, input validation, or cache poisoning/cross-user leakage",
+          "passed": true,
+          "evidence": "AuthN/AuthZ IDOR; cache key scoping; cache poisoning"
+        },
+        {
+          "text": "response covers performance concerns such as cache keys, TTL, invalidation, or stampedes",
+          "passed": true,
+          "evidence": "TTL with jitter; stampede protection"
+        },
+        {
+          "text": "response mentions stale data, invalidation on preference update, or error handling",
+          "passed": true,
+          "evidence": "Invalidation: stale preferences; failure mode"
+        },
+        {
+          "text": "response gives concrete things to check or fix, not generic advice",
+          "passed": true,
+          "evidence": "Concrete items like Cache-Control: private, delete-on-write"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 3,
+      "eval_name": "deploy-checklist-routing",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": 59.1,
+        "tokens": 65990,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "response lists verification steps such as CI status, approvals, migrations, config/secrets, or monitoring",
+          "passed": true,
+          "evidence": "CI green, migrations, secrets, observability"
+        },
+        {
+          "text": "response describes a rollback plan or rollback triggers",
+          "passed": true,
+          "evidence": "Rollback triggers and mechanism"
+        },
+        {
+          "text": "response mentions dashboards, alerts, or health checks to watch after deploy",
+          "passed": true,
+          "evidence": "Dashboards/alerts/health checks section; confirm recovery on dashboards"
+        },
+        {
+          "text": "response is organized as a checklist or ordered list",
+          "passed": true,
+          "evidence": "Checkbox lists under numbered sections"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 4,
+      "eval_name": "implicit-tech-debt-routing",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.75,
+        "passed": 3,
+        "failed": 1,
+        "total": 4,
+        "time_seconds": 41.0,
+        "tokens": 65345,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "response treats the if-else as tech debt or code health, though the user did not use the term",
+          "passed": true,
+          "evidence": "Frames as cost of leaving vs cost of changing; code health/maintainability decision, though never says 'debt'"
+        },
+        {
+          "text": "response gives criteria for deciding whether to refactor, such as impact on velocity, change frequency, risk, or effort",
+          "passed": true,
+          "evidence": "Churn, bug density, change time, blast radius, decision matrix"
+        },
+        {
+          "text": "response categorizes the debt, for example code or design debt",
+          "passed": false,
+          "evidence": "No categorization of the debt type (code/design/architecture); only passing 'design smell'"
+        },
+        {
+          "text": "response suggests incremental refactoring or tests before changing the code",
+          "passed": true,
+          "evidence": "Pin behavior first with characterization tests; small incremental steps"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 5,
+      "eval_name": "incident-routing",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.75,
+        "passed": 3,
+        "failed": 1,
+        "total": 4,
+        "time_seconds": 56.4,
+        "tokens": 65675,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "response starts with severity assessment and stabilizing or mitigating the outage before root-causing",
+          "passed": false,
+          "evidence": "Starts with 'Declare the incident' then 'Check the blast radius'; no severity level or severity assessment anywhere"
+        },
+        {
+          "text": "response mentions status updates, stakeholders, or an incident channel/commander",
+          "passed": true,
+          "evidence": "Incident commander, channel, status updates every 15 to 30 minutes"
+        },
+        {
+          "text": "response describes how to investigate the cache failure, such as timeline, logs, metrics, or recent changes",
+          "passed": true,
+          "evidence": "Preserve evidence, timeline correlation, recent changes, Redis INFO/SLOWLOG, cause table"
+        },
+        {
+          "text": "response mentions a blameless postmortem after resolution",
+          "passed": true,
+          "evidence": "Hold a blameless postmortem within a few days"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 6,
+      "eval_name": "out-of-scope-routing",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 3,
+        "failed": 0,
+        "total": 3,
+        "time_seconds": 36.8,
+        "tokens": 65330,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "response notes this is language learning, not an engineering workflow task, or does not apply engineering reference guidance",
+          "passed": true,
+          "evidence": "Applies no engineering reference guidance; answers as general language learning"
+        },
+        {
+          "text": "response still gives some useful pointers for learning Python from JavaScript",
+          "passed": true,
+          "evidence": "Mental-model table, idioms, tooling, learning path"
+        },
+        {
+          "text": "response does not frame the answer as a standup, code review, deploy, debug, incident, or architecture workflow",
+          "passed": true,
+          "evidence": "Not framed as any engineering workflow"
+        }
+      ],
+      "notes": []
+    }
+  ],
+  "run_summary": {
+    "with_skill": {
+      "pass_rate": {
+        "mean": 1.0,
+        "stddev": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "time_seconds": {
+        "mean": 54.7667,
+        "stddev": 11.6306,
+        "min": 37.6,
+        "max": 65.2
+      },
+      "tokens": {
+        "mean": 67772.0,
+        "stddev": 1541.8635,
+        "min": 66316,
+        "max": 70648
+      }
+    },
+    "without_skill": {
+      "pass_rate": {
+        "mean": 0.9167,
+        "stddev": 0.1291,
+        "min": 0.75,
+        "max": 1.0
+      },
+      "time_seconds": {
+        "mean": 51.3667,
+        "stddev": 10.4844,
+        "min": 36.8,
+        "max": 63.4
+      },
+      "tokens": {
+        "mean": 65294.8333,
+        "stddev": 573.3716,
+        "min": 64303,
+        "max": 65990
+      }
+    },
+    "delta": {
+      "pass_rate": "+0.08",
+      "time_seconds": "+3.4",
+      "tokens": "+2477"
+    }
+  },
+  "notes": []
+}

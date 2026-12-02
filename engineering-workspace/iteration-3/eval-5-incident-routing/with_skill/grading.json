@@ -1,0 +1,30 @@
+{
+  "expectations": [
+    {
+      "text": "response starts with severity assessment and stabilizing or mitigating the outage before root-causing",
+      "passed": true,
+      "evidence": "Provisional severity: SEV1/SEV2, then 'Mitigate before you diagnose'"
+    },
+    {
+      "text": "response mentions status updates, stakeholders, or an incident channel/commander",
+      "passed": true,
+      "evidence": "Incident Commander, comms lead, war room, status updates every 15-30 min"
+    },
+    {
+      "text": "response describes how to investigate the cache failure, such as timeline, logs, metrics, or recent changes",
+      "passed": true,
+      "evidence": "Preserve evidence, timeline, recent changes, cache failure modes"
+    },
+    {
+      "text": "response mentions a blameless postmortem after resolution",
+      "passed": true,
+      "evidence": "Postmortem (blameless)"
+    }
+  ],
+  "summary": {
+    "passed": 4,
+    "failed": 0,
+    "total": 4,
+    "pass_rate": 1.0
+  }
+}

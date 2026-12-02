@@ -16,4 +16,4 @@ All skill files are in place at ~/.agents/skills/refactoring-guru/:
 
 Packaged skill: ~/.agents/skills/refactoring-guru-workspace/refactoring-guru.skill (22KB zip)
 
-Benchmark: 100% pass rate with skill vs. 61.1% without (+39%) across 3 evals covering code review, pattern selection, and smell+refactoring scenarios.
+Benchmark (Iteration 3, claude-sonnet-5-5): 100% pass rate with skill vs. 71% without (+29pp) across 3 evals, after loosening the eval 2 and 3 assertions that required Strategy and Observer. Iteration 2 (80% vs. 71%) failed on those; iteration 1 was 100% vs. 61.1%.

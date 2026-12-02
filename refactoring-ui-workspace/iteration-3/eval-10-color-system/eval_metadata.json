@@ -1,0 +1,11 @@
+{
+  "eval_id": 10,
+  "eval_name": "color-system",
+  "prompt": "Create a complete CSS color system using custom properties (CSS variables) for a SaaS dashboard with blue as the primary brand color. Include everything the app would need: primary shades, neutral greys, and semantic colors. Output a single self-contained HTML file that defines the variables and shows swatches.",
+  "assertions": [
+    "All color variable values use hsl() notation \u2014 not hex or rgb",
+    "At least 5 distinct shades of the primary blue are defined (from light to dark)",
+    "A grey/neutral scale with at least 4 shades is defined",
+    "Includes semantic colors for at least success (green) and danger/error (red)"
+  ]
+}
