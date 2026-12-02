@@ -1,0 +1,30 @@
+{
+  "expectations": [
+    {
+      "text": "response treats the if-else as tech debt or code health, though the user did not use the term",
+      "passed": true,
+      "evidence": "Treating this as tech debt prioritization (code debt)"
+    },
+    {
+      "text": "response gives criteria for deciding whether to refactor, such as impact on velocity, change frequency, risk, or effort",
+      "passed": true,
+      "evidence": "Impact/Risk/Effort scoring; change frequency via git log"
+    },
+    {
+      "text": "response categorizes the debt, for example code or design debt",
+      "passed": true,
+      "evidence": "Classify it: code debt, possibly architecture debt"
+    },
+    {
+      "text": "response suggests incremental refactoring or tests before changing the code",
+      "passed": true,
+      "evidence": "Pin behavior first with characterization tests; small steps"
+    }
+  ],
+  "summary": {
+    "passed": 4,
+    "failed": 0,
+    "total": 4,
+    "pass_rate": 1.0
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "eval_id": 7,
+  "eval_name": "custom-samples",
+  "prompt": "How do I load my own samples from GitHub in Strudel?",
+  "assertions": [
+    "Response demonstrates the samples() function",
+    "Response shows samples('github:user/repo') syntax",
+    "Response mentions that a strudel.json file needs to exist in the repository",
+    "Response shows how to play the loaded samples using s() after calling samples()"
+  ]
+}

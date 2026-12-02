@@ -1,0 +1,35 @@
+{
+  "expectations": [
+    {
+      "text": "Response identifies at least 3 distinct themes from the interview data with names and summaries",
+      "passed": true,
+      "evidence": "Three named themes with summaries"
+    },
+    {
+      "text": "Response includes direct quotes from the interview notes as supporting evidence for themes",
+      "passed": true,
+      "evidence": "Verbatim fragments in quotes: 'what to work on next', 'what's blocking me' (P1, P6)"
+    },
+    {
+      "text": "Response indicates how many participants expressed each theme (e.g. '3 of 6 participants') rather than using vague language like 'most users'",
+      "passed": true,
+      "evidence": "'3 of 6', '2 of 6', '1 of 6' in theme headings"
+    },
+    {
+      "text": "Response includes a prioritized list of recommendations (numbered or with priority labels) linked to the research findings",
+      "passed": true,
+      "evidence": "Numbered recommendation table 1-6 with 'Suggested order'"
+    },
+    {
+      "text": "Response connects research findings to specific product improvement opportunities, not just describes the problems",
+      "passed": true,
+      "evidence": "Recs like first-class 'Blocked' status, 'My next up' view, Gantt virtualised rendering"
+    }
+  ],
+  "summary": {
+    "passed": 5,
+    "failed": 0,
+    "total": 5,
+    "pass_rate": 1.0
+  }
+}

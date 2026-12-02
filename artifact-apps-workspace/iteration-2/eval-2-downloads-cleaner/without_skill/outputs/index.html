@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Downloads Cleaner</title>
+<style>
+  :root { color-scheme: light dark; font: 15px system-ui, sans-serif; }
+  body { max-width: 52rem; margin: 2rem auto; padding: 0 1rem; }
+  header { display: flex; gap: .75rem; align-items: center; flex-wrap: wrap; }
+  h1 { font-size: 1.25rem; margin: 0 auto 0 0; }
+  button { font: inherit; padding: .4rem .9rem; cursor: pointer; }
+  button.danger { background: #c62828; color: #fff; border: 0; border-radius: 4px; }
+  button:disabled { opacity: .5; cursor: default; }
+  table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+  th, td { text-align: left; padding: .35rem .5rem; border-bottom: 1px solid #8884; }
+  td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+  #status { margin-top: 1rem; opacity: .8; }
+  input[type=number] { width: 4.5rem; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Downloads Cleaner</h1>
+  <label>Older than <input id="days" type="number" min="1" value="90"> days</label>
+  <button id="pick">Choose Downloads folder</button>
+</header>
+<p id="status">Pick your Downloads folder to scan. Nothing is deleted until you confirm.</p>
+<div id="out" hidden>
+  <button id="del" class="danger" disabled></button>
+  <table>
+    <thead><tr><th><input type="checkbox" id="all" checked aria-label="Select all"></th><th>Name</th><th class="n">Size</th><th class="n">Modified</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+let dir, items = [];
+
+const fmtSize = b => {
+  const u = ['B', 'KB', 'MB', 'GB']; let i = 0;
+  while (b >= 1024 && i < 3) { b /= 1024; i++; }
+  return b.toFixed(i ? 1 : 0) + ' ' + u[i];
+};
+
+async function scan() {
+  const cutoff = Date.now() - $('days').value * 864e5;
+  items = [];
+  // Top-level files only: folders (e.g. unzipped projects, .app bundles) are left alone.
+  for await (const h of dir.values()) {
+    if (h.kind !== 'file') continue;
+    const f = await h.getFile();
+    if (f.lastModified < cutoff) items.push({ name: h.name, size: f.size, mtime: f.lastModified, on: true });
+  }
+  items.sort((a, b) => a.mtime - b.mtime);
+  render();
+}
+
+function render() {
+  $('out').hidden = false;
+  $('rows').replaceChildren(...items.map((it, i) => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = '<td><input type="checkbox"></td><td></td><td class="n"></td><td class="n"></td>';
+    const cb = tr.querySelector('input');
+    cb.checked = it.on;
+    cb.onchange = () => { it.on = cb.checked; update(); };
+    tr.children[1].textContent = it.name;
+    tr.children[2].textContent = fmtSize(it.size);
+    tr.children[3].textContent = new Date(it.mtime).toLocaleDateString();
+    return tr;
+  }));
+  update();
+}
+
+function update() {
+  const sel = items.filter(i => i.on);
+  const total = sel.reduce((s, i) => s + i.size, 0);
+  $('del').textContent = `Delete ${sel.length} file${sel.length === 1 ? '' : 's'} (${fmtSize(total)})`;
+  $('del').disabled = !sel.length;
+  $('all').checked = sel.length === items.length && items.length > 0;
+  $('status').textContent = items.length
+    ? `${items.length} file(s) older than ${$('days').value} days in "${dir.name}".`
+    : `Nothing older than ${$('days').value} days in "${dir.name}".`;
+}
+
+$('pick').onclick = async () => {
+  try { dir = await showDirectoryPicker({ id: 'downloads', mode: 'readwrite', startIn: 'downloads' }); }
+  catch { return; }
+  await scan();
+};
+$('days').onchange = () => dir && scan();
+$('all').onchange = e => { items.forEach(i => i.on = e.target.checked); render(); };
+
+$('del').onclick = async () => {
+  const sel = items.filter(i => i.on);
+  if (!confirm(`Permanently delete ${sel.length} file(s)? This bypasses the Trash and cannot be undone.`)) return;
+  let ok = 0, failed = [];
+  for (const it of sel) {
+    try { await dir.removeEntry(it.name); ok++; }
+    catch (e) { failed.push(`${it.name} (${e.name})`); }
+  }
+  await scan();
+  $('status').textContent = `Deleted ${ok}.` + (failed.length ? ` Failed: ${failed.join(', ')}.` : '');
+};
+
+if (!window.showDirectoryPicker) {
+  $('pick').disabled = true;
+  $('status').textContent = 'This browser lacks the File System Access API. Use Chrome, Edge or another Chromium browser.';
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+{
+  "expectations": [
+    {
+      "text": "The response identifies the issue as decision fatigue caused by unlimited choices, not a lack of design skill",
+      "passed": true,
+      "evidence": "'Cause: unlimited choices'; decision fatigue; not taste"
+    },
+    {
+      "text": "The response recommends defining design systems upfront (type scale, color palette, spacing scale) before starting to design",
+      "passed": true,
+      "evidence": "Define type, spacing, color systems up front"
+    },
+    {
+      "text": "The response explains how constrained options make decisions easier \u2014 process of elimination from a small set rather than choosing from unlimited values",
+      "passed": true,
+      "evidence": "Compare 2-3 neighbouring values in scale instead of limitless pool"
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 0,
+    "total": 3,
+    "pass_rate": 1.0
+  }
+}

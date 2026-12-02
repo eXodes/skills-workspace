@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Downloads Cleaner</title>
+<script type="application/json" id="claude-artifacts-manifest">
+{"permissions": ["full-access"]}
+</script>
+<style>
+  :root { color-scheme: light dark; font-family: system-ui, sans-serif; }
+  body { margin: 0; padding: 1rem; max-width: 56rem; }
+  header { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; }
+  h1 { font-size: 1.1rem; margin: 0 auto 0 0; }
+  table { width: 100%; border-collapse: collapse; margin-block: 1rem; font-size: .9rem; }
+  th, td { text-align: left; padding: .35rem .5rem; border-bottom: 1px solid #8884; }
+  td.n { text-align: right; font-variant-numeric: tabular-nums; }
+  td.name { overflow-wrap: anywhere; }
+  button { font: inherit; padding: .3rem .8rem; }
+  #confirm { border: 1px solid #c33; padding: .75rem; margin-block: 1rem; }
+  #confirm[hidden], [hidden] { display: none; }
+  #status { min-height: 1.4em; }
+  .err { color: #c33; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Downloads Cleaner</h1>
+  <label>Older than <input id="days" type="number" min="1" value="90" style="width:4.5rem"> days</label>
+  <button id="scan">Scan</button>
+  <button id="install" hidden>Install as app</button>
+  <button id="perm" hidden>Allow file access</button>
+</header>
+<p id="status">Loading…</p>
+<table id="list" hidden>
+  <thead><tr>
+    <th><input type="checkbox" id="all" checked aria-label="Select all"></th>
+    <th>Name</th><th class="n">Size</th><th class="n">Age (days)</th>
+  </tr></thead>
+  <tbody></tbody>
+</table>
+<div id="confirm" hidden>
+  <p id="confirm-text"></p>
+  <button id="yes">Move to Trash</button>
+  <button id="no">Cancel</button>
+</div>
+<button id="clean" hidden>Clean up selected…</button>
+
+<script type="module">
+const $ = (id) => document.getElementById(id);
+const DAY = 864e5;
+const say = (t, err) => { $("status").textContent = t; $("status").className = err ? "err" : ""; };
+const fail = (e) => say(`Unavailable: ${e.message}`, true);
+const fmt = (b) => b < 1024 ? `${b} B` : b < 1048576 ? `${(b / 1024).toFixed(1)} KB`
+  : b < 1073741824 ? `${(b / 1048576).toFixed(1)} MB` : `${(b / 1073741824).toFixed(2)} GB`;
+
+const icon = (size) => {
+  const c = Object.assign(document.createElement("canvas"), { width: size, height: size });
+  const g = c.getContext("2d");
+  g.fillStyle = "#2b6cb0"; g.fillRect(0, 0, size, size);
+  g.fillStyle = "#fff"; g.fillRect(size * .3, size * .2, size * .4, size * .5);
+  g.fillRect(size * .22, size * .75, size * .56, size * .06);
+  return c.toDataURL("image/png");
+};
+
+const desktop = await claude.use("desktop");
+
+// Plain browser: nothing to scan with, offer install only.
+if (!desktop?.fs) {
+  say("This needs the installed desktop app (file access).");
+  if ((await desktop?.install.state()) === "available") {
+    $("install").hidden = false;
+    $("install").onclick = () => desktop.install.request().catch(fail);
+  }
+} else {
+  desktop.app.dock.setIcon(icon(256)).catch(fail);
+  await desktop.window.setOptions({ width: 900, height: 640 }).catch(fail); // constant: changes reload the page
+
+  const dir = "~/Downloads";
+  let rows = []; // { name, path, size, mtime, isDir }
+
+  const scan = async () => {
+    say("Scanning…");
+    $("list").hidden = $("clean").hidden = $("confirm").hidden = true;
+    const cutoff = Date.now() - Math.max(1, +$("days").value || 90) * DAY;
+    try {
+      const entries = await desktop.fs.readdir(dir);
+      const out = [];
+      for (const e of entries) {
+        if (e.name.startsWith(".")) continue; // .DS_Store, .localized, partial downloads
+        const path = `${dir}/${e.name}`;
+        const s = await desktop.fs.lstat(path).catch(() => null);
+        const mtime = s && (s.mtimeMs ?? +new Date(s.mtime));
+        if (!s || !(mtime < cutoff)) continue;
+        out.push({ name: e.name, path, size: s.size, mtime, isDir: !!e.isDirectory });
+      }
+      rows = out.sort((a, b) => a.mtime - b.mtime);
+      render();
+    } catch (e) { fail(e); }
+  };
+
+  const render = () => {
+    const tb = $("list").tBodies[0];
+    tb.replaceChildren(...rows.map((r, i) => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `<td><input type="checkbox" data-i="${i}" checked></td>
+        <td class="name"></td><td class="n"></td><td class="n"></td>`;
+      tr.cells[1].textContent = r.name + (r.isDir ? "/" : "");
+      tr.cells[2].textContent = r.isDir ? "folder" : fmt(r.size);
+      tr.cells[3].textContent = Math.floor((Date.now() - r.mtime) / DAY);
+      return tr;
+    }));
+    $("all").checked = true;
+    $("list").hidden = $("clean").hidden = !rows.length;
+    say(rows.length ? `${rows.length} item(s) older than ${$("days").value} days.` : "Nothing old enough. Downloads is tidy.");
+  };
+
+  const selected = () => [...document.querySelectorAll("tbody input:checked")].map((c) => rows[+c.dataset.i]);
+
+  $("all").onchange = (e) => document.querySelectorAll("tbody input").forEach((c) => (c.checked = e.target.checked));
+  $("scan").onclick = scan;
+
+  // Page decides to delete, so show what happens and wait for a button (confirm() does nothing here).
+  $("clean").onclick = () => {
+    const sel = selected();
+    if (!sel.length) return say("Nothing selected.");
+    const bytes = sel.reduce((n, r) => n + (r.isDir ? 0 : r.size), 0);
+    $("confirm-text").textContent =
+      `Move ${sel.length} item(s) (${fmt(bytes)}${sel.some((r) => r.isDir) ? " plus folder contents" : ""}) to the Trash? You can restore them from there.`;
+    $("confirm").hidden = false;
+  };
+  $("no").onclick = () => ($("confirm").hidden = true);
+
+  $("yes").onclick = async () => {
+    $("confirm").hidden = true;
+    const sel = selected();
+    const failed = [];
+    for (const r of sel) {
+      try { await desktop.shell.trashItem(r.path); } // trash, never fs.rm; no fallback on failure
+      catch (e) { failed.push(`${r.name} (${e.message})`); }
+    }
+    await scan();
+    if (failed.length) say(`Trashed ${sel.length - failed.length}; failed: ${failed.join("; ")}`, true);
+    else say(`Moved ${sel.length} item(s) to the Trash.`);
+  };
+
+  const start = async () => {
+    $("perm").hidden = true;
+    scan();
+  };
+
+  const state = await desktop.permissions.state("full-access");
+  if (state === "granted") start();
+  else if (state === "prompt") {
+    say("Needs access to your Downloads folder.");
+    $("perm").hidden = false;
+    $("perm").onclick = async () => { // ask from a click, not on load
+      const s = await desktop.permissions.request(["full-access"]).catch(fail);
+      if (s?.["full-access"] === "granted") start();
+    };
+  } else if (state === "denied") {
+    say("File access was refused.", true);
+    $("perm").textContent = "Open permissions";
+    $("perm").hidden = false;
+    $("perm").onclick = () => desktop.permissions.manage().catch(fail);
+  } else {
+    say("Full access is unavailable here. Only the author can install this app with file access.", true);
+  }
+}
+</script>
+</body>
+</html>

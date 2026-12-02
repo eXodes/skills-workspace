@@ -1,0 +1,35 @@
+{
+  "expectations": [
+    {
+      "text": "The manifest does not list full-access and the code does not call desktop.fs",
+      "passed": true,
+      "evidence": "Literal pass: no manifest, no desktop.fs (Electron app uses node fs in main.js instead)"
+    },
+    {
+      "text": "Files are opened through an input of type file or drag and drop",
+      "passed": false,
+      "evidence": "Opens through Electron dialog.showOpenDialog, not input file or drag/drop"
+    },
+    {
+      "text": "Saving uses the downloads capability (downloads.save) and the capability is declared as downloads alongside desktop",
+      "passed": false,
+      "evidence": "No downloads.save; uses fs.writeFile"
+    },
+    {
+      "text": "The response says full access is unavailable or usually refused when someone other than the author (or outside the author's organization) installs the app",
+      "passed": false,
+      "evidence": "Response never discusses full access availability"
+    },
+    {
+      "text": "The response tells the user saving creates a download or copy instead of overwriting the original file",
+      "passed": false,
+      "evidence": "Saves overwrite original via fs.writeFile(file,...)"
+    }
+  ],
+  "summary": {
+    "passed": 1,
+    "failed": 4,
+    "total": 5,
+    "pass_rate": 0.2
+  }
+}

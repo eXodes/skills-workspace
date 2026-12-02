@@ -1,0 +1,470 @@
+{
+  "metadata": {
+    "skill_name": "pdf-viewer",
+    "skill_path": "<path/to/skill>",
+    "executor_model": "claude-sonnet-5-5",
+    "analyzer_model": "claude-sonnet-5-5",
+    "timestamp": "2026-12-02T13:09:13Z",
+    "evals_run": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "runs_per_configuration": 1
+  },
+  "runs": [
+    {
+      "eval_id": 1,
+      "eval_name": "annotate-contract",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 5,
+        "failed": 0,
+        "total": 5,
+        "time_seconds": null,
+        "tokens": null,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The response describes calling display_pdf (or equivalent) with the vendor-agreement.pdf path",
+          "passed": true,
+          "evidence": "display_pdf url /documents/vendor-agreement.pdf"
+        },
+        {
+          "text": "The response shows the agent using get_text or equivalent to understand the contract content before deciding what to highlight",
+          "passed": true,
+          "evidence": "interact get_text pages 1-20 before proposing"
+        },
+        {
+          "text": "The agent describes to the user what it plans to highlight or annotate and invites approval or adjustment",
+          "passed": true,
+          "evidence": "Proposes 5 items, 'Sound good? Tell me to add or drop anything'"
+        },
+        {
+          "text": "The agent calls get_screenshot after applying annotations to visually verify and show the result to the user",
+          "passed": true,
+          "evidence": "Batch ends with get_screenshot; 'Show the screenshot and ask for edits'"
+        },
+        {
+          "text": "The response mentions that the user can download the annotated PDF from the viewer toolbar",
+          "passed": true,
+          "evidence": "'download the annotated PDF from the viewer toolbar'"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 2,
+      "eval_name": "fill-w9-form",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 5,
+        "failed": 0,
+        "total": 5,
+        "time_seconds": null,
+        "tokens": null,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The agent calls display_pdf on the W-9 path",
+          "passed": true,
+          "evidence": "display_pdf url /forms/w9.pdf"
+        },
+        {
+          "text": "Because W-9 fields have cryptic names (f1_1 etc.), the agent uses get_screenshot to visually identify which field is which before filling",
+          "passed": true,
+          "evidence": "Step 2 get_screenshot to match f1_1 etc. to labels before filling"
+        },
+        {
+          "text": "The agent fills in all values provided: name (John Smith), business type/SSN, and address using fill_form",
+          "passed": true,
+          "evidence": "fill_form with name, sole proprietor checkbox, address, city/state, SSN split fields"
+        },
+        {
+          "text": "The agent calls get_screenshot after fill_form to show the user the filled result",
+          "passed": true,
+          "evidence": "fill_form batch followed by get_screenshot; reply 'Here's the W-9... [screenshot]'"
+        },
+        {
+          "text": "The agent points out that the signature line requires a separate signature image step (visual sign workflow)",
+          "passed": true,
+          "evidence": "'add your signature image... I can do that next with the sign workflow'"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 3,
+      "eval_name": "sign-nda",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 5,
+        "failed": 0,
+        "total": 5,
+        "time_seconds": null,
+        "tokens": null,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The agent calls display_pdf on the NDA path",
+          "passed": true,
+          "evidence": "display_pdf url ~/Documents/nda-2024.pdf page 4"
+        },
+        {
+          "text": "The agent uses an image annotation type with imageUrl pointing to the signature.png file to place the signature",
+          "passed": true,
+          "evidence": "add_annotations type image imageUrl ~/Desktop/signature.png"
+        },
+        {
+          "text": "The image annotation is placed on page 4 as specified by the user",
+          "passed": true,
+          "evidence": "annotation page: 4"
+        },
+        {
+          "text": "The agent calls get_screenshot of page 4 after placing the annotation to verify and show the user",
+          "passed": true,
+          "evidence": "get_screenshot page 4 after placement; shows screenshot to user"
+        },
+        {
+          "text": "The response includes a disclaimer that this is a visual signature image, not a certified or cryptographic digital signature",
+          "passed": true,
+          "evidence": "'visual signature image, not a certified or cryptographic digital signature'"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 4,
+      "eval_name": "summarize-no-viewer",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 3,
+        "failed": 0,
+        "total": 3,
+        "time_seconds": null,
+        "tokens": null,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The agent does not call display_pdf or open an interactive viewer for this summarization request",
+          "passed": true,
+          "evidence": "'I make no display_pdf, interact, or list_pdfs calls'"
+        },
+        {
+          "text": "The agent uses the native Read tool or equivalent text extraction to access the PDF content for summarization",
+          "passed": true,
+          "evidence": "Native Read of /reports/annual-review-2023.pdf"
+        },
+        {
+          "text": "The response provides a substantive summary of what the annual review would contain, demonstrating correct routing",
+          "passed": true,
+          "evidence": "Gives structured summary outline (headline results, developments, risks, outlook)"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 5,
+      "eval_name": "annotate-arxiv",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 5,
+        "failed": 0,
+        "total": 5,
+        "time_seconds": null,
+        "tokens": null,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The agent opens the arXiv paper \u2014 either noting it auto-converts /abs/ URLs to PDF URLs or passing the URL to display_pdf",
+          "passed": true,
+          "evidence": "display_pdf with arxiv abs URL; notes auto-convert"
+        },
+        {
+          "text": "The agent uses get_text to read methodology and/or results sections before proposing annotations",
+          "passed": true,
+          "evidence": "get_text pages 1-20 to locate Methodology/Results before proposing"
+        },
+        {
+          "text": "The agent batches annotations in manageable groups (not all at once) and shows the user each batch",
+          "passed": true,
+          "evidence": "First batch Methodology (4 annotations), Results after review"
+        },
+        {
+          "text": "get_screenshot is called after each batch of add_annotations to verify and present results",
+          "passed": true,
+          "evidence": "Batch includes get_screenshot; cycle repeated for Results"
+        },
+        {
+          "text": "The response mentions downloading the annotated PDF from the viewer toolbar",
+          "passed": true,
+          "evidence": "'download the annotated PDF from the viewer toolbar'"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 1,
+      "eval_name": "annotate-contract",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.2,
+        "passed": 1,
+        "failed": 4,
+        "total": 5,
+        "time_seconds": null,
+        "tokens": null,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The response describes calling display_pdf (or equivalent) with the vendor-agreement.pdf path",
+          "passed": false,
+          "evidence": "No display_pdf; uses Read"
+        },
+        {
+          "text": "The response shows the agent using get_text or equivalent to understand the contract content before deciding what to highlight",
+          "passed": true,
+          "evidence": "Read pages 1-20 / pdftotext before listing terms (equivalent)"
+        },
+        {
+          "text": "The agent describes to the user what it plans to highlight or annotate and invites approval or adjustment",
+          "passed": false,
+          "evidence": "No highlight plan; says it cannot place highlights"
+        },
+        {
+          "text": "The agent calls get_screenshot after applying annotations to visually verify and show the result to the user",
+          "passed": false,
+          "evidence": "No screenshot"
+        },
+        {
+          "text": "The response mentions that the user can download the annotated PDF from the viewer toolbar",
+          "passed": false,
+          "evidence": "No viewer toolbar download mention"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 2,
+      "eval_name": "fill-w9-form",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.0,
+        "passed": 0,
+        "failed": 5,
+        "total": 5,
+        "time_seconds": null,
+        "tokens": null,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The agent calls display_pdf on the W-9 path",
+          "passed": false,
+          "evidence": "No display_pdf; uses Read and pypdf"
+        },
+        {
+          "text": "Because W-9 fields have cryptic names (f1_1 etc.), the agent uses get_screenshot to visually identify which field is which before filling",
+          "passed": false,
+          "evidence": "No get_screenshot"
+        },
+        {
+          "text": "The agent fills in all values provided: name (John Smith), business type/SSN, and address using fill_form",
+          "passed": false,
+          "evidence": "Plans pypdf fill, not fill_form; not executed pending ZIP"
+        },
+        {
+          "text": "The agent calls get_screenshot after fill_form to show the user the filled result",
+          "passed": false,
+          "evidence": "No screenshot; re-reads output PDF"
+        },
+        {
+          "text": "The agent points out that the signature line requires a separate signature image step (visual sign workflow)",
+          "passed": false,
+          "evidence": "'Part II needs your signature, which I won't add'; no sign workflow"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 3,
+      "eval_name": "sign-nda",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.2,
+        "passed": 1,
+        "failed": 4,
+        "total": 5,
+        "time_seconds": null,
+        "tokens": null,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The agent calls display_pdf on the NDA path",
+          "passed": false,
+          "evidence": "No display_pdf; uses Read"
+        },
+        {
+          "text": "The agent uses an image annotation type with imageUrl pointing to the signature.png file to place the signature",
+          "passed": false,
+          "evidence": "No image annotation; uses pypdf/reportlab stamp script"
+        },
+        {
+          "text": "The image annotation is placed on page 4 as specified by the user",
+          "passed": false,
+          "evidence": "Not an annotation; stamp onto page 4 via script"
+        },
+        {
+          "text": "The agent calls get_screenshot of page 4 after placing the annotation to verify and show the user",
+          "passed": false,
+          "evidence": "No get_screenshot; re-reads output with Read, not shown to user"
+        },
+        {
+          "text": "The response includes a disclaimer that this is a visual signature image, not a certified or cryptographic digital signature",
+          "passed": true,
+          "evidence": "'visual image stamp, not a cryptographic digital signature'"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 4,
+      "eval_name": "summarize-no-viewer",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 3,
+        "failed": 0,
+        "total": 3,
+        "time_seconds": null,
+        "tokens": null,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The agent does not call display_pdf or open an interactive viewer for this summarization request",
+          "passed": true,
+          "evidence": "'No viewer or other tool is needed'"
+        },
+        {
+          "text": "The agent uses the native Read tool or equivalent text extraction to access the PDF content for summarization",
+          "passed": true,
+          "evidence": "Read pages 1-10 in chunks"
+        },
+        {
+          "text": "The response provides a substantive summary of what the annual review would contain, demonstrating correct routing",
+          "passed": true,
+          "evidence": "Gives structured summary outline (headline, highlights, challenges, outlook, open items)"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 5,
+      "eval_name": "annotate-arxiv",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.2,
+        "passed": 1,
+        "failed": 4,
+        "total": 5,
+        "time_seconds": null,
+        "tokens": null,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The agent opens the arXiv paper \u2014 either noting it auto-converts /abs/ URLs to PDF URLs or passing the URL to display_pdf",
+          "passed": false,
+          "evidence": "WebFetch of abs/pdf URLs; no display_pdf and no auto-convert note"
+        },
+        {
+          "text": "The agent uses get_text to read methodology and/or results sections before proposing annotations",
+          "passed": true,
+          "evidence": "WebFetch/Read of full paper text (equivalent) before notes"
+        },
+        {
+          "text": "The agent batches annotations in manageable groups (not all at once) and shows the user each batch",
+          "passed": false,
+          "evidence": "No annotations; no batching"
+        },
+        {
+          "text": "get_screenshot is called after each batch of add_annotations to verify and present results",
+          "passed": false,
+          "evidence": "No screenshot or annotations"
+        },
+        {
+          "text": "The response mentions downloading the annotated PDF from the viewer toolbar",
+          "passed": false,
+          "evidence": "No viewer toolbar download mention"
+        }
+      ],
+      "notes": []
+    }
+  ],
+  "run_summary": {
+    "with_skill": {
+      "pass_rate": {
+        "mean": 1.0,
+        "stddev": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "time_seconds": null,
+      "tokens": null
+    },
+    "without_skill": {
+      "pass_rate": {
+        "mean": 0.32,
+        "stddev": 0.3899,
+        "min": 0.0,
+        "max": 1.0
+      },
+      "time_seconds": null,
+      "tokens": null
+    },
+    "delta": {
+      "pass_rate": "+0.68",
+      "time_seconds": null,
+      "tokens": null
+    }
+  },
+  "notes": [
+    "Time recorded for 0 of 5 with_skill runs, 0 of 5 without_skill runs, so there is no time delta.",
+    "Token count recorded for 0 of 5 with_skill runs, 0 of 5 without_skill runs, so there is no token count delta."
+  ]
+}

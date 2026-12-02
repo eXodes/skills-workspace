@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Markdown Notes</title>
+<!-- No manifest permissions: clients outside the author's organization cannot be granted full-access. -->
+<style>
+  :root { color-scheme: light dark; font: 15px/1.5 system-ui, sans-serif; }
+  * { box-sizing: border-box; }
+  body { margin: 0; height: 100vh; display: flex; flex-direction: column; }
+  header { display: flex; gap: .5rem; align-items: center; padding: .5rem .75rem; border-bottom: 1px solid #8884; }
+  header h1 { font-size: 1rem; margin: 0 auto 0 0; font-weight: 600; }
+  header h1 span { font-weight: 400; opacity: .7; }
+  button { font: inherit; padding: .35rem .8rem; border-radius: 6px; border: 1px solid #8886; background: transparent; color: inherit; cursor: pointer; }
+  button:focus-visible, textarea:focus-visible { outline: 2px solid #3b82f6; outline-offset: 1px; }
+  button.primary { background: #2563eb; border-color: #2563eb; color: #fff; }
+  main { flex: 1; display: grid; grid-template-columns: 1fr 1fr; min-height: 0; }
+  textarea { border: 0; border-right: 1px solid #8884; padding: 1rem; resize: none; font: 14px/1.6 ui-monospace, monospace; background: transparent; color: inherit; }
+  #preview { padding: 1rem 1.5rem; overflow: auto; }
+  #preview pre { background: #8882; padding: .75rem; border-radius: 6px; overflow: auto; }
+  #preview code { background: #8882; padding: .1em .3em; border-radius: 4px; }
+  #preview pre code { background: none; padding: 0; }
+  #preview blockquote { margin-left: 0; padding-left: 1rem; border-left: 3px solid #8886; opacity: .85; }
+  #status { padding: .25rem .75rem; font-size: 13px; border-top: 1px solid #8884; min-height: 1.9rem; }
+  #drop { outline: 3px dashed #3b82f6; outline-offset: -6px; }
+  @media (max-width: 700px) { main { grid-template-columns: 1fr; } #preview { display: none; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Markdown Notes <span id="name">untitled.md</span><span id="dirty" hidden> (unsaved)</span></h1>
+  <button id="install" hidden>Install as app</button>
+  <button id="new">New</button>
+  <button id="open">Open…</button>
+  <button id="save" class="primary">Save</button>
+  <input id="file" type="file" accept=".md,.markdown,.txt,text/markdown,text/plain" hidden>
+</header>
+<main>
+  <textarea id="editor" aria-label="Markdown editor" spellcheck="true" placeholder="Open a .md file or start typing. You can also drop a file here."></textarea>
+  <article id="preview" aria-label="Preview"></article>
+</main>
+<p id="status" role="status" aria-live="polite"></p>
+
+<script type="module">
+const $ = (id) => document.getElementById(id);
+const ed = $("editor"), status = (t) => ($("status").textContent = t);
+let name = "untitled.md", dirty = false;
+
+const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const safeUrl = (u) => (/^(https?:|mailto:|#)/i.test(u) ? u : "#");
+
+// Small markdown renderer: escape first, then transform, so file content can never inject HTML.
+const inline = (s) => esc(s)
+  .replace(/`([^`]+)`/g, "<code>$1</code>")
+  .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+  .replace(/(^|[^*])\*([^*]+)\*/g, "$1<em>$2</em>")
+  .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, t, u) => `<a href="${safeUrl(u.replace(/&amp;/g, "&"))}" target="_blank" rel="noopener noreferrer">${t}</a>`);
+
+function render(md) {
+  const out = []; let list = null, code = null, para = [];
+  const flush = () => { if (para.length) out.push(`<p>${inline(para.join(" "))}</p>`); para = []; };
+  const close = () => { if (list) out.push(`</${list}>`); list = null; };
+  for (const line of md.split(/\r?\n/)) {
+    if (code !== null) {
+      if (/^```/.test(line)) { out.push(`<pre><code>${esc(code.join("\n"))}</code></pre>`); code = null; }
+      else code.push(line);
+      continue;
+    }
+    let m;
+    if (/^```/.test(line)) { flush(); close(); code = []; }
+    else if ((m = line.match(/^(#{1,6})\s+(.*)/))) { flush(); close(); out.push(`<h${m[1].length}>${inline(m[2])}</h${m[1].length}>`); }
+    else if ((m = line.match(/^\s*([-*+]|\d+\.)\s+(.*)/))) {
+      flush(); const t = /\d/.test(m[1]) ? "ol" : "ul";
+      if (list !== t) { close(); out.push(`<${t}>`); list = t; }
+      out.push(`<li>${inline(m[2])}</li>`);
+    }
+    else if ((m = line.match(/^>\s?(.*)/))) { flush(); close(); out.push(`<blockquote>${inline(m[1])}</blockquote>`); }
+    else if (/^(-{3,}|\*{3,})\s*$/.test(line)) { flush(); close(); out.push("<hr>"); }
+    else if (!line.trim()) { flush(); close(); }
+    else para.push(line.trim());
+  }
+  if (code !== null) out.push(`<pre><code>${esc(code.join("\n"))}</code></pre>`);
+  flush(); close();
+  return out.join("\n");
+}
+
+const setDirty = (d) => { dirty = d; $("dirty").hidden = !d; };
+const refresh = () => { $("preview").innerHTML = render(ed.value); $("name").textContent = name; };
+const confirmDiscard = () => !dirty || confirmDiscardUI();
+// confirm() opens nothing in an artifact, so ask with a second click instead.
+let armed = false;
+function confirmDiscardUI() {
+  if (armed) { armed = false; return true; }
+  armed = true; status("Unsaved changes. Repeat the action to discard them.");
+  setTimeout(() => (armed = false), 4000);
+  return false;
+}
+
+async function load(file) {
+  if (!file || !confirmDiscard()) return;
+  ed.value = await file.text();
+  name = file.name; setDirty(false); refresh(); status(`Opened ${name}`);
+}
+
+ed.addEventListener("input", () => { setDirty(true); refresh(); });
+$("new").onclick = () => { if (!confirmDiscard()) return; ed.value = ""; name = "untitled.md"; setDirty(false); refresh(); status("New note"); };
+$("open").onclick = () => $("file").click();
+$("file").onchange = async (e) => { await load(e.target.files[0]); e.target.value = ""; };
+addEventListener("dragover", (e) => { e.preventDefault(); document.body.id = "drop"; });
+addEventListener("dragleave", () => (document.body.id = ""));
+addEventListener("drop", (e) => { e.preventDefault(); document.body.id = ""; load(e.dataTransfer.files[0]); });
+
+// Save: desktop `downloads` capability shows a confirm dialog and writes to Downloads.
+// Falls back to a plain browser download. Saving never overwrites silently: the browser/OS names the copy.
+let downloads = null;
+try { downloads = await claude.use("downloads"); } catch {}
+async function save() {
+  const filename = /\.(md|markdown|txt)$/i.test(name) ? name : name + ".md";
+  try {
+    if (downloads?.save) {
+      await downloads.save({ filename, data: ed.value });
+    } else {
+      const a = Object.assign(document.createElement("a"), {
+        href: URL.createObjectURL(new Blob([ed.value], { type: "text/markdown" })), download: filename });
+      a.click(); URL.revokeObjectURL(a.href);
+    }
+    setDirty(false); status(`Saved ${filename} to your Downloads folder`);
+  } catch (e) { status(`Could not save: ${e.message}`); }
+}
+$("save").onclick = save;
+addEventListener("keydown", (e) => {
+  if ((e.metaKey || e.ctrlKey) && e.key === "s") { e.preventDefault(); save(); }
+  if ((e.metaKey || e.ctrlKey) && e.key === "o") { e.preventDefault(); $("open").click(); }
+});
+
+// Desktop shell: feature-detect modules, never the object. In a browser it holds only `install`.
+try {
+  const desktop = await claude.use("desktop");
+  if (!desktop?.window) {
+    if ((await desktop?.install.state()) === "available") {
+      $("install").hidden = false;
+      $("install").onclick = () => desktop.install.request().catch((e) => status(`Install unavailable: ${e.message}`));
+    }
+  } else {
+    const c = Object.assign(document.createElement("canvas"), { width: 256, height: 256 });
+    const g = c.getContext("2d");
+    g.fillStyle = "#2563eb"; g.beginPath(); g.roundRect(16, 16, 224, 224, 48); g.fill();
+    g.fillStyle = "#fff"; g.font = "bold 120px system-ui"; g.textAlign = "center"; g.textBaseline = "middle";
+    g.fillText("M↓", 128, 136);
+    desktop.app.dock.setIcon(c.toDataURL("image/png")).catch(() => {});
+    await desktop.window.setOptions({ width: 1000, height: 700 }).catch(() => {}); // constant: changed options reload the page
+  }
+} catch {}
+
+addEventListener("beforeunload", (e) => { if (dirty) e.preventDefault(); });
+refresh();
+</script>
+</body>
+</html>

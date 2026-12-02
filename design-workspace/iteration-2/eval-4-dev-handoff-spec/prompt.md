@@ -1,0 +1,1 @@
+Our mobile checkout flow is going to dev next sprint. The key screen is the order review page: header 'Review your order', a scrollable list of cart items (image + name + qty + price), an order summary section (subtotal, shipping, tax, total), a promo code field, and a primary CTA button at the bottom. Can you generate a dev handoff spec for this screen?

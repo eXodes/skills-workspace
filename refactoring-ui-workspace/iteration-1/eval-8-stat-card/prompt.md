@@ -1,0 +1,1 @@
+Build a dashboard stat card component in HTML and CSS. It should display a key metric label (like 'Monthly Revenue'), the numeric value ($12,450), and a percentage change indicator (+8.2%). Make it polished and professional. Output a single self-contained HTML file with embedded CSS.

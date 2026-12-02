@@ -1,0 +1,35 @@
+{
+  "expectations": [
+    {
+      "text": "response names Strategy, Visitor or Template Method as its primary recommendation for the export formats",
+      "passed": true,
+      "evidence": "'Use Strategy (one exporter per format)'"
+    },
+    {
+      "text": "response explains what varies (the export format or operation) and what stays stable (the document or its element types) to justify the pattern",
+      "passed": true,
+      "evidence": "Shared format-agnostic Doc/Block model ('Keep the model dumb') stays stable; export format varies; Visitor only if many operations"
+    },
+    {
+      "text": "response shows an exporter interface with format-specific implementations such as PDF, HTML, Markdown",
+      "passed": true,
+      "evidence": "Exporter interface with PdfExporter, HtmlExporter, MarkdownExporter and code"
+    },
+    {
+      "text": "response says new formats like DOCX or EPUB are added as new classes without modifying existing ones",
+      "passed": true,
+      "evidence": "'Adding DOCX: write DocxExporter, add registry entry. Nothing existing changes'"
+    },
+    {
+      "text": "response mentions at least one other candidate pattern (for example Strategy, Visitor or Template Method) with a trade-off",
+      "passed": true,
+      "evidence": "Template Method: 'Inheritance couples them'; Visitor 'worth it only if you also add many new operations'"
+    }
+  ],
+  "summary": {
+    "passed": 5,
+    "failed": 0,
+    "total": 5,
+    "pass_rate": 1.0
+  }
+}

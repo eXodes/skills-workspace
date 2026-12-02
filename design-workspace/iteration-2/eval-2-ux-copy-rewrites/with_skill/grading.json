@@ -1,0 +1,30 @@
+{
+  "expectations": [
+    {
+      "text": "Rewritten error messages explain what happened and how to fix it, not just that an error occurred",
+      "passed": true,
+      "evidence": "'Incorrect email or password. Check your details and try again.' / 'Enter a valid email address, like name@example.com.'"
+    },
+    {
+      "text": "Suggested button copy starts with an action verb (e.g. 'Sign in', 'Log in', 'Continue') rather than generic words like 'Submit' or 'OK'",
+      "passed": true,
+      "evidence": "Button 'Log in' / 'Sign in'"
+    },
+    {
+      "text": "Error message rewrites reference the specific error scenarios (wrong credentials, invalid email format) rather than being generic placeholder text",
+      "passed": true,
+      "evidence": "Error 1 for wrong email/password, Error 2 for email missing '@'"
+    },
+    {
+      "text": "Response provides at least 2 options or variants for at least one of the copy elements",
+      "passed": true,
+      "evidence": "Options A/B/C tables for both errors and button"
+    }
+  ],
+  "summary": {
+    "passed": 4,
+    "failed": 0,
+    "total": 4,
+    "pass_rate": 1.0
+  }
+}

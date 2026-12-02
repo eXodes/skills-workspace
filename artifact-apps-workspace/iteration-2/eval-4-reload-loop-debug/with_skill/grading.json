@@ -1,0 +1,35 @@
+{
+  "expectations": [
+    {
+      "text": "The response says setOptions with options differing from the window's current ones rebuilds the window and reloads the page, causing the loop",
+      "passed": true,
+      "evidence": "'Options differ, so the window is rebuilt and the page reloads'"
+    },
+    {
+      "text": "The fix passes identical options on every load",
+      "passed": true,
+      "evidence": "setOptions({ width: 900, height: 600 }) constant"
+    },
+    {
+      "text": "The response recommends window.place or window.setBounds to restore a saved size without reloading",
+      "passed": true,
+      "evidence": "desktop.window.place({ width: w })"
+    },
+    {
+      "text": "The response says Control+Alt chords are rejected on Windows and suggests Control+Shift or Alt+Shift",
+      "passed": false,
+      "evidence": "Response says 'I could not confirm... Control+Alt+K fails on Windows'; frames only as AltGr collision, suggests Control+Alt+Shift+K, not Control+Shift or Alt+Shift"
+    },
+    {
+      "text": "The response says not to make the first permission-gated call bare on load: request from a click or check permissions.state first",
+      "passed": true,
+      "evidence": "'On load, only read permissions.state(\"shortcuts\"). Request from a button click.'"
+    }
+  ],
+  "summary": {
+    "passed": 4,
+    "failed": 1,
+    "total": 5,
+    "pass_rate": 0.8
+  }
+}

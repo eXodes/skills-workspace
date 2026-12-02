@@ -1,0 +1,11 @@
+{
+  "eval_id": 14,
+  "eval_name": "blog-card",
+  "prompt": "Design a blog post card component in HTML and CSS. It should include a featured image area, the post title, a short excerpt, an author name with avatar placeholder, and a 'Read More' link. Output a single self-contained HTML file with embedded CSS.",
+  "assertions": [
+    "The card uses box-shadow CSS property to create a sense of elevation",
+    "The post title has a larger font-size or heavier font-weight than the excerpt text",
+    "The author name or post metadata uses a lighter/muted color compared to the main body text",
+    "The CSS uses hsl() notation for color values"
+  ]
+}

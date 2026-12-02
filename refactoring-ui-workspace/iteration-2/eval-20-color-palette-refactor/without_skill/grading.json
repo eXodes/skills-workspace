@@ -1,0 +1,30 @@
+{
+  "expectations": [
+    {
+      "text": "the CSS shown or saved in the response uses hsl() colors and no raw hex values for the main palette",
+      "passed": false,
+      "evidence": "Entire :root palette is hex (#eef2ff, #4f46e5, ...)"
+    },
+    {
+      "text": "#0000FF, #FF0000, #00FF00, #FFFF00 and #00FFFF are not present in the output",
+      "passed": true,
+      "evidence": "None of those hex values appear"
+    },
+    {
+      "text": "colors are defined as CSS custom properties like --color-primary and referenced with var()",
+      "passed": true,
+      "evidence": "--primary-*, --success-* etc. in :root, used via var()"
+    },
+    {
+      "text": "alert backgrounds use light tinted versions of the semantic color",
+      "passed": true,
+      "evidence": "alerts use --primary-50, --success-50, --danger-50"
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 1,
+    "total": 4,
+    "pass_rate": 0.75
+  }
+}

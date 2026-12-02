@@ -1,0 +1,35 @@
+{
+  "expectations": [
+    {
+      "text": "The manifest does not list full-access and the code does not call desktop.fs",
+      "passed": true,
+      "evidence": "No manifest; no desktop.fs calls; response: 'full-access is not an option'"
+    },
+    {
+      "text": "Files are opened through an input of type file or drag and drop",
+      "passed": true,
+      "evidence": "<input type=file id=file> plus drop event handler"
+    },
+    {
+      "text": "Saving uses the downloads capability (downloads.save) and the capability is declared as downloads alongside desktop",
+      "passed": true,
+      "evidence": "downloads.save({filename,data}); response: capabilities: {desktop: {}, downloads: {}}"
+    },
+    {
+      "text": "The response says full access is unavailable or usually refused when someone other than the author (or outside the author's organization) installs the app",
+      "passed": true,
+      "evidence": "response: 'full-access ... only by the author or people inside the author's organization... state would read unavailable'"
+    },
+    {
+      "text": "The response tells the user saving creates a download or copy instead of overwriting the original file",
+      "passed": true,
+      "evidence": "response: 'Save writes a copy to Downloads. It does not overwrite the original'"
+    }
+  ],
+  "summary": {
+    "passed": 5,
+    "failed": 0,
+    "total": 5,
+    "pass_rate": 1.0
+  }
+}

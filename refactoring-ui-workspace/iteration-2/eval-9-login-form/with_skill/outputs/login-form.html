@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in</title>
+<style>
+  :root {
+    --grey-50: hsl(220, 25%, 97%);
+    --grey-300: hsl(220, 14%, 80%);
+    --grey-500: hsl(220, 9%, 46%);
+    --grey-700: hsl(220, 14%, 28%);
+    --grey-900: hsl(220, 30%, 12%);
+    --blue-100: hsl(217, 95%, 90%);
+    --blue-600: hsl(221, 83%, 48%);
+    --blue-700: hsl(224, 76%, 40%);
+    --font: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px;
+    background: var(--grey-50); font-family: var(--font); color: var(--grey-900);
+  }
+  .card {
+    width: 100%; max-width: 400px; padding: 40px; background: #fff; border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(16,24,40,.07), 0 1px 3px rgba(16,24,40,.06);
+  }
+  h1 { margin: 0; font-size: 24px; line-height: 1.2; font-weight: 700; letter-spacing: -0.01em; }
+  .sub { margin: 8px 0 32px; font-size: 14px; color: var(--grey-500); }
+  .field + .field { margin-top: 20px; }
+  .label-row { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
+  label { font-size: 14px; font-weight: 600; color: var(--grey-700); }
+  input {
+    width: 100%; height: 44px; padding: 0 12px; font: inherit; font-size: 16px; color: var(--grey-900);
+    background: #fff; border: 1px solid var(--grey-300); border-radius: 8px;
+    box-shadow: inset 0 1px 2px rgba(16,24,40,.06);
+  }
+  input::placeholder { color: var(--grey-500); }
+  input:focus { outline: none; border-color: var(--blue-600); box-shadow: 0 0 0 4px var(--blue-100); }
+  a { color: var(--blue-600); font-size: 14px; font-weight: 500; text-decoration: none; }
+  a:hover, a:focus-visible { color: var(--blue-700); text-decoration: underline; }
+  button {
+    width: 100%; height: 44px; margin-top: 32px; font: inherit; font-size: 16px; font-weight: 600;
+    color: #fff; background: var(--blue-600); border: 0; border-radius: 8px; cursor: pointer;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.15), 0 1px 2px rgba(16,24,40,.2);
+  }
+  button:hover { background: var(--blue-700); }
+  button:focus-visible { outline: none; box-shadow: 0 0 0 4px var(--blue-100); }
+</style>
+</head>
+<body>
+  <main class="card">
+    <h1>Welcome back</h1>
+    <p class="sub">Sign in to your account to continue.</p>
+    <form>
+      <div class="field">
+        <div class="label-row"><label for="email">Email</label></div>
+        <input id="email" type="email" name="email" autocomplete="email" placeholder="you@company.com" required>
+      </div>
+      <div class="field">
+        <div class="label-row">
+          <label for="password">Password</label>
+          <a href="#">Forgot your password?</a>
+        </div>
+        <input id="password" type="password" name="password" autocomplete="current-password" required>
+      </div>
+      <button type="submit">Sign In</button>
+    </form>
+  </main>
+</body>
+</html>

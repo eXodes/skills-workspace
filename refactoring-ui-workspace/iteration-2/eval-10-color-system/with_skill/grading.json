@@ -1,0 +1,30 @@
+{
+  "expectations": [
+    {
+      "text": "All color variable values use hsl() notation \u2014 not hex or rgb",
+      "passed": false,
+      "evidence": "Nearly all hsl but --color-surface: #fff is a hex color variable"
+    },
+    {
+      "text": "At least 5 distinct shades of the primary blue are defined (from light to dark)",
+      "passed": true,
+      "evidence": "blue-50 to 900, 10 shades"
+    },
+    {
+      "text": "A grey/neutral scale with at least 4 shades is defined",
+      "passed": true,
+      "evidence": "grey-50 to 900, 10 shades"
+    },
+    {
+      "text": "Includes semantic colors for at least success (green) and danger/error (red)",
+      "passed": true,
+      "evidence": "green and red scales, plus amber, sky"
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 1,
+    "total": 4,
+    "pass_rate": 0.75
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "expectations": [
+    {
+      "text": "response treats the if-else as tech debt or code health, though the user did not use the term",
+      "passed": true,
+      "evidence": "Frames as cost of leaving vs cost of changing; code health/maintainability decision, though never says 'debt'"
+    },
+    {
+      "text": "response gives criteria for deciding whether to refactor, such as impact on velocity, change frequency, risk, or effort",
+      "passed": true,
+      "evidence": "Churn, bug density, change time, blast radius, decision matrix"
+    },
+    {
+      "text": "response categorizes the debt, for example code or design debt",
+      "passed": false,
+      "evidence": "No categorization of the debt type (code/design/architecture); only passing 'design smell'"
+    },
+    {
+      "text": "response suggests incremental refactoring or tests before changing the code",
+      "passed": true,
+      "evidence": "Pin behavior first with characterization tests; small incremental steps"
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 1,
+    "total": 4,
+    "pass_rate": 0.75
+  }
+}

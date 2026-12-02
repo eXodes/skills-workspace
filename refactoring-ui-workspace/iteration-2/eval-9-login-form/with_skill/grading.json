@@ -1,0 +1,30 @@
+{
+  "expectations": [
+    {
+      "text": "The CSS uses hsl() notation for color values",
+      "passed": true,
+      "evidence": "Palette hsl(); only #fff and rgba shadows non-hsl"
+    },
+    {
+      "text": "The Sign In button uses font-weight 600 or higher, establishing it as the primary action",
+      "passed": true,
+      "evidence": "button font-weight 600"
+    },
+    {
+      "text": "The spacing between a label and its input is smaller than the spacing between separate form groups (proximity principle)",
+      "passed": true,
+      "evidence": "label margin-bottom 8px vs field gap 20px"
+    },
+    {
+      "text": "Input fields have visible border or background styling that distinguishes them from the form background",
+      "passed": true,
+      "evidence": "input border 1px grey-300"
+    }
+  ],
+  "summary": {
+    "passed": 4,
+    "failed": 0,
+    "total": 4,
+    "pass_rate": 1.0
+  }
+}

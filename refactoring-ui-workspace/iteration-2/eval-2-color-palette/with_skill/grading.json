@@ -1,0 +1,30 @@
+{
+  "expectations": [
+    {
+      "text": "The response recommends using HSL (not hex or RGB) for defining the palette, with an explanation of why",
+      "passed": true,
+      "evidence": "'Work in HSL, not hex'; rationale: fix hue, vary saturation/lightness (thin but present)"
+    },
+    {
+      "text": "The response explains a multi-shade scale (e.g., 50 to 900, or 9 shades) and mentions different use cases for light vs dark shades",
+      "passed": true,
+      "evidence": "50-900 table with per-step use cases"
+    },
+    {
+      "text": "The response mentions that saturation needs to be adjusted as lightness changes to prevent shades from looking washed out or muddy",
+      "passed": true,
+      "evidence": "Light shades go grey/muddy; raise saturation for tints, lower for darkest"
+    },
+    {
+      "text": "The response mentions that the palette needs more than just the primary blue \u2014 including greys and/or semantic colors (danger, success, warning)",
+      "passed": true,
+      "evidence": "Greys plus danger/success/warning groups"
+    }
+  ],
+  "summary": {
+    "passed": 4,
+    "failed": 0,
+    "total": 4,
+    "pass_rate": 1.0
+  }
+}

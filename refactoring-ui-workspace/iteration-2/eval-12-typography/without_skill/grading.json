@@ -1,0 +1,30 @@
+{
+  "expectations": [
+    {
+      "text": "The body or paragraph text has a line-height of 1.5 or greater",
+      "passed": true,
+      "evidence": "body line-height 1.65"
+    },
+    {
+      "text": "The CSS defines at least 4 distinct font-size values across the type scale",
+      "passed": true,
+      "evidence": "7 font-size tokens"
+    },
+    {
+      "text": "Body text is constrained with a max-width to prevent overly long lines",
+      "passed": true,
+      "evidence": "p max-width: 65ch"
+    },
+    {
+      "text": "At least 3 different font-weight values appear across the type scale",
+      "passed": true,
+      "evidence": "weights 800, 700, 600"
+    }
+  ],
+  "summary": {
+    "passed": 4,
+    "failed": 0,
+    "total": 4,
+    "pass_rate": 1.0
+  }
+}

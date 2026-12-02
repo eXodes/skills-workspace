@@ -1,0 +1,11 @@
+{
+  "eval_id": 2,
+  "eval_name": "pr-review-routing",
+  "prompt": "Can you review this PR diff? We're adding a new API endpoint that caches user preferences. I want to make sure it doesn't have any security issues and the performance is solid.",
+  "assertions": [
+    "response lists security checks such as authorization on the endpoint, input validation, or cache poisoning/cross-user leakage",
+    "response covers performance concerns such as cache keys, TTL, invalidation, or stampedes",
+    "response mentions stale data, invalidation on preference update, or error handling",
+    "response gives concrete things to check or fix, not generic advice"
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "expectations": [
+    {
+      "text": "response structures the update as yesterday/today/blockers or similar time-based sections",
+      "passed": true,
+      "evidence": "Keep it to yesterday / today / blockers"
+    },
+    {
+      "text": "response tells the user to include the auth refactor progress",
+      "passed": true,
+      "evidence": "Progress on the user auth refactor. Name what actually moved"
+    },
+    {
+      "text": "response tells the user to include the payments module code review",
+      "passed": true,
+      "evidence": "Finished the code review on the payments module"
+    },
+    {
+      "text": "response includes a blockers or help-needed section",
+      "passed": true,
+      "evidence": "**Blockers** section"
+    }
+  ],
+  "summary": {
+    "passed": 4,
+    "failed": 0,
+    "total": 4,
+    "pass_rate": 1.0
+  }
+}

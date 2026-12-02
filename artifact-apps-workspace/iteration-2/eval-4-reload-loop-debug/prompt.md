@@ -1,0 +1,1 @@
+My installed artifact app keeps reloading over and over right after launch. On load it does: await desktop.window.setOptions({width: Number(localStorage.w) || 900 + Math.round(Math.random()), height: 600}). It also calls desktop.globalShortcut.register('Control+Alt+K', toggle) right away and my Windows colleague gets errors. What's wrong?

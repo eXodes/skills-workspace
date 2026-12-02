@@ -1,0 +1,30 @@
+{
+  "expectations": [
+    {
+      "text": "the CSS shown or saved in the response uses hsl() colors and no raw hex values for the main palette",
+      "passed": false,
+      "evidence": "Palette is raw hex (#4f46e5, #6b7280, etc.), no hsl()"
+    },
+    {
+      "text": "the card uses box-shadow for elevation",
+      "passed": true,
+      "evidence": ".card has two-part box-shadow"
+    },
+    {
+      "text": "muted or helper text is given a lighter color value and the response does not use opacity to fade text",
+      "passed": true,
+      "evidence": "p #4b5563 and author #6b7280 solid; no opacity"
+    },
+    {
+      "text": "the output has fewer border declarations than the input, which had 8 or more",
+      "passed": true,
+      "evidence": "Only 'border: none' on button remains vs 11 in input"
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 1,
+    "total": 4,
+    "pass_rate": 0.75
+  }
+}

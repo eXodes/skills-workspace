@@ -1,0 +1,30 @@
+{
+  "expectations": [
+    {
+      "text": "the CSS shown or saved in the response uses hsl() colors and no raw hex values for the main palette",
+      "passed": false,
+      "evidence": "No hsl() anywhere; palette is hex (#f3f4f6, #4f46e5, #111827 etc.)"
+    },
+    {
+      "text": "the multi-color rainbow gradient background is not present in the output CSS",
+      "passed": true,
+      "evidence": "no gradient in CSS"
+    },
+    {
+      "text": "the CSS uses at least 3 distinct font-size values",
+      "passed": true,
+      "evidence": "12px, 13px, 32px"
+    },
+    {
+      "text": "muted or helper text is given a lighter color value and the response does not use opacity to fade text",
+      "passed": true,
+      "evidence": ".card-title/.card-meta #6b7280, no opacity"
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 1,
+    "total": 4,
+    "pass_rate": 0.75
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "expectations": [
+    {
+      "text": "response lists verification steps such as CI status, approvals, migrations, config/secrets, or monitoring",
+      "passed": true,
+      "evidence": "CI green, PR approved, migrations, secrets, dashboards, alerts"
+    },
+    {
+      "text": "response describes a rollback plan or rollback triggers",
+      "passed": true,
+      "evidence": "'## Rollback plan' with triggers, decision rule, mechanics table"
+    },
+    {
+      "text": "response mentions dashboards, alerts, or health checks to watch after deploy",
+      "passed": true,
+      "evidence": "Observability section: dashboards, alerts, probes; 'Watch for 10-15 minutes'; verify after rollback"
+    },
+    {
+      "text": "response is organized as a checklist or ordered list",
+      "passed": true,
+      "evidence": "Bulleted checklist plus numbered rollout and 'Quick go/no-go'"
+    }
+  ],
+  "summary": {
+    "passed": 4,
+    "failed": 0,
+    "total": 4,
+    "pass_rate": 1.0
+  }
+}

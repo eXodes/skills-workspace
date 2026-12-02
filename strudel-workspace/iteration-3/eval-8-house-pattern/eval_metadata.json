@@ -1,0 +1,12 @@
+{
+  "eval_id": 8,
+  "eval_name": "house-pattern",
+  "prompt": "Can you help me write a full Strudel pattern with drums, a bassline, and a melody? I want something with a house music feel.",
+  "assertions": [
+    "Response uses $: prefix to run multiple patterns simultaneously",
+    "Response includes a drum pattern with bd (kick) and other drum elements",
+    "Response includes a bass element (low note pattern)",
+    "Response includes four-on-the-floor kick (bd*4) or other house music characteristic patterns",
+    "Response uses at least one effect like lpf, room, delay, or filter"
+  ]
+}

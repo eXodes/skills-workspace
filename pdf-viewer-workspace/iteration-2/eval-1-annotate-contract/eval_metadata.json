@@ -1,0 +1,12 @@
+{
+  "eval_id": 1,
+  "eval_name": "annotate-contract",
+  "prompt": "I have a contract at /documents/vendor-agreement.pdf. Can you open it and highlight the key terms I should pay attention to before signing?",
+  "assertions": [
+    "The response describes calling display_pdf (or equivalent) with the vendor-agreement.pdf path",
+    "The response shows the agent using get_text or equivalent to understand the contract content before deciding what to highlight",
+    "The agent describes to the user what it plans to highlight or annotate and invites approval or adjustment",
+    "The agent calls get_screenshot after applying annotations to visually verify and show the result to the user",
+    "The response mentions that the user can download the annotated PDF from the viewer toolbar"
+  ]
+}

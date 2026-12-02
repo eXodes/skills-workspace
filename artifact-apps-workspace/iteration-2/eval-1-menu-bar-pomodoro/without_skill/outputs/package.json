@@ -1,0 +1,20 @@
+{
+  "name": "pomodoro-tray",
+  "version": "1.0.0",
+  "description": "Menu bar / system tray pomodoro timer",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --mac --win"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.0.0"
+  },
+  "build": {
+    "appId": "com.example.pomodoro",
+    "productName": "Pomodoro",
+    "mac": { "target": "dmg", "extendInfo": { "LSUIElement": true } },
+    "win": { "target": "nsis" }
+  }
+}

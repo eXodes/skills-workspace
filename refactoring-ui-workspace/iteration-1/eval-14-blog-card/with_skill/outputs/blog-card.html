@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blog Post Card</title>
+<style>
+  :root {
+    --grey-50: hsl(220, 25%, 97%);
+    --grey-200: hsl(220, 16%, 90%);
+    --grey-500: hsl(220, 9%, 42%);
+    --grey-700: hsl(220, 15%, 27%);
+    --grey-900: hsl(220, 26%, 12%);
+    --blue-100: hsl(214, 95%, 92%);
+    --blue-600: hsl(221, 83%, 48%);
+    --blue-700: hsl(224, 76%, 40%);
+
+    --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+    --space-6: 24px; --space-8: 32px;
+
+    --shadow-sm: 0 1px 3px rgba(16, 24, 40, 0.1), 0 1px 2px rgba(16, 24, 40, 0.06);
+    --shadow-lg: 0 10px 15px rgba(16, 24, 40, 0.1), 0 4px 6px rgba(16, 24, 40, 0.05);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: var(--space-6);
+    background: var(--grey-50);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--grey-900);
+    line-height: 1.5;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 380px;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+    transition: box-shadow 0.2s, transform 0.2s;
+  }
+  .card:hover { box-shadow: var(--shadow-lg); transform: translateY(-2px); }
+
+  /* Featured image: fixed aspect ratio so any upload fits */
+  .media {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    background: linear-gradient(135deg, hsl(221, 83%, 53%), hsl(262, 70%, 55%));
+  }
+  .media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .media .placeholder {
+    position: absolute; inset: 0;
+    display: grid; place-items: center;
+    color: rgba(255, 255, 255, 0.7);
+  }
+  .media .placeholder svg { width: 48px; height: 48px; }
+
+  .tag {
+    position: absolute;
+    top: var(--space-4);
+    left: var(--space-4);
+    padding: var(--space-1) var(--space-3);
+    background: rgba(255, 255, 255, 0.95);
+    color: var(--blue-700);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    border-radius: 999px;
+  }
+
+  .body { padding: var(--space-6); }
+
+  .title {
+    margin: 0 0 var(--space-2);
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .excerpt {
+    margin: 0 0 var(--space-6);
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--grey-500);
+  }
+
+  .footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--grey-200);
+  }
+
+  .author { display: flex; align-items: center; gap: var(--space-3); min-width: 0; }
+
+  .avatar {
+    flex: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--blue-100);
+    color: var(--blue-700);
+    font-size: 14px;
+    font-weight: 600;
+    box-shadow: 0 0 0 1px rgba(16, 24, 40, 0.08);
+    object-fit: cover;
+  }
+
+  .author-name { margin: 0; font-size: 14px; font-weight: 600; line-height: 1.3; }
+  .author-meta { margin: 0; font-size: 12px; color: var(--grey-500); line-height: 1.3; }
+
+  .read-more {
+    flex: none;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--blue-700);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .read-more span { display: inline-block; transition: transform 0.2s; }
+  .read-more:hover { text-decoration: underline; }
+  .read-more:hover span { transform: translateX(2px); }
+  .read-more:focus-visible { outline: 3px solid var(--blue-100); outline-offset: 2px; border-radius: 4px; }
+</style>
+</head>
+<body>
+  <article class="card">
+    <div class="media">
+      <!-- Replace the placeholder with: <img src="..." alt="..."> -->
+      <div class="placeholder" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="M21 16l-5-5-8 8"/></svg>
+      </div>
+      <span class="tag">Design</span>
+    </div>
+
+    <div class="body">
+      <h2 class="title">Why your dashboard feels cluttered, and five quick fixes</h2>
+      <p class="excerpt">Most busy interfaces share the same few problems. Learn how spacing, color, and hierarchy changes can make yours calmer in an afternoon.</p>
+
+      <div class="footer">
+        <div class="author">
+          <div class="avatar" aria-hidden="true">AM</div>
+          <div>
+            <p class="author-name">Alex Morgan</p>
+            <p class="author-meta">Mar 4 &middot; 5 min read</p>
+          </div>
+        </div>
+        <a class="read-more" href="#">Read More <span aria-hidden="true">&rarr;</span></a>
+      </div>
+    </div>
+  </article>
+</body>
+</html>

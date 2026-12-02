@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SaaS Dashboard Color System</title>
+<style>
+  :root {
+    /* Primary blue: saturation rises toward light tints, eases off in dark shades; hue drifts toward indigo as it darkens */
+    --blue-50:  hsl(214, 100%, 97%);
+    --blue-100: hsl(214, 95%, 93%);
+    --blue-200: hsl(213, 97%, 87%);
+    --blue-300: hsl(212, 96%, 78%);
+    --blue-400: hsl(213, 94%, 68%);
+    --blue-500: hsl(217, 91%, 60%);
+    --blue-600: hsl(221, 83%, 53%);
+    --blue-700: hsl(224, 76%, 45%);
+    --blue-800: hsl(226, 71%, 37%);
+    --blue-900: hsl(226, 57%, 24%);
+
+    /* Cool greys, hue-matched to the blue */
+    --grey-50:  hsl(220, 25%, 98%);
+    --grey-100: hsl(220, 20%, 95%);
+    --grey-200: hsl(220, 16%, 90%);
+    --grey-300: hsl(220, 14%, 81%);
+    --grey-400: hsl(220, 10%, 64%);
+    --grey-500: hsl(220, 9%, 46%);
+    --grey-600: hsl(220, 12%, 36%);
+    --grey-700: hsl(220, 16%, 27%);
+    --grey-800: hsl(220, 22%, 17%);
+    --grey-900: hsl(220, 30%, 10%);
+
+    /* Success */
+    --green-50:  hsl(144, 80%, 96%);
+    --green-100: hsl(145, 70%, 91%);
+    --green-300: hsl(145, 63%, 69%);
+    --green-500: hsl(145, 63%, 38%);
+    --green-700: hsl(150, 70%, 24%);
+    --green-900: hsl(152, 60%, 14%);
+
+    /* Danger */
+    --red-50:  hsl(0, 100%, 97%);
+    --red-100: hsl(0, 96%, 92%);
+    --red-300: hsl(0, 90%, 77%);
+    --red-500: hsl(0, 72%, 51%);
+    --red-700: hsl(0, 74%, 36%);
+    --red-900: hsl(0, 65%, 20%);
+
+    /* Warning */
+    --amber-50:  hsl(48, 100%, 95%);
+    --amber-100: hsl(46, 98%, 87%);
+    --amber-300: hsl(42, 96%, 64%);
+    --amber-500: hsl(38, 92%, 50%);
+    --amber-700: hsl(30, 90%, 31%);
+    --amber-900: hsl(26, 80%, 18%);
+
+    /* Info */
+    --sky-50:  hsl(204, 100%, 97%);
+    --sky-100: hsl(204, 94%, 92%);
+    --sky-300: hsl(199, 92%, 70%);
+    --sky-500: hsl(199, 89%, 45%);
+    --sky-700: hsl(201, 90%, 28%);
+    --sky-900: hsl(203, 75%, 17%);
+
+    /* Semantic roles (use these in components, not raw shades) */
+    --color-primary: var(--blue-600);
+    --color-primary-hover: var(--blue-700);
+    --color-primary-active: var(--blue-800);
+    --color-primary-subtle: var(--blue-50);
+    --color-focus-ring: var(--blue-200);
+    --color-link: var(--blue-600);
+
+    --color-bg: var(--grey-50);
+    --color-surface: #fff;
+    --color-border: var(--grey-200);
+    --color-border-strong: var(--grey-300);
+    --color-text: var(--grey-900);
+    --color-text-secondary: var(--grey-600);
+    --color-text-tertiary: var(--grey-500);
+    --color-text-disabled: var(--grey-400);
+
+    --color-success: var(--green-500);
+    --color-success-bg: var(--green-50);
+    --color-success-text: var(--green-700);
+    --color-danger: var(--red-500);
+    --color-danger-bg: var(--red-50);
+    --color-danger-text: var(--red-700);
+    --color-warning: var(--amber-500);
+    --color-warning-bg: var(--amber-50);
+    --color-warning-text: var(--amber-700);
+    --color-info: var(--sky-500);
+    --color-info-bg: var(--sky-50);
+    --color-info-text: var(--sky-700);
+
+    --font: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 48px 24px; background: var(--color-bg); color: var(--color-text); font-family: var(--font); line-height: 1.5; }
+  main { max-width: 960px; margin: 0 auto; }
+  h1 { margin: 0; font-size: 30px; line-height: 1.2; letter-spacing: -0.01em; }
+  .lede { margin: 8px 0 48px; color: var(--color-text-secondary); }
+  h2 { margin: 48px 0 8px; font-size: 20px; line-height: 1.3; }
+  h2 + p { margin: 0 0 16px; font-size: 14px; color: var(--color-text-tertiary); }
+  .scale { display: grid; grid-template-columns: repeat(auto-fit, minmax(80px, 1fr)); gap: 8px; }
+  .sw { background: var(--color-surface); border-radius: 8px; overflow: hidden; box-shadow: 0 1px 3px rgba(16,24,40,.1), 0 1px 2px rgba(16,24,40,.06); }
+  .chip { height: 56px; }
+  .meta { padding: 8px; font-size: 12px; line-height: 1.4; }
+  .meta b { display: block; font-size: 14px; font-weight: 600; }
+  .meta code { color: var(--color-text-tertiary); font-size: 11px; word-break: break-all; }
+  .alerts { display: grid; gap: 12px; }
+  .alert { display: flex; gap: 12px; padding: 12px 16px; border-radius: 8px; border-left: 4px solid; font-size: 14px; }
+  .alert b { font-weight: 600; }
+  .alert.success { background: var(--color-success-bg); color: var(--color-success-text); border-color: var(--color-success); }
+  .alert.danger  { background: var(--color-danger-bg);  color: var(--color-danger-text);  border-color: var(--color-danger); }
+  .alert.warning { background: var(--color-warning-bg); color: var(--color-warning-text); border-color: var(--color-warning); }
+  .alert.info    { background: var(--color-info-bg);    color: var(--color-info-text);    border-color: var(--color-info); }
+  .demo { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .btn { height: 40px; padding: 0 16px; border: 0; border-radius: 8px; font: inherit; font-weight: 600; font-size: 14px; cursor: pointer; color: #fff; background: var(--color-primary); }
+  .btn:hover { background: var(--color-primary-hover); }
+  .btn:active { background: var(--color-primary-active); }
+  .btn:focus-visible { outline: 4px solid var(--color-focus-ring); }
+  .btn.secondary { background: var(--color-surface); color: var(--color-primary); box-shadow: inset 0 0 0 1px var(--color-border-strong); }
+  .btn.secondary:hover { background: var(--color-primary-subtle); }
+  .btn[disabled] { background: var(--grey-100); color: var(--color-text-disabled); cursor: not-allowed; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Color system</h1>
+  <p class="lede">HSL-based 10-step scales (50 to 900) for a SaaS dashboard, blue primary with cool-tinted greys. Components use the semantic roles, not raw shades.</p>
+
+  <div id="scales"></div>
+
+  <h2>Semantic roles in use</h2>
+  <p>Each status color pairs a tinted background, a dark text shade and a strong accent border, so color is never the only signal.</p>
+  <div class="alerts">
+    <div class="alert success"><span aria-hidden="true">&#10003;</span><span><b>Success.</b> Your changes have been saved.</span></div>
+    <div class="alert danger"><span aria-hidden="true">&#10005;</span><span><b>Error.</b> We couldn't process your payment.</span></div>
+    <div class="alert warning"><span aria-hidden="true">&#9888;</span><span><b>Warning.</b> Your trial ends in 3 days.</span></div>
+    <div class="alert info"><span aria-hidden="true">i</span><span><b>Info.</b> A new version is available.</span></div>
+  </div>
+
+  <h2>Primary actions</h2>
+  <p>600 default, 700 hover, 800 pressed, 200 focus ring.</p>
+  <div class="demo">
+    <button class="btn">Primary</button>
+    <button class="btn secondary">Secondary</button>
+    <button class="btn" disabled>Disabled</button>
+  </div>
+</main>
+
+<script>
+  const scales = {
+    Primary: ["blue", [50,100,200,300,400,500,600,700,800,900], "Brand color. 600 for buttons and links (white text 4.5:1 or better), 50-100 for tints, 700-800 for hover and pressed."],
+    Neutral: ["grey", [50,100,200,300,400,500,600,700,800,900], "Backgrounds (50), borders (200-300), text (900 primary, 600 secondary, 500 tertiary). Tinted toward the brand hue."],
+    Success: ["green", [50,100,300,500,700,900], "Confirmations and positive deltas. Use 700 for text on 50."],
+    Danger: ["red", [50,100,300,500,700,900], "Errors and destructive actions. Use sparingly."],
+    Warning: ["amber", [50,100,300,500,700,900], "Cautions. Never use 500 for text; use 700 on 50."],
+    Info: ["sky", [50,100,300,500,700,900], "Neutral notices and help."]
+  };
+  const root = document.getElementById("scales");
+  for (const [title, [name, steps, note]] of Object.entries(scales)) {
+    const h = document.createElement("h2"); h.textContent = title;
+    const p = document.createElement("p"); p.textContent = note;
+    const grid = document.createElement("div"); grid.className = "scale";
+    for (const s of steps) {
+      const v = `--${name}-${s}`;
+      const el = document.createElement("div"); el.className = "sw";
+      el.innerHTML = `<div class="chip" style="background:var(${v})"></div><div class="meta"><b>${s}</b><code>${v}</code></div>`;
+      grid.append(el);
+    }
+    root.append(h, p, grid);
+  }
+</script>
+</body>
+</html>

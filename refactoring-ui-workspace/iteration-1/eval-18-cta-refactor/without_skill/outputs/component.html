@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Button hierarchy</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      padding: 24px; background: #f3f4f6; color: #111827;
+    }
+    .card, .onboarding {
+      background: #fff; border-radius: 12px; padding: 24px; max-width: 420px;
+      box-shadow: 0 1px 3px rgba(17,24,39,.08);
+    }
+    .onboarding { margin-top: 20px; }
+    h2 { font-size: 18px; font-weight: 600; margin: 0 0 6px; }
+    p { font-size: 14px; line-height: 1.5; color: #6b7280; margin: 0; }
+    .actions { display: flex; gap: 8px; margin-top: 20px; }
+    .actions.end { justify-content: flex-end; }
+
+    .btn {
+      font: inherit; font-size: 14px; font-weight: 600; padding: 9px 16px;
+      border-radius: 8px; border: 1px solid transparent; cursor: pointer;
+      transition: background .15s, border-color .15s;
+    }
+    .btn:focus-visible { outline: 2px solid #4f46e5; outline-offset: 2px; }
+
+    /* Primary: solid, high contrast */
+    .btn-primary { background: #4f46e5; color: #fff; }
+    .btn-primary:hover { background: #4338ca; }
+
+    /* Secondary: outlined, quiet */
+    .btn-secondary { background: #fff; color: #374151; border-color: #d1d5db; }
+    .btn-secondary:hover { background: #f9fafb; }
+
+    /* Tertiary: text only, lowest emphasis */
+    .btn-tertiary { background: transparent; color: #6b7280; font-weight: 500; }
+    .btn-tertiary:hover { color: #111827; background: #f3f4f6; }
+
+    /* Destructive: outlined red, solid only on hover so it never competes with the safe action */
+    .btn-danger { background: #fff; color: #b91c1c; border-color: #fca5a5; }
+    .btn-danger:hover { background: #dc2626; border-color: #dc2626; color: #fff; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Delete your account</h2>
+    <p>This will permanently delete all your data and cannot be undone.</p>
+    <div class="actions end">
+      <button class="btn btn-tertiary">Cancel</button>
+      <button class="btn btn-danger">Delete Account</button>
+      <button class="btn btn-primary">Save Changes</button>
+    </div>
+  </div>
+
+  <div class="onboarding">
+    <h2>Complete your profile</h2>
+    <p>Add a photo and bio to help teammates recognize you.</p>
+    <div class="actions">
+      <button class="btn btn-primary">Add Profile Info</button>
+      <button class="btn btn-tertiary">Skip for now</button>
+    </div>
+  </div>
+</body>
+</html>

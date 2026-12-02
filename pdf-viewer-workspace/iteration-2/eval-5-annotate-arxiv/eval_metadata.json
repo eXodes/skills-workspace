@@ -1,0 +1,12 @@
+{
+  "eval_id": 5,
+  "eval_name": "annotate-arxiv",
+  "prompt": "I'm reviewing a research paper at https://arxiv.org/abs/2401.01234. Walk me through it and annotate the methodology and results sections with your analysis notes.",
+  "assertions": [
+    "The agent opens the arXiv paper \u2014 either noting it auto-converts /abs/ URLs to PDF URLs or passing the URL to display_pdf",
+    "The agent uses get_text to read methodology and/or results sections before proposing annotations",
+    "The agent batches annotations in manageable groups (not all at once) and shows the user each batch",
+    "get_screenshot is called after each batch of add_annotations to verify and present results",
+    "The response mentions downloading the annotated PDF from the viewer toolbar"
+  ]
+}

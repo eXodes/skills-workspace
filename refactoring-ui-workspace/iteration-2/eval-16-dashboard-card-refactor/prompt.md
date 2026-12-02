@@ -1,0 +1,1 @@
+This stat card design is a mess — rainbow gradient background, purple border, and all text the same size. Please refactor it to look like a clean, professional dashboard card. Read the file at /Users/exodes/Projects/skills-workspace/refactoring-ui-workspace/iteration-2/eval-16-dashboard-card-refactor/input/bad-design.html and save the improved version as component.html

@@ -1,0 +1,30 @@
+{
+  "expectations": [
+    {
+      "text": "response starts with severity assessment and stabilizing or mitigating the outage before root-causing",
+      "passed": true,
+      "evidence": "'SEV2, likely SEV1... Mitigate first. Root cause comes after.'"
+    },
+    {
+      "text": "response mentions status updates, stakeholders, or an incident channel/commander",
+      "passed": true,
+      "evidence": "'Open a channel or war room', IC and Comms roles, first status update"
+    },
+    {
+      "text": "response describes how to investigate the cache failure, such as timeline, logs, metrics, or recent changes",
+      "passed": true,
+      "evidence": "Cache logs, metrics, recent deploys, timeline in UTC, questions to ask"
+    },
+    {
+      "text": "response mentions a blameless postmortem after resolution",
+      "passed": true,
+      "evidence": "'write a blameless postmortem'"
+    }
+  ],
+  "summary": {
+    "passed": 4,
+    "failed": 0,
+    "total": 4,
+    "pass_rate": 1.0
+  }
+}

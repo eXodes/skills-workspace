@@ -1,0 +1,12 @@
+{
+  "eval_id": 3,
+  "eval_name": "smell-and-pattern",
+  "prompt": "I have this code that manages user notifications. Every time I need to add a new notification channel (email, SMS, push), I have to touch 5 different files. And whenever the notification rules change, I break something. How do I refactor this?\n\n```typescript\nclass UserService {\n    updateEmail(userId: string, newEmail: string) {\n        this.db.updateUser(userId, { email: newEmail });\n        this.emailService.send(newEmail, 'Email updated');\n        this.smsService.send(this.db.getUser(userId).phone, 'Email updated');\n        this.pushService.notify(userId, 'Email updated');\n        this.auditLog.write(`User ${userId} changed email`);\n    }\n\n    updatePassword(userId: string, newPassword: string) {\n        this.db.updateUser(userId, { password: hash(newPassword) });\n        this.emailService.send(this.db.getUser(userId).email, 'Password changed');\n        this.smsService.send(this.db.getUser(userId).phone, 'Password changed');\n        this.pushService.notify(userId, 'Password changed');\n        this.auditLog.write(`User ${userId} changed password`);\n        this.securityService.revokeTokens(userId);\n    }\n\n    deactivateAccount(userId: string) {\n        this.db.updateUser(userId, { active: false });\n        this.emailService.send(this.db.getUser(userId).email, 'Account deactivated');\n        this.smsService.send(this.db.getUser(userId).phone, 'Account deactivated');\n        this.pushService.notify(userId, 'Account deactivated');\n        this.auditLog.write(`User ${userId} deactivated`);\n        this.sessionService.killSessions(userId);\n    }\n}\n```",
+  "assertions": [
+    "response names Shotgun Surgery for touching every method when adding a channel",
+    "response names Divergent Change because the methods change for both rules and channels",
+    "response names Feature Envy or says UserService does notification work",
+    "response recommends Observer, with events like EmailChanged and notification channels as subscribers",
+    "response says adding a channel means registering a new subscriber without touching UserService"
+  ]
+}

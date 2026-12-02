@@ -1,0 +1,1 @@
+Our login form has these two error messages and I'm not sure they're good. First one: 'Error occurred.' — shown when the email/password combo is wrong. Second one: 'Invalid input detected.' — shown when the email field has no @ sign. Can you rewrite these and also suggest what the submit button should say?

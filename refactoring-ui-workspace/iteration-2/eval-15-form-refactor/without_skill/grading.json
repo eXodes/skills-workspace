@@ -1,0 +1,30 @@
+{
+  "expectations": [
+    {
+      "text": "the CSS shown or saved in the response uses hsl() colors and no raw hex values for the main palette",
+      "passed": false,
+      "evidence": "Palette is raw hex (#4f46e5, #6b7280, etc.), no hsl()"
+    },
+    {
+      "text": "muted or helper text is given a lighter color value and the response does not use opacity to fade text",
+      "passed": true,
+      "evidence": ".helper color #6b7280 solid, no opacity anywhere"
+    },
+    {
+      "text": "the CSS uses at least 2 distinct font-weight values, such as 400 and 600 or higher",
+      "passed": true,
+      "evidence": "weights 700, 500, 600"
+    },
+    {
+      "text": "the input border is no longer 2px solid #000000, and uses a lighter or thinner treatment",
+      "passed": true,
+      "evidence": "input border: 1px solid #d1d5db"
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 1,
+    "total": 4,
+    "pass_rate": 0.75
+  }
+}

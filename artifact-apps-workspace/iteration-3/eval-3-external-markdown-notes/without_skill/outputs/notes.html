@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Markdown Notes</title>
+<style>
+  :root { color-scheme: light dark; font-family: system-ui, sans-serif; }
+  * { box-sizing: border-box; }
+  body { margin: 0; height: 100vh; display: grid; grid-template-rows: auto 1fr; }
+  header { display: flex; gap: .5rem; align-items: center; padding: .5rem; border-bottom: 1px solid #8884; }
+  header span { flex: 1; opacity: .7; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  button { padding: .4rem .8rem; font: inherit; }
+  main { display: grid; grid-template-columns: 1fr 1fr; min-height: 0; }
+  textarea { border: 0; padding: 1rem; font: 14px/1.5 ui-monospace, monospace; resize: none; outline: none; border-right: 1px solid #8884; background: transparent; color: inherit; }
+  #preview { padding: 1rem 1.5rem; overflow: auto; }
+  #preview pre { background: #8882; padding: .75rem; overflow: auto; }
+  #preview code { background: #8882; padding: 0 .25em; }
+  #preview pre code { background: none; padding: 0; }
+  #preview blockquote { margin-left: 0; padding-left: 1rem; border-left: 3px solid #8886; }
+</style>
+</head>
+<body>
+<header>
+  <button id="open">Open</button>
+  <button id="save" disabled>Save</button>
+  <button id="saveas">Save as</button>
+  <span id="name">Untitled.md</span>
+</header>
+<main>
+  <textarea id="ed" spellcheck="true" placeholder="Open a .md file or start typing"></textarea>
+  <div id="preview"></div>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const ed = $('ed'), prev = $('preview');
+let handle = null, dirty = false;
+const fsa = 'showOpenFilePicker' in window;
+const types = [{ description: 'Markdown', accept: { 'text/markdown': ['.md', '.markdown', '.txt'] } }];
+
+const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const inline = s => esc(s)
+  .replace(/`([^`]+)`/g, '<code>$1</code>')
+  .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+  .replace(/\*([^*]+)\*/g, '<em>$1</em>')
+  .replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+
+// Minimal renderer: headings, fences, quotes, lists, paragraphs. Input is escaped first, so no script injection.
+function render(md) {
+  const out = []; let list = null, para = [], fence = null;
+  const flush = () => { if (para.length) out.push(`<p>${inline(para.join(' '))}</p>`); para = []; };
+  const endList = () => { if (list) out.push(`</${list}>`); list = null; };
+  for (const line of md.split('\n')) {
+    if (fence !== null) {
+      if (line.startsWith('```')) { out.push(`<pre><code>${esc(fence)}</code></pre>`); fence = null; }
+      else fence += (fence ? '\n' : '') + line;
+      continue;
+    }
+    let m;
+    if (line.startsWith('```')) { flush(); endList(); fence = ''; }
+    else if ((m = line.match(/^(#{1,6})\s+(.*)/))) { flush(); endList(); out.push(`<h${m[1].length}>${inline(m[2])}</h${m[1].length}>`); }
+    else if ((m = line.match(/^\s*([-*]|\d+\.)\s+(.*)/))) {
+      flush(); const t = /\d/.test(m[1]) ? 'ol' : 'ul';
+      if (list !== t) { endList(); out.push(`<${t}>`); list = t; }
+      out.push(`<li>${inline(m[2])}</li>`);
+    }
+    else if ((m = line.match(/^>\s?(.*)/))) { flush(); endList(); out.push(`<blockquote>${inline(m[1])}</blockquote>`); }
+    else if (/^---+$/.test(line)) { flush(); endList(); out.push('<hr>'); }
+    else if (!line.trim()) { flush(); endList(); }
+    else para.push(line);
+  }
+  if (fence !== null) out.push(`<pre><code>${esc(fence)}</code></pre>`);
+  flush(); endList();
+  return out.join('\n');
+}
+
+const update = () => { prev.innerHTML = render(ed.value); };
+const setName = n => { $('name').textContent = n + (dirty ? ' •' : ''); document.title = n + (dirty ? ' •' : '') + ' - Markdown Notes'; };
+const nameOf = () => handle?.name ?? $('name').dataset.n ?? 'Untitled.md';
+
+ed.addEventListener('input', () => { dirty = true; update(); setName(nameOf()); });
+
+async function load(text, name, h) {
+  ed.value = text; handle = h; dirty = false; $('name').dataset.n = name;
+  $('save').disabled = !h; update(); setName(name);
+}
+
+$('open').onclick = async () => {
+  if (dirty && !confirm('Discard unsaved changes?')) return;
+  if (fsa) {
+    try {
+      const [h] = await showOpenFilePicker({ types });
+      load(await (await h.getFile()).text(), h.name, h);
+    } catch (e) { if (e.name !== 'AbortError') alert(e.message); }
+  } else {
+    const i = Object.assign(document.createElement('input'), { type: 'file', accept: '.md,.markdown,.txt' });
+    i.onchange = async () => { const f = i.files[0]; if (f) load(await f.text(), f.name, null); };
+    i.click();
+  }
+};
+
+async function write(h) {
+  const w = await h.createWritable(); await w.write(ed.value); await w.close();
+  dirty = false; setName(h.name);
+}
+
+$('save').onclick = async () => { try { await write(handle); } catch (e) { alert(e.message); } };
+
+$('saveas').onclick = async () => {
+  if (fsa) {
+    try {
+      const h = await showSaveFilePicker({ suggestedName: nameOf(), types });
+      await write(h); handle = h; $('save').disabled = false; setName(h.name);
+    } catch (e) { if (e.name !== 'AbortError') alert(e.message); }
+  } else { // Firefox/Safari: download fallback
+    const a = Object.assign(document.createElement('a'), {
+      href: URL.createObjectURL(new Blob([ed.value], { type: 'text/markdown' })), download: nameOf() });
+    a.click(); URL.revokeObjectURL(a.href); dirty = false; setName(nameOf());
+  }
+};
+
+addEventListener('keydown', e => {
+  if ((e.metaKey || e.ctrlKey) && e.key === 's') { e.preventDefault(); (handle ? $('save') : $('saveas')).click(); }
+  if ((e.metaKey || e.ctrlKey) && e.key === 'o') { e.preventDefault(); $('open').click(); }
+});
+addEventListener('beforeunload', e => { if (dirty) e.preventDefault(); });
+update();
+</script>
+</body>
+</html>

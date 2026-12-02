@@ -1,0 +1,11 @@
+{
+  "eval_id": 1,
+  "eval_name": "visual-hierarchy",
+  "prompt": "My UI feels flat and uninteresting. Everything looks like it has the same importance. The page has a title, some stats, and a table, but nothing stands out. What's going on?",
+  "assertions": [
+    "The response explicitly identifies the issue as a visual hierarchy problem, not just generic 'it looks flat'",
+    "The response mentions at least two of the three hierarchy tools: font size, font weight, and color/contrast",
+    "The response discusses different levels of content importance (primary, secondary, tertiary) and how to visually distinguish them",
+    "The response gives specific, actionable recommendations (e.g., specific font weights like 600-700, or specific color approaches like grey for secondary text) rather than only vague suggestions"
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "expectations": [
+    {
+      "text": "The HTML/CSS uses hsl() color notation for color values rather than hex or rgb",
+      "passed": false,
+      "evidence": "No hsl() anywhere; colors are hex/rgb, e.g. --text: #111827, --muted: #6b7280"
+    },
+    {
+      "text": "At least two distinct font-weight values are used \u2014 heavier weight for the primary metric value, lighter for the label",
+      "passed": true,
+      "evidence": "Value 700, label 500, badge 600"
+    },
+    {
+      "text": "The numeric metric value uses a larger font-size than the label text",
+      "passed": true,
+      "evidence": "Value 2.25rem vs label .875rem"
+    },
+    {
+      "text": "The label or secondary text uses a noticeably lighter/muted color than the primary metric value",
+      "passed": true,
+      "evidence": "Label color --muted #6b7280 vs value --text #111827"
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 1,
+    "total": 4,
+    "pass_rate": 0.75
+  }
+}

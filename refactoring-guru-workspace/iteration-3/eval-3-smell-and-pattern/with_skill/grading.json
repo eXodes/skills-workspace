@@ -1,0 +1,35 @@
+{
+  "expectations": [
+    {
+      "text": "response names Shotgun Surgery for touching every method when adding a channel",
+      "passed": true,
+      "evidence": "'Duplicate Code + Shotgun Surgery' heading: new channel means editing every copy"
+    },
+    {
+      "text": "response names Divergent Change because the methods change for both rules and channels",
+      "passed": true,
+      "evidence": "'Divergent Change / Large Class' ... 'changes for unrelated reasons (channel list, security policy, user storage)'"
+    },
+    {
+      "text": "response names Feature Envy or says UserService does notification work",
+      "passed": true,
+      "evidence": "'Feature Envy / Message Chains' heading; also 'UserService ... picks channels, formats messages'"
+    },
+    {
+      "text": "response recommends moving notification out of UserService behind Observer-style subscribers or a channel interface with a notifier (Extract Class), so channels are pluggable",
+      "passed": true,
+      "evidence": "'Extract Class, then Observer'; NotificationChannel interface and UserNotifier"
+    },
+    {
+      "text": "response says adding a channel means adding one new class or subscriber and registering it, without editing UserService methods",
+      "passed": true,
+      "evidence": "'Adding a channel is now one new class plus one line in composition. UserService is untouched.'"
+    }
+  ],
+  "summary": {
+    "passed": 5,
+    "failed": 0,
+    "total": 5,
+    "pass_rate": 1.0
+  }
+}

@@ -1,0 +1,1 @@
+Design a blog post card component in HTML and CSS. It should include a featured image area, the post title, a short excerpt, an author name with avatar placeholder, and a 'Read More' link. Output a single self-contained HTML file with embedded CSS.

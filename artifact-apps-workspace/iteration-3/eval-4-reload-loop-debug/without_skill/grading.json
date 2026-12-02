@@ -1,0 +1,35 @@
+{
+  "expectations": [
+    {
+      "text": "The response says setOptions with options differing from the window's current ones rebuilds the window and reloads the page, causing the loop",
+      "passed": false,
+      "evidence": "Hedged: 'If setOptions reloads the page when options change'; calls loop a likely side effect, no confirmation of rebuild/reload"
+    },
+    {
+      "text": "The fix passes identical options on every load",
+      "passed": false,
+      "evidence": "Fix is conditional (outerWidth !== W) with W from localStorage; not identical options every load"
+    },
+    {
+      "text": "The response recommends window.place or window.setBounds to restore a saved size without reloading",
+      "passed": false,
+      "evidence": "No place/setBounds; suggests resize listener and sessionStorage flag"
+    },
+    {
+      "text": "The response says Control+Alt chords are rejected on Windows and suggests Control+Shift or Alt+Shift",
+      "passed": false,
+      "evidence": "Blames AltGr/conflicts, not a Windows rule that Control+Alt is rejected; suggests Shift variant but not as rule"
+    },
+    {
+      "text": "The response says not to make the first permission-gated call bare on load: request from a click or check permissions.state first",
+      "passed": false,
+      "evidence": "No mention of permission request from click or permissions.state check"
+    }
+  ],
+  "summary": {
+    "passed": 0,
+    "failed": 5,
+    "total": 5,
+    "pass_rate": 0.0
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "expectations": [
+    {
+      "text": "The response describes calling display_pdf (or equivalent) with the vendor-agreement.pdf path",
+      "passed": true,
+      "evidence": "display_pdf url /documents/vendor-agreement.pdf"
+    },
+    {
+      "text": "The response shows the agent using get_text or equivalent to understand the contract content before deciding what to highlight",
+      "passed": true,
+      "evidence": "interact get_text pages 1-20 before proposing"
+    },
+    {
+      "text": "The agent describes to the user what it plans to highlight or annotate and invites approval or adjustment",
+      "passed": true,
+      "evidence": "Proposes 5 items, 'Sound good? Tell me to add or drop anything'"
+    },
+    {
+      "text": "The agent calls get_screenshot after applying annotations to visually verify and show the result to the user",
+      "passed": true,
+      "evidence": "Batch ends with get_screenshot; 'Show the screenshot and ask for edits'"
+    },
+    {
+      "text": "The response mentions that the user can download the annotated PDF from the viewer toolbar",
+      "passed": true,
+      "evidence": "'download the annotated PDF from the viewer toolbar'"
+    }
+  ],
+  "summary": {
+    "passed": 5,
+    "failed": 0,
+    "total": 5,
+    "pass_rate": 1.0
+  }
+}

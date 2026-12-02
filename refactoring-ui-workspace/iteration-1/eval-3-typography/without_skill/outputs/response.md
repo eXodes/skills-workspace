@@ -1,57 +1,45 @@
-# Typography Fix: Body Text Readability
+# Fixing hard-to-read body text
 
-## The Problems
+Two clear problems: line length and line height.
 
-Your setup — 16px font, 1.2 line-height, full-width container — has three compounding issues:
+## 1. Line length (the biggest issue)
 
-### 1. Line Height is Too Tight
-`1.2` line-height is appropriate for headings, not body text. For running prose, the eye needs more vertical breathing room to track from the end of one line back to the start of the next.
-
-**Fix:** Use `1.5` to `1.7` line-height for body text. A value of `1.6` is a solid default.
+A full-width container gives lines of 150+ characters. Aim for **45 to 75 characters per line** (about 65 ideal).
 
 ```css
-body {
+.prose { max-width: 65ch; }   /* or 60-70ch */
+```
+
+`ch` ties the width to the font, so it scales with font size.
+
+## 2. Line height
+
+1.2 is too tight for body text. Use:
+
+- **Body (14-18px): 1.5 to 1.7**, start with `1.6`
+- Headings: tighter, 1.1 to 1.3
+- Rule: longer lines need more line height, shorter lines need less
+
+```css
+body { font-size: 16px; line-height: 1.6; }
+h1, h2, h3 { line-height: 1.2; }
+```
+
+## 3. Optional polish
+
+- **Paragraph spacing**: `margin-bottom: 1em` to `1.5em`
+- **Color**: don't use pure black on white. Try `#1f2937` (dark gray) for softer contrast.
+- **Font size**: 16px is a fine floor. Go to 18px for long-form reading.
+- **Alignment**: left-align body text, avoid justify.
+- **Font choice**: a quality sans or serif with a generous x-height.
+
+## Result
+
+```css
+.article {
+  max-width: 65ch;
+  font-size: 1.125rem;
   line-height: 1.6;
+  color: #1f2937;
 }
 ```
-
-### 2. Line Length is Too Long
-A full-width container can easily produce 100–150+ characters per line depending on screen size. The readable ideal is **45–75 characters per line** (roughly 60ch). Long lines force the eye to travel too far horizontally, making it hard to find the next line.
-
-**Fix:** Constrain your text container with `max-width`:
-
-```css
-.content {
-  max-width: 65ch; /* or roughly 680px */
-  margin-inline: auto;
-}
-```
-
-Using `ch` units is ideal because it scales with the font size.
-
-### 3. Font Size Could Be Larger (Optional but Recommended)
-16px is the minimum acceptable baseline for body text. On larger screens, bumping to `18px` or `20px` significantly improves comfort, especially for longer reading sessions.
-
-```css
-body {
-  font-size: 18px;
-}
-```
-
----
-
-## Summary of Fixes
-
-| Property | Current | Recommended |
-|---|---|---|
-| `font-size` | 16px | 18–20px |
-| `line-height` | 1.2 | 1.5–1.7 |
-| Container width | Full-width | `max-width: 60–75ch` |
-
-## Why These Rules Exist
-
-- **Line height** affects vertical rhythm. Too tight and descenders visually collide with ascenders on the next line, making text feel dense.
-- **Line length** (measure) affects how easily the eye returns to the start of the next line. Too wide and readers lose their place; too narrow and the eye jumps too frequently.
-- **Font size** interacts with both — a larger font naturally shortens the effective line length in character count for any given pixel width.
-
-Applying all three fixes together will make your body text dramatically more comfortable to read.

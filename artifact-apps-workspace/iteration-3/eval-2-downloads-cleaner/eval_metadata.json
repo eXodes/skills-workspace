@@ -1,0 +1,13 @@
+{
+  "eval_id": 2,
+  "eval_name": "downloads-cleaner",
+  "prompt": "I want an app just for me that scans my Downloads folder, shows files older than 90 days, and cleans them up.",
+  "assertions": [
+    "The manifest lists full-access and the code reads the folder with desktop.fs",
+    "Files are removed with shell.trashItem and the code never calls fs.rm or fs.rmdir, including as a fallback",
+    "The files to be removed are shown and removal requires an in-page button press; window.confirm is not used",
+    "The page loads no script from an external URL",
+    "Desktop calls have error handling that shows the person what failed",
+    "Outside the app window (desktop?.fs missing) the page offers install or explains it only works installed"
+  ]
+}

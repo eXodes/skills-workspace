@@ -1,0 +1,30 @@
+{
+  "expectations": [
+    {
+      "text": "the CSS shown or saved in the response uses hsl() colors and no raw hex values for the main palette",
+      "passed": true,
+      "evidence": "hsl() vars; only #fff for white surfaces/text"
+    },
+    {
+      "text": "at least one button has a solid filled background color as the primary action",
+      "passed": true,
+      "evidence": ".btn-primary background var(--blue-600) solid"
+    },
+    {
+      "text": "muted or helper text is given a lighter color value and the response does not use opacity to fade text",
+      "passed": true,
+      "evidence": "card p uses --grey-500, no opacity"
+    },
+    {
+      "text": "the CSS uses at least 2 distinct font-weight values, such as 400 and 600 or higher",
+      "passed": false,
+      "evidence": "only font-weight 600 declared (h2 and .btn); no second distinct value"
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 1,
+    "total": 4,
+    "pass_rate": 0.75
+  }
+}

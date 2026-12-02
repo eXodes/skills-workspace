@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SaaS Dashboard Color System</title>
+<style>
+  :root {
+    /* Primary: blue, hue 217. Saturation rises toward the light end, hue drifts slightly per step */
+    --primary-50:  hsl(214, 100%, 97%);
+    --primary-100: hsl(214, 95%, 93%);
+    --primary-200: hsl(213, 97%, 87%);
+    --primary-300: hsl(212, 96%, 78%);
+    --primary-400: hsl(213, 94%, 68%);
+    --primary-500: hsl(217, 91%, 60%);
+    --primary-600: hsl(221, 83%, 53%);
+    --primary-700: hsl(224, 76%, 48%);
+    --primary-800: hsl(226, 71%, 40%);
+    --primary-900: hsl(224, 64%, 33%);
+
+    /* Neutrals: cool greys (hue 220) to match the blue brand */
+    --grey-50:  hsl(220, 25%, 97%);
+    --grey-100: hsl(220, 20%, 94%);
+    --grey-200: hsl(220, 16%, 90%);
+    --grey-300: hsl(220, 14%, 82%);
+    --grey-400: hsl(220, 10%, 64%);
+    --grey-500: hsl(220, 9%, 46%);
+    --grey-600: hsl(220, 12%, 36%);
+    --grey-700: hsl(220, 15%, 27%);
+    --grey-800: hsl(220, 20%, 18%);
+    --grey-900: hsl(220, 26%, 12%);
+
+    /* Semantic: danger */
+    --danger-50:  hsl(0, 100%, 97%);
+    --danger-100: hsl(0, 93%, 94%);
+    --danger-200: hsl(0, 96%, 89%);
+    --danger-300: hsl(0, 94%, 82%);
+    --danger-400: hsl(0, 91%, 71%);
+    --danger-500: hsl(0, 84%, 60%);
+    --danger-600: hsl(0, 72%, 51%);
+    --danger-700: hsl(0, 74%, 42%);
+    --danger-800: hsl(0, 70%, 35%);
+    --danger-900: hsl(0, 63%, 31%);
+
+    /* Semantic: warning */
+    --warning-50:  hsl(48, 100%, 96%);
+    --warning-100: hsl(48, 96%, 89%);
+    --warning-200: hsl(48, 97%, 77%);
+    --warning-300: hsl(46, 97%, 65%);
+    --warning-400: hsl(43, 96%, 56%);
+    --warning-500: hsl(38, 92%, 50%);
+    --warning-600: hsl(32, 95%, 44%);
+    --warning-700: hsl(26, 90%, 37%);
+    --warning-800: hsl(23, 83%, 31%);
+    --warning-900: hsl(22, 78%, 26%);
+
+    /* Semantic: success */
+    --success-50:  hsl(138, 76%, 97%);
+    --success-100: hsl(141, 84%, 93%);
+    --success-200: hsl(141, 79%, 85%);
+    --success-300: hsl(142, 77%, 73%);
+    --success-400: hsl(142, 69%, 58%);
+    --success-500: hsl(142, 71%, 45%);
+    --success-600: hsl(142, 76%, 36%);
+    --success-700: hsl(142, 72%, 29%);
+    --success-800: hsl(143, 64%, 24%);
+    --success-900: hsl(144, 61%, 20%);
+
+    /* Semantic: info (teal, distinct from the brand blue) */
+    --info-50:  hsl(183, 100%, 96%);
+    --info-100: hsl(185, 96%, 90%);
+    --info-200: hsl(186, 94%, 82%);
+    --info-300: hsl(187, 92%, 69%);
+    --info-400: hsl(188, 86%, 53%);
+    --info-500: hsl(189, 94%, 43%);
+    --info-600: hsl(192, 91%, 36%);
+    --info-700: hsl(193, 82%, 31%);
+    --info-800: hsl(194, 70%, 27%);
+    --info-900: hsl(196, 64%, 24%);
+
+    /* Role aliases: what components should actually use */
+    --bg-page: var(--grey-50);
+    --bg-surface: #fff;
+    --bg-subtle: var(--grey-100);
+    --border: var(--grey-200);
+    --text-primary: var(--grey-900);
+    --text-secondary: var(--grey-600);
+    --text-tertiary: var(--grey-500);
+    --action: var(--primary-600);
+    --action-hover: var(--primary-700);
+    --action-active: var(--primary-800);
+    --focus-ring: var(--primary-200);
+    --link: var(--primary-700);
+
+    --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+    --space-6: 24px; --space-8: 32px; --space-12: 48px;
+    --shadow-sm: 0 1px 3px rgba(16, 24, 40, 0.1), 0 1px 2px rgba(16, 24, 40, 0.06);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    padding: var(--space-12) var(--space-6);
+    background: var(--bg-page);
+    color: var(--text-primary);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.5;
+  }
+
+  main { max-width: 960px; margin: 0 auto; }
+
+  h1 { margin: 0 0 var(--space-2); font-size: 30px; line-height: 1.2; }
+  .lede { margin: 0 0 var(--space-12); color: var(--text-secondary); max-width: 65ch; }
+
+  section { margin-bottom: var(--space-12); }
+  h2 { margin: 0 0 var(--space-1); font-size: 20px; line-height: 1.3; }
+  .note { margin: 0 0 var(--space-6); font-size: 14px; color: var(--text-secondary); }
+
+  .scale {
+    display: grid;
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+    gap: var(--space-2);
+  }
+
+  .swatch {
+    background: var(--bg-surface);
+    border-radius: 8px;
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+  }
+  .chip { height: 56px; }
+  .meta { padding: var(--space-2); font-size: 12px; line-height: 1.4; }
+  .meta b { display: block; font-weight: 600; }
+  .meta span { color: var(--text-tertiary); }
+
+  .roles {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: var(--space-3);
+  }
+  .role {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-3);
+    background: var(--bg-surface);
+    border-radius: 8px;
+    box-shadow: var(--shadow-sm);
+    font-size: 13px;
+  }
+  .role i {
+    flex: none;
+    width: 28px; height: 28px;
+    border-radius: 6px;
+    box-shadow: inset 0 0 0 1px rgba(16, 24, 40, 0.1);
+  }
+  .role code { display: block; font-size: 12px; color: var(--text-tertiary); }
+
+  .alerts { display: grid; gap: var(--space-3); max-width: 560px; }
+  .alert {
+    display: flex;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    border-left: 4px solid;
+    border-radius: 6px;
+    font-size: 14px;
+  }
+  .alert strong { display: block; }
+  .alert.danger  { background: var(--danger-50);  border-color: var(--danger-500);  color: var(--danger-900); }
+  .alert.warning { background: var(--warning-50); border-color: var(--warning-500); color: var(--warning-900); }
+  .alert.success { background: var(--success-50); border-color: var(--success-500); color: var(--success-900); }
+  .alert.info    { background: var(--info-50);    border-color: var(--info-500);    color: var(--info-900); }
+
+  .buttons { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+  .btn {
+    padding: var(--space-2) var(--space-4);
+    font: inherit; font-size: 14px; font-weight: 600;
+    border-radius: 8px; border: 1px solid transparent; cursor: pointer;
+  }
+  .btn-primary { background: var(--action); color: #fff; }
+  .btn-primary:hover { background: var(--action-hover); }
+  .btn-primary:active { background: var(--action-active); }
+  .btn-secondary { background: var(--bg-surface); color: var(--primary-700); border-color: var(--primary-200); }
+  .btn-secondary:hover { background: var(--primary-50); }
+  .btn-danger { background: var(--danger-600); color: #fff; }
+  .btn-danger:hover { background: var(--danger-700); }
+  .btn:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+
+  @media (max-width: 720px) {
+    .scale { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>Color system</h1>
+  <p class="lede">Blue-led palette for a SaaS dashboard. Every color is defined once as a 10-step HSL scale (50 to 900). Components should use the role aliases at the bottom, not raw shades.</p>
+
+  <section>
+    <h2>Primary (blue)</h2>
+    <p class="note">500 is the brand color. Use 600 for filled buttons (white text passes AA), 700 for text links, 50 to 200 for tints and rings.</p>
+    <div class="scale" data-scale="primary"></div>
+  </section>
+
+  <section>
+    <h2>Neutral (cool grey)</h2>
+    <p class="note">Hue 220 keeps greys cohesive with the blue brand. 900 for primary text, 600 for secondary, 500 for tertiary (all pass AA on white), 200 for borders, 50 for the page.</p>
+    <div class="scale" data-scale="grey"></div>
+  </section>
+
+  <section>
+    <h2>Danger</h2>
+    <p class="note">Errors and destructive actions. Pair with an icon and text, never color alone.</p>
+    <div class="scale" data-scale="danger"></div>
+  </section>
+
+  <section>
+    <h2>Warning</h2>
+    <p class="note">Amber. Use 50 for the background and 800 or 900 for text. Yellow-ish mid shades fail contrast with white text.</p>
+    <div class="scale" data-scale="warning"></div>
+  </section>
+
+  <section>
+    <h2>Success</h2>
+    <p class="note">Confirmations and positive deltas.</p>
+    <div class="scale" data-scale="success"></div>
+  </section>
+
+  <section>
+    <h2>Info</h2>
+    <p class="note">Teal, so informational messages are not confused with primary actions.</p>
+    <div class="scale" data-scale="info"></div>
+  </section>
+
+  <section>
+    <h2>Role aliases</h2>
+    <p class="note">The layer components consume. Re-theming means changing these, not the scales.</p>
+    <div class="roles" id="roles"></div>
+  </section>
+
+  <section>
+    <h2>In use</h2>
+    <p class="note">Semantic colors always pair with a secondary signal (left border plus bold title).</p>
+    <div class="alerts">
+      <div class="alert danger"><div><strong>Payment failed</strong>Your card was declined. Update your billing details.</div></div>
+      <div class="alert warning"><div><strong>Trial ends in 3 days</strong>Add a payment method to keep your data.</div></div>
+      <div class="alert success"><div><strong>Workspace created</strong>You can invite teammates now.</div></div>
+      <div class="alert info"><div><strong>New: scheduled reports</strong>Send dashboards to your inbox every Monday.</div></div>
+    </div>
+    <p class="note" style="margin-top: var(--space-8)">Buttons</p>
+    <div class="buttons">
+      <button class="btn btn-primary">Primary</button>
+      <button class="btn btn-secondary">Secondary</button>
+      <button class="btn btn-danger">Delete</button>
+    </div>
+  </section>
+</main>
+
+<script>
+  // Swatches read the live computed values so the page cannot drift from the CSS.
+  const steps = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900];
+  const root = getComputedStyle(document.documentElement);
+  document.querySelectorAll('[data-scale]').forEach(el => {
+    const name = el.dataset.scale;
+    el.innerHTML = steps.map(s => {
+      const v = `--${name}-${s}`;
+      return `<div class="swatch"><div class="chip" style="background:var(${v})"></div>
+        <div class="meta"><b>${s}</b><span>${root.getPropertyValue(v).trim()}</span></div></div>`;
+    }).join('');
+  });
+
+  const roles = ['bg-page','bg-surface','bg-subtle','border','text-primary','text-secondary','text-tertiary','action','action-hover','action-active','focus-ring','link'];
+  document.getElementById('roles').innerHTML = roles.map(r =>
+    `<div class="role"><i style="background:var(--${r})"></i><div>${r}<code>--${r}</code></div></div>`).join('');
+</script>
+</body>
+</html>

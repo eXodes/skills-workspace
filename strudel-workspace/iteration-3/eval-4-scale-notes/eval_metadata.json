@@ -1,0 +1,11 @@
+{
+  "eval_id": 4,
+  "eval_name": "scale-notes",
+  "prompt": "How do I use a scale in Strudel so all my notes sound good together? I want to play in C minor.",
+  "assertions": [
+    "Response demonstrates n() combined with .scale(\"C:minor\") or similar",
+    "Response explains that n() numbers are scale degrees where 0 is the root",
+    "Response contains .scale(\"C:minor\") or equivalent",
+    "Response indicates that any integer can be used and it will stay in scale"
+  ]
+}

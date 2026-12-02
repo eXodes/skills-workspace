@@ -1,0 +1,30 @@
+{
+  "expectations": [
+    {
+      "text": "Contains a button or link element as a primary call-to-action",
+      "passed": true,
+      "evidence": "button.btn 'Add funds'"
+    },
+    {
+      "text": "The text is more than a terse error message \u2014 it explains what will appear and encourages action",
+      "passed": true,
+      "evidence": "Explains transactions will show up; encourages adding funds"
+    },
+    {
+      "text": "Includes a visual element: icon, illustration, SVG, or decorative graphic area",
+      "passed": true,
+      "evidence": "Inline SVG illustration"
+    },
+    {
+      "text": "The CSS uses hsl() notation for color values",
+      "passed": true,
+      "evidence": "palette hsl(); #fff minor"
+    }
+  ],
+  "summary": {
+    "passed": 4,
+    "failed": 0,
+    "total": 4,
+    "pass_rate": 1.0
+  }
+}

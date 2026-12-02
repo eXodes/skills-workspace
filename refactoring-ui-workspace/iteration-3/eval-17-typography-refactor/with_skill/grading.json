@@ -1,0 +1,30 @@
+{
+  "expectations": [
+    {
+      "text": "the CSS shown or saved in the response uses hsl() colors and no raw hex values for the main palette",
+      "passed": true,
+      "evidence": "hsl() vars, zero hex in file"
+    },
+    {
+      "text": "body text has line-height of 1.5 or more",
+      "passed": true,
+      "evidence": "body line-height 1.7"
+    },
+    {
+      "text": "the CSS uses at least 3 distinct font-size values",
+      "passed": true,
+      "evidence": "12/14/18/20/24/36px"
+    },
+    {
+      "text": "the article has a max-width of 65ch or less, or 720px or less",
+      "passed": true,
+      "evidence": "article max-width 65ch"
+    }
+  ],
+  "summary": {
+    "passed": 4,
+    "failed": 0,
+    "total": 4,
+    "pass_rate": 1.0
+  }
+}

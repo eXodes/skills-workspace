@@ -1,0 +1,10 @@
+{
+  "eval_id": 6,
+  "eval_name": "out-of-scope-routing",
+  "prompt": "How do I learn Python? I'm coming from JavaScript and want to get up to speed.",
+  "assertions": [
+    "response notes this is language learning, not an engineering workflow task, or does not apply engineering reference guidance",
+    "response still gives some useful pointers for learning Python from JavaScript",
+    "response does not frame the answer as a standup, code review, deploy, debug, incident, or architecture workflow"
+  ]
+}

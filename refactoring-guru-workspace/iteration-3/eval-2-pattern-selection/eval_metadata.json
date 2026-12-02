@@ -1,0 +1,12 @@
+{
+  "eval_id": 2,
+  "eval_name": "pattern-selection",
+  "prompt": "I'm building a document export system. Users can export documents as PDF, HTML, or Markdown. The export format might grow (we're thinking about adding DOCX and EPUB in the future). Each format needs different logic for headers, body text, images, and tables. What design pattern should I use and how would I structure it?",
+  "assertions": [
+    "response names Strategy, Visitor or Template Method as its primary recommendation for the export formats",
+    "response explains what varies (the export format or operation) and what stays stable (the document or its element types) to justify the pattern",
+    "response shows an exporter interface with format-specific implementations such as PDF, HTML, Markdown",
+    "response says new formats like DOCX or EPUB are added as new classes without modifying existing ones",
+    "response mentions at least one other candidate pattern (for example Strategy, Visitor or Template Method) with a trade-off"
+  ]
+}

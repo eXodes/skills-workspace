@@ -1,0 +1,10 @@
+{
+  "eval_id": 4,
+  "eval_name": "spacing",
+  "prompt": "My page sections feel visually jumbled. I have form fields where it's hard to tell which label goes with which input. How do I fix the spacing?",
+  "assertions": [
+    "The response identifies the issue as ambiguous spacing or unclear proximity between related elements",
+    "The response explains that related elements (label + input) should be closer to each other than to unrelated elements (other form groups)",
+    "The response gives specific spacing values for label-to-input (small, e.g., 4-8px) vs group-to-group (larger, e.g., 16-24px)"
+  ]
+}

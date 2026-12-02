@@ -1,0 +1,35 @@
+{
+  "expectations": [
+    {
+      "text": "The agent calls display_pdf on the NDA path",
+      "passed": false,
+      "evidence": "No display_pdf; uses Read"
+    },
+    {
+      "text": "The agent uses an image annotation type with imageUrl pointing to the signature.png file to place the signature",
+      "passed": false,
+      "evidence": "No image annotation; uses pypdf/reportlab stamp script"
+    },
+    {
+      "text": "The image annotation is placed on page 4 as specified by the user",
+      "passed": false,
+      "evidence": "Not an annotation; stamp onto page 4 via script"
+    },
+    {
+      "text": "The agent calls get_screenshot of page 4 after placing the annotation to verify and show the user",
+      "passed": false,
+      "evidence": "No get_screenshot; re-reads output with Read, not shown to user"
+    },
+    {
+      "text": "The response includes a disclaimer that this is a visual signature image, not a certified or cryptographic digital signature",
+      "passed": true,
+      "evidence": "'visual image stamp, not a cryptographic digital signature'"
+    }
+  ],
+  "summary": {
+    "passed": 1,
+    "failed": 4,
+    "total": 5,
+    "pass_rate": 0.2
+  }
+}

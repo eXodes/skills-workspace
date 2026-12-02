@@ -1,0 +1,11 @@
+{
+  "eval_id": 3,
+  "eval_name": "reverb-delay",
+  "prompt": "I want to add reverb and delay to my pattern in Strudel. How do I do that?\n\n```javascript\nnote(\"c e g b\").s(\"piano\")\n```",
+  "assertions": [
+    "Response includes .room() with an example value",
+    "Response includes .delay() with an example value",
+    "Response explains what the room or delay value controls (e.g., amount, 0-1)",
+    "Response contains a code example using note(\"c e g b\").s(\"piano\") with room and/or delay chained"
+  ]
+}

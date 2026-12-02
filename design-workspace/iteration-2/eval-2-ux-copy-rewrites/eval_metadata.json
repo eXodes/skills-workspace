@@ -1,0 +1,11 @@
+{
+  "eval_id": 2,
+  "eval_name": "ux-copy-rewrites",
+  "prompt": "Our login form has these two error messages and I'm not sure they're good. First one: 'Error occurred.' \u2014 shown when the email/password combo is wrong. Second one: 'Invalid input detected.' \u2014 shown when the email field has no @ sign. Can you rewrite these and also suggest what the submit button should say?",
+  "assertions": [
+    "Rewritten error messages explain what happened and how to fix it, not just that an error occurred",
+    "Suggested button copy starts with an action verb (e.g. 'Sign in', 'Log in', 'Continue') rather than generic words like 'Submit' or 'OK'",
+    "Error message rewrites reference the specific error scenarios (wrong credentials, invalid email format) rather than being generic placeholder text",
+    "Response provides at least 2 options or variants for at least one of the copy elements"
+  ]
+}

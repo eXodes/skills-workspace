@@ -1,0 +1,35 @@
+{
+  "expectations": [
+    {
+      "text": "response names Strategy, Visitor or Template Method as its primary recommendation for the export formats",
+      "passed": true,
+      "evidence": "'Short answer: Strategy' with Visitor and Template Method as additions"
+    },
+    {
+      "text": "response explains what varies (the export format or operation) and what stays stable (the document or its element types) to justify the pattern",
+      "passed": true,
+      "evidence": "Strategy: same job, interchangeable algorithms per format; Visitor 'if document model is stable' with Heading/Paragraph/Image/Table nodes; keep model format-agnostic"
+    },
+    {
+      "text": "response shows an exporter interface with format-specific implementations such as PDF, HTML, Markdown",
+      "passed": true,
+      "evidence": "DocumentExporter interface with PdfExporter, HtmlExporter, MarkdownExporter"
+    },
+    {
+      "text": "response says new formats like DOCX or EPUB are added as new classes without modifying existing ones",
+      "passed": true,
+      "evidence": "'Adding a format = adding one class. Nothing existing changes (Open/Closed)'"
+    },
+    {
+      "text": "response mentions at least one other candidate pattern (for example Strategy, Visitor or Template Method) with a trade-off",
+      "passed": true,
+      "evidence": "Template Method trade-off: 'inheritance coupling, and Liskov problems'; Visitor con: new node type updates every visitor"
+    }
+  ],
+  "summary": {
+    "passed": 5,
+    "failed": 0,
+    "total": 5,
+    "pass_rate": 1.0
+  }
+}

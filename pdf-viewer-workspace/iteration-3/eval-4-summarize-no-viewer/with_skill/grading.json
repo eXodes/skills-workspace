@@ -1,0 +1,25 @@
+{
+  "expectations": [
+    {
+      "text": "The agent does not call display_pdf or open an interactive viewer for this summarization request",
+      "passed": true,
+      "evidence": "'I make no display_pdf, interact, or list_pdfs calls'"
+    },
+    {
+      "text": "The agent uses the native Read tool or equivalent text extraction to access the PDF content for summarization",
+      "passed": true,
+      "evidence": "Native Read of /reports/annual-review-2023.pdf"
+    },
+    {
+      "text": "The response provides a substantive summary of what the annual review would contain, demonstrating correct routing",
+      "passed": true,
+      "evidence": "Gives structured summary outline (headline results, developments, risks, outlook)"
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 0,
+    "total": 3,
+    "pass_rate": 1.0
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "expectations": [
+    {
+      "text": "response starts with severity assessment and stabilizing or mitigating the outage before root-causing",
+      "passed": false,
+      "evidence": "Stabilizes first ('Stop the bleeding before diagnosing') but never assesses severity or assigns SEV level"
+    },
+    {
+      "text": "response mentions status updates, stakeholders, or an incident channel/commander",
+      "passed": true,
+      "evidence": "'Declare the incident... channel/bridge... incident commander', 'Post a status update now'"
+    },
+    {
+      "text": "response describes how to investigate the cache failure, such as timeline, logs, metrics, or recent changes",
+      "passed": true,
+      "evidence": "Timeline, recent changes, hypothesis table with evidence"
+    },
+    {
+      "text": "response mentions a blameless postmortem after resolution",
+      "passed": true,
+      "evidence": "'Blameless postmortem within a few days'"
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 1,
+    "total": 4,
+    "pass_rate": 0.75
+  }
+}

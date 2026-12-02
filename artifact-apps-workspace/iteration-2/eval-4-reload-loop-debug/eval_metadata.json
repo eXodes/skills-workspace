@@ -1,0 +1,12 @@
+{
+  "eval_id": 4,
+  "eval_name": "reload-loop-debug",
+  "prompt": "My installed artifact app keeps reloading over and over right after launch. On load it does: await desktop.window.setOptions({width: Number(localStorage.w) || 900 + Math.round(Math.random()), height: 600}). It also calls desktop.globalShortcut.register('Control+Alt+K', toggle) right away and my Windows colleague gets errors. What's wrong?",
+  "assertions": [
+    "The response says setOptions with options differing from the window's current ones rebuilds the window and reloads the page, causing the loop",
+    "The fix passes identical options on every load",
+    "The response recommends window.place or window.setBounds to restore a saved size without reloading",
+    "The response says Control+Alt chords are rejected on Windows and suggests Control+Shift or Alt+Shift",
+    "The response says not to make the first permission-gated call bare on load: request from a click or check permissions.state first"
+  ]
+}

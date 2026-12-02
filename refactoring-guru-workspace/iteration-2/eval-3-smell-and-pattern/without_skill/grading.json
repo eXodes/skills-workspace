@@ -1,0 +1,35 @@
+{
+  "expectations": [
+    {
+      "text": "response names Shotgun Surgery for touching every method when adding a channel",
+      "passed": true,
+      "evidence": "'Shotgun Surgery: one change (new channel) touches many places'"
+    },
+    {
+      "text": "response names Divergent Change because the methods change for both rules and channels",
+      "passed": true,
+      "evidence": "'Divergent Change: UserService changes for user rules, notification rules, audit and security'"
+    },
+    {
+      "text": "response names Feature Envy or says UserService does notification work",
+      "passed": true,
+      "evidence": "'Feature Envy / Data Clumps: ... Channel details leak into the service'"
+    },
+    {
+      "text": "response recommends Observer, with events like EmailChanged and notification channels as subscribers",
+      "passed": true,
+      "evidence": "'Observer-style fan-out'; optional full Observer with EmailChanged/PasswordChanged events"
+    },
+    {
+      "text": "response says adding a channel means registering a new subscriber without touching UserService",
+      "passed": true,
+      "evidence": "'New channel: one new class plus one line in the composition root. UserService is untouched.'"
+    }
+  ],
+  "summary": {
+    "passed": 5,
+    "failed": 0,
+    "total": 5,
+    "pass_rate": 1.0
+  }
+}

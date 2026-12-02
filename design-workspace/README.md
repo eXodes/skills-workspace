@@ -10,7 +10,7 @@ Development artefacts for the `design` skill.
 | Delta over baseline      | ≥ +20pp |
 | Trigger precision/recall | ≥ 95%   |
 
-_Not yet benchmarked — run iteration-1 to establish baseline._
+Latest (iteration 3, claude-sonnet-5-5): 100% with skill vs. 89% without (+11pp) across 4 evals, one run each. Iteration 2: 100% vs. 94%. Iteration 1 (claude-haiku-4-5): 94% vs. 81%. Below the +20pp target: the baseline already writes competent critiques and copy. Iterations 2 and 3 answered the four evals in one agent context.
 
 ## File Index
 

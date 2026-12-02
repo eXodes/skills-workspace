@@ -1,0 +1,1 @@
+Design a pricing plan card for a 'Pro' plan at $49/month in HTML and CSS. Include the plan name, price, a short list of 4-5 features, and a 'Get Started' CTA button. Output a single self-contained HTML file with embedded CSS.

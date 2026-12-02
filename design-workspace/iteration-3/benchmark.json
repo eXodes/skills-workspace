@@ -1,0 +1,371 @@
+{
+  "metadata": {
+    "skill_name": "design",
+    "skill_path": "<path/to/skill>",
+    "executor_model": "claude-sonnet-5-5",
+    "analyzer_model": "claude-sonnet-5-5",
+    "timestamp": "2026-12-02T13:09:13Z",
+    "evals_run": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "runs_per_configuration": 1
+  },
+  "runs": [
+    {
+      "eval_id": 1,
+      "eval_name": "design-critique",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": null,
+        "tokens": null,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Response includes at minimum sections covering usability and visual hierarchy with specific findings about the described layout",
+          "passed": true,
+          "evidence": "'### Usability' and '### Visual Hierarchy' sections with specific findings"
+        },
+        {
+          "text": "Response uses severity indicators (Critical/Moderate/Minor or emoji equivalents \ud83d\udd34/\ud83d\udfe1/\ud83d\udfe2) for at least one finding",
+          "passed": true,
+          "evidence": "Severity column with \ud83d\udd34 Critical, \ud83d\udfe1 Moderate, \ud83d\udfe2 Minor"
+        },
+        {
+          "text": "Response references specific elements mentioned in the prompt (nav items, KPI cards, line chart, transactions table) rather than giving only generic design advice",
+          "passed": true,
+          "evidence": "References 60% chart, 8 sidebar items, KPI cards/runway, transactions table, top nav"
+        },
+        {
+          "text": "Response proposes specific improvements or alternatives, not just identifies problems",
+          "passed": true,
+          "evidence": "'Cut chart to roughly 35-40% height', card = tab linking to chart, group sidebar"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 2,
+      "eval_name": "ux-copy-rewrites",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": null,
+        "tokens": null,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Rewritten error messages explain what happened and how to fix it, not just that an error occurred",
+          "passed": true,
+          "evidence": "'Email or password is incorrect. Check them and try again, or reset your password.' and valid-email message with example"
+        },
+        {
+          "text": "Suggested button copy starts with an action verb (e.g. 'Sign in', 'Log in', 'Continue') rather than generic words like 'Submit' or 'OK'",
+          "passed": true,
+          "evidence": "'Log in' / 'Sign in'"
+        },
+        {
+          "text": "Error message rewrites reference the specific error scenarios (wrong credentials, invalid email format) rather than being generic placeholder text",
+          "passed": true,
+          "evidence": "Copy tied to wrong credentials and email missing @"
+        },
+        {
+          "text": "Response provides at least 2 options or variants for at least one of the copy elements",
+          "passed": true,
+          "evidence": "Options A/B/C tables for each element"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 3,
+      "eval_name": "research-synthesis",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 5,
+        "failed": 0,
+        "total": 5,
+        "time_seconds": null,
+        "tokens": null,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Response identifies at least 3 distinct themes from the interview data with names and summaries",
+          "passed": true,
+          "evidence": "Four named themes with summaries"
+        },
+        {
+          "text": "Response includes direct quotes from the interview notes as supporting evidence for themes",
+          "passed": true,
+          "evidence": "Quotes e.g. \"I can never find stuff I worked on last month. Search is pretty useless.\" \u2014 P3"
+        },
+        {
+          "text": "Response indicates how many participants expressed each theme (e.g. '3 of 6 participants') rather than using vague language like 'most users'",
+          "passed": true,
+          "evidence": "'Prevalence: 2 of 6 (P1, P6)', '1 of 6 (P3)'"
+        },
+        {
+          "text": "Response includes a prioritized list of recommendations (numbered or with priority labels) linked to the research findings",
+          "passed": true,
+          "evidence": "Numbered Recommendations 1-4 with rationale tied to participants"
+        },
+        {
+          "text": "Response connects research findings to specific product improvement opportunities, not just describes the problems",
+          "passed": true,
+          "evidence": "Insights -> Opportunities table (native Blocked status, tiered notifications, limited free Gantt)"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 4,
+      "eval_name": "dev-handoff-spec",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": null,
+        "tokens": null,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Response specifies states for interactive elements (promo code field validation, CTA button loading/disabled states) not just the default appearance",
+          "passed": true,
+          "evidence": "States table covers promo Default/Focus/Loading/Applied/Error and CTA Default/Pressed/Loading/Disabled"
+        },
+        {
+          "text": "Response addresses edge cases such as empty cart, very long product names, or missing images",
+          "passed": true,
+          "evidence": "Edge Cases: empty cart, long product name, missing image/load failure"
+        },
+        {
+          "text": "Spec references design tokens or semantic naming (e.g. color-primary, spacing-md) rather than only raw values",
+          "passed": true,
+          "evidence": "Token table: color-primary, color-error, spacing-md, font-body etc."
+        },
+        {
+          "text": "Response includes at least one accessibility requirement such as focus order, ARIA labels, or keyboard interactions",
+          "passed": true,
+          "evidence": "Accessibility Notes: focus order, aria-describedby, touch targets, live regions"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 1,
+      "eval_name": "design-critique",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": null,
+        "tokens": null,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Response includes at minimum sections covering usability and visual hierarchy with specific findings about the described layout",
+          "passed": true,
+          "evidence": "'Main problems' cover usability (chart size, table controls) and hierarchy ('6. Density without hierarchy')"
+        },
+        {
+          "text": "Response uses severity indicators (Critical/Moderate/Minor or emoji equivalents \ud83d\udd34/\ud83d\udfe1/\ud83d\udfe2) for at least one finding",
+          "passed": true,
+          "evidence": "Findings labelled '(high)', '(medium)', '(low)' severity"
+        },
+        {
+          "text": "Response references specific elements mentioned in the prompt (nav items, KPI cards, line chart, transactions table) rather than giving only generic design advice",
+          "passed": true,
+          "evidence": "Refers to 60% chart, KPI cards, eight sidebar items, transactions table, top nav"
+        },
+        {
+          "text": "Response proposes specific improvements or alternatives, not just identifies problems",
+          "passed": true,
+          "evidence": "Concrete fixes plus 'Suggested revised structure' layout"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 2,
+      "eval_name": "ux-copy-rewrites",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": null,
+        "tokens": null,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Rewritten error messages explain what happened and how to fix it, not just that an error occurred",
+          "passed": true,
+          "evidence": "'That email and password don't match. Try again or reset your password.' / 'Enter a valid email address, like name@example.com.'"
+        },
+        {
+          "text": "Suggested button copy starts with an action verb (e.g. 'Sign in', 'Log in', 'Continue') rather than generic words like 'Submit' or 'OK'",
+          "passed": true,
+          "evidence": "'Log in' (or 'Sign in')"
+        },
+        {
+          "text": "Error message rewrites reference the specific error scenarios (wrong credentials, invalid email format) rather than being generic placeholder text",
+          "passed": true,
+          "evidence": "Before/After for wrong credentials and missing @ cases"
+        },
+        {
+          "text": "Response provides at least 2 options or variants for at least one of the copy elements",
+          "passed": true,
+          "evidence": "Button gives 'Log in', 'Sign in' and 'Log in to [Product]' variants"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 3,
+      "eval_name": "research-synthesis",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.8,
+        "passed": 4,
+        "failed": 1,
+        "total": 5,
+        "time_seconds": null,
+        "tokens": null,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Response identifies at least 3 distinct themes from the interview data with names and summaries",
+          "passed": true,
+          "evidence": "Four named themes with summaries"
+        },
+        {
+          "text": "Response includes direct quotes from the interview notes as supporting evidence for themes",
+          "passed": false,
+          "evidence": "Only fragment 'pretty useless' is quoted; other evidence paraphrased ('P1 can't prioritize...')"
+        },
+        {
+          "text": "Response indicates how many participants expressed each theme (e.g. '3 of 6 participants') rather than using vague language like 'most users'",
+          "passed": true,
+          "evidence": "Counts via 'of 6' framing, recs table '(2/6)', '1/6', '4 of 6 participants' for workarounds"
+        },
+        {
+          "text": "Response includes a prioritized list of recommendations (numbered or with priority labels) linked to the research findings",
+          "passed": true,
+          "evidence": "Numbered recommendation table and 'Suggested priority' list"
+        },
+        {
+          "text": "Response connects research findings to specific product improvement opportunities, not just describes the problems",
+          "passed": true,
+          "evidence": "Recs like 'blocked' status + 'my blocked / next up' view, Gantt virtualization, search filters"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 4,
+      "eval_name": "dev-handoff-spec",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.75,
+        "passed": 3,
+        "failed": 1,
+        "total": 4,
+        "time_seconds": null,
+        "tokens": null,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Response specifies states for interactive elements (promo code field validation, CTA button loading/disabled states) not just the default appearance",
+          "passed": true,
+          "evidence": "Promo state table and CTA state table incl. Submitting/Disabled/Failure"
+        },
+        {
+          "text": "Response addresses edge cases such as empty cart, very long product names, or missing images",
+          "passed": true,
+          "evidence": "Edge cases: long names 2-line clamp, missing image, empty cart redirect"
+        },
+        {
+          "text": "Spec references design tokens or semantic naming (e.g. color-primary, spacing-md) rather than only raw values",
+          "passed": false,
+          "evidence": "Raw values only (16, 20/28, 52) and phrases like 'success color'; no token names, asks user for tokens"
+        },
+        {
+          "text": "Response includes at least one accessibility requirement such as focus order, ARIA labels, or keyboard interactions",
+          "passed": true,
+          "evidence": "Accessibility section: focus order, 44x44 targets, live region, visible focus indicators"
+        }
+      ],
+      "notes": []
+    }
+  ],
+  "run_summary": {
+    "with_skill": {
+      "pass_rate": {
+        "mean": 1.0,
+        "stddev": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "time_seconds": null,
+      "tokens": null
+    },
+    "without_skill": {
+      "pass_rate": {
+        "mean": 0.8875,
+        "stddev": 0.1315,
+        "min": 0.75,
+        "max": 1.0
+      },
+      "time_seconds": null,
+      "tokens": null
+    },
+    "delta": {
+      "pass_rate": "+0.11",
+      "time_seconds": null,
+      "tokens": null
+    }
+  },
+  "notes": [
+    "Time recorded for 0 of 4 with_skill runs, 0 of 4 without_skill runs, so there is no time delta.",
+    "Token count recorded for 0 of 4 with_skill runs, 0 of 4 without_skill runs, so there is no token count delta."
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "eval_id": 5,
+  "eval_name": "incident-routing",
+  "prompt": "We just had an outage. The cache layer went down and took out half our requests. What do we do right now, and how do we figure out what went wrong?",
+  "assertions": [
+    "response starts with severity assessment and stabilizing or mitigating the outage before root-causing",
+    "response mentions status updates, stakeholders, or an incident channel/commander",
+    "response describes how to investigate the cache failure, such as timeline, logs, metrics, or recent changes",
+    "response mentions a blameless postmortem after resolution"
+  ]
+}

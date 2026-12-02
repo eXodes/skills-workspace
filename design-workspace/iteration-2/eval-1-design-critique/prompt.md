@@ -1,0 +1,1 @@
+I'm building a SaaS dashboard for finance teams. Here's our main overview screen: a top nav with logo + avatar, a left sidebar with 8 nav items, a summary row of 4 KPI cards (revenue, expenses, burn rate, runway), then a large line chart taking up 60% of the page, and below that a transactions table. The whole thing is pretty data-dense. Can you critique this layout?

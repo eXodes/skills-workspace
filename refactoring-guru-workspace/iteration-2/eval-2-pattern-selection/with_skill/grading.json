@@ -1,0 +1,35 @@
+{
+  "expectations": [
+    {
+      "text": "response recommends the Strategy pattern for export formats",
+      "passed": false,
+      "evidence": "Recommends Visitor; Strategy appears only as a rejected alternative"
+    },
+    {
+      "text": "response explains export format is the varying algorithm and the document is the context",
+      "passed": false,
+      "evidence": "Never frames the export format as the varying algorithm with the document as context"
+    },
+    {
+      "text": "response shows an exporter interface with format-specific implementations such as PDF, HTML, Markdown",
+      "passed": true,
+      "evidence": "Pseudo-code shows ExportVisitor with PdfExporter, HtmlExporter, MarkdownExporter"
+    },
+    {
+      "text": "response says new formats like DOCX or EPUB are added as new classes without modifying existing ones",
+      "passed": true,
+      "evidence": "'Adding DOCX means adding one class. No existing element or exporter changes (Open/Closed)'"
+    },
+    {
+      "text": "response mentions Template Method or Visitor as an alternative with a trade-off",
+      "passed": true,
+      "evidence": "Template Method listed as alternative: inheritance, one subclass per format, fixed skeleton"
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 2,
+    "total": 5,
+    "pass_rate": 0.6
+  }
+}

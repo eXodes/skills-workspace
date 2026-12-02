@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Button hierarchy</title>
+  <style>
+    body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; padding: 32px; background: #f3f4f6; color: #111827; }
+    .card { background: #fff; border-radius: 12px; padding: 24px; max-width: 420px; margin-bottom: 20px; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+    h2 { font-size: 18px; font-weight: 600; margin: 0 0 6px; }
+    p { font-size: 14px; line-height: 1.5; color: #6b7280; margin: 0; }
+    .actions { display: flex; gap: 8px; margin-top: 20px; align-items: center; }
+    .actions .spacer { flex: 1; }
+
+    .btn { font: inherit; font-size: 14px; font-weight: 600; padding: 9px 16px; border-radius: 8px; border: 1px solid transparent; cursor: pointer; }
+    .btn:focus-visible { outline: 2px solid #4f46e5; outline-offset: 2px; }
+
+    .btn-primary { background: #4f46e5; color: #fff; }
+    .btn-primary:hover { background: #4338ca; }
+
+    .btn-secondary { background: #fff; color: #374151; border-color: #d1d5db; }
+    .btn-secondary:hover { background: #f9fafb; }
+
+    .btn-tertiary { background: transparent; color: #4b5563; font-weight: 500; }
+    .btn-tertiary:hover { background: #f3f4f6; }
+
+    .btn-danger { background: #dc2626; color: #fff; }
+    .btn-danger:hover { background: #b91c1c; }
+    .btn-danger-quiet { background: #fff; color: #b91c1c; border-color: #fca5a5; }
+    .btn-danger-quiet:hover { background: #fef2f2; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Account settings</h2>
+    <p>Update your preferences or remove your account.</p>
+    <div class="actions">
+      <button class="btn btn-primary">Save Changes</button>
+      <button class="btn btn-tertiary">Cancel</button>
+      <span class="spacer"></span>
+      <button class="btn btn-danger-quiet">Delete Account</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Delete your account</h2>
+    <p>This will permanently delete all your data and cannot be undone.</p>
+    <div class="actions">
+      <button class="btn btn-danger">Delete Account</button>
+      <button class="btn btn-secondary">Cancel</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Complete your profile</h2>
+    <p>Add a photo and bio to help teammates recognize you.</p>
+    <div class="actions">
+      <button class="btn btn-primary">Add Profile Info</button>
+      <button class="btn btn-tertiary">Skip for now</button>
+    </div>
+  </div>
+</body>
+</html>

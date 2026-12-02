@@ -1,0 +1,30 @@
+{
+  "expectations": [
+    {
+      "text": "The price element ($49) has the largest font-size in the card",
+      "passed": true,
+      "evidence": ".amount 3rem vs h2 1.25rem"
+    },
+    {
+      "text": "At least two distinct font-weight values are used to establish visual hierarchy",
+      "passed": true,
+      "evidence": "Weights 800 (amount) and 600 (cta/tag)"
+    },
+    {
+      "text": "The Get Started button has a solid, high-contrast background color \u2014 not just an outline",
+      "passed": true,
+      "evidence": ".cta background #4f46e5 solid, color #fff"
+    },
+    {
+      "text": "The CSS uses hsl() color notation",
+      "passed": false,
+      "evidence": "No hsl() anywhere; colors are hex/rgb, e.g. background: #4f46e5, #f3f4f6"
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 1,
+    "total": 4,
+    "pass_rate": 0.75
+  }
+}

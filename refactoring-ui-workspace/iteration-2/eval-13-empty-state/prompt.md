@@ -1,0 +1,1 @@
+Create an empty state UI component in HTML and CSS for a 'Recent Transactions' section where the user has no transactions yet. Include all the elements it needs to be useful and inviting, not just a blank box. Output a single self-contained HTML file with embedded CSS.

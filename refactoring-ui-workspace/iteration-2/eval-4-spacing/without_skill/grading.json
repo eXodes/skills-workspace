@@ -1,0 +1,25 @@
+{
+  "expectations": [
+    {
+      "text": "The response identifies the issue as ambiguous spacing or unclear proximity between related elements",
+      "passed": true,
+      "evidence": "Names proximity principle, uniform gaps problem"
+    },
+    {
+      "text": "The response explains that related elements (label + input) should be closer to each other than to unrelated elements (other form groups)",
+      "passed": true,
+      "evidence": "Label gap smaller than group gap"
+    },
+    {
+      "text": "The response gives specific spacing values for label-to-input (small, e.g., 4-8px) vs group-to-group (larger, e.g., 16-24px)",
+      "passed": true,
+      "evidence": "4-8px vs 20-24px"
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 0,
+    "total": 3,
+    "pass_rate": 1.0
+  }
+}

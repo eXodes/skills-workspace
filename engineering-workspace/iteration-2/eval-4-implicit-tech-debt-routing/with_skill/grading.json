@@ -1,0 +1,30 @@
+{
+  "expectations": [
+    {
+      "text": "response treats the if-else as tech debt or code health, though the user did not use the term",
+      "passed": true,
+      "evidence": "'The giant if-else is **code debt** (poor abstraction...)'"
+    },
+    {
+      "text": "response gives criteria for deciding whether to refactor, such as impact on velocity, change frequency, risk, or effort",
+      "passed": true,
+      "evidence": "Impact/Risk/Effort scoring; 'Refactor now if: changes often...'"
+    },
+    {
+      "text": "response categorizes the debt, for example code or design debt",
+      "passed": true,
+      "evidence": "'is **code debt**'"
+    },
+    {
+      "text": "response suggests incremental refactoring or tests before changing the code",
+      "passed": true,
+      "evidence": "'Characterize: write tests pinning current behavior... No refactor without this', 'Move one branch at a time'"
+    }
+  ],
+  "summary": {
+    "passed": 4,
+    "failed": 0,
+    "total": 4,
+    "pass_rate": 1.0
+  }
+}

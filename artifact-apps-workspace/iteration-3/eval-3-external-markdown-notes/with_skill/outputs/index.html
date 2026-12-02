@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Markdown Notes</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { color-scheme: light dark; font-family: system-ui, sans-serif; }
+  body { margin: 0; height: 100vh; display: flex; flex-direction: column; }
+  header { display: flex; gap: .5rem; align-items: center; padding: .5rem; border-bottom: 1px solid #8884; }
+  header #name { flex: 1; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  button { padding: .4rem .8rem; }
+  main { flex: 1; display: grid; grid-template-columns: 1fr 1fr; min-height: 0; }
+  textarea, #preview { padding: 1rem; overflow: auto; border: 0; font: 14px/1.5 ui-monospace, monospace; resize: none; outline: none; background: transparent; color: inherit; }
+  #preview { font: 15px/1.6 system-ui, sans-serif; border-left: 1px solid #8884; }
+  #preview pre { background: #8882; padding: .5rem; overflow: auto; }
+  #preview code { background: #8882; padding: 0 .25em; }
+  #status { padding: .25rem .5rem; font-size: 12px; border-top: 1px solid #8884; min-height: 1.2em; }
+  #drop { outline: 2px dashed #38f; outline-offset: -6px; }
+</style>
+</head>
+<body>
+<header>
+  <button id="install" hidden>Install as app</button>
+  <button id="open">Open .md</button>
+  <span id="name">Untitled.md</span>
+  <button id="save">Save</button>
+  <input id="file" type="file" accept=".md,.markdown,.txt,text/markdown,text/plain" hidden>
+</header>
+<main>
+  <textarea id="editor" spellcheck="true" placeholder="Open a .md file or start typing..."></textarea>
+  <div id="preview"></div>
+</main>
+<div id="status"></div>
+
+<script type="module">
+const $ = (id) => document.getElementById(id);
+const say = (m) => ($("status").textContent = m);
+let name = "Untitled.md";
+let dirty = false;
+
+const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+// lazy: tiny subset renderer (headings, bold, italic, code, links, lists); swap for a library if full CommonMark is needed
+function render(md) {
+  const inline = (t) => esc(t)
+    .replace(/`([^`]+)`/g, "<code>$1</code>")
+    .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+    .replace(/\*([^*]+)\*/g, "<em>$1</em>")
+    .replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+  let out = "", inCode = false, inList = false;
+  const closeList = () => { if (inList) { out += "</ul>"; inList = false; } };
+  for (const line of md.split("\n")) {
+    if (line.startsWith("```")) { closeList(); out += inCode ? "</pre>" : "<pre>"; inCode = !inCode; continue; }
+    if (inCode) { out += esc(line) + "\n"; continue; }
+    const h = line.match(/^(#{1,6})\s+(.*)/);
+    const li = line.match(/^\s*[-*]\s+(.*)/);
+    if (h) { closeList(); out += `<h${h[1].length}>${inline(h[2])}</h${h[1].length}>`; }
+    else if (li) { if (!inList) { out += "<ul>"; inList = true; } out += `<li>${inline(li[1])}</li>`; }
+    else { closeList(); if (line.trim()) out += `<p>${inline(line)}</p>`; }
+  }
+  closeList();
+  if (inCode) out += "</pre>";
+  return out;
+}
+
+const update = () => ($("preview").innerHTML = render($("editor").value));
+$("editor").addEventListener("input", () => { dirty = true; update(); say("Unsaved changes"); });
+
+async function load(file) {
+  if (dirty && !confirmDiscard()) return;
+  $("editor").value = await file.text();
+  name = file.name;
+  $("name").textContent = name;
+  dirty = false;
+  update();
+  say(`Opened ${name}`);
+}
+// confirm() opens nothing in an artifact, so unsaved edits are guarded by a second click instead
+let armed = false;
+function confirmDiscard() {
+  if (armed) { armed = false; return true; }
+  armed = true;
+  say("Unsaved changes. Pick the file again to discard them, or press Save first.");
+  setTimeout(() => (armed = false), 5000);
+  return false;
+}
+
+$("open").onclick = () => $("file").click();
+$("file").onchange = async (e) => {
+  const f = e.target.files[0];
+  e.target.value = "";
+  if (f) await load(f);
+};
+addEventListener("dragover", (e) => { e.preventDefault(); document.body.id = "drop"; });
+addEventListener("dragleave", () => (document.body.id = ""));
+addEventListener("drop", async (e) => {
+  e.preventDefault();
+  document.body.id = "";
+  const f = e.dataTransfer.files[0];
+  if (f) await load(f);
+});
+
+const desktop = await claude.use("desktop").catch(() => null);
+const downloads = await claude.use("downloads").catch(() => null);
+
+async function save() {
+  const data = $("editor").value;
+  try {
+    if (downloads?.save) {
+      await downloads.save({ filename: name, data });
+    } else {
+      const a = Object.assign(document.createElement("a"), {
+        href: URL.createObjectURL(new Blob([data], { type: "text/markdown" })),
+        download: name,
+      });
+      a.click();
+      URL.revokeObjectURL(a.href);
+    }
+    dirty = false;
+    say(`Saved ${name} to Downloads. Replace your original with this copy.`);
+  } catch (e) {
+    say(`Save failed: ${e.message}`);
+  }
+}
+$("save").onclick = save;
+addEventListener("keydown", (e) => {
+  if ((e.metaKey || e.ctrlKey) && e.key === "s") { e.preventDefault(); save(); }
+});
+
+if (desktop?.window) {
+  desktop.window.setOptions({ width: 1100, height: 720 }).catch((e) => say(`Unavailable: ${e.message}`));
+  const c = Object.assign(document.createElement("canvas"), { width: 256, height: 256 });
+  const g = c.getContext("2d");
+  g.fillStyle = "#2563eb";
+  g.fillRect(16, 16, 224, 224);
+  g.fillStyle = "#fff";
+  g.font = "bold 120px system-ui";
+  g.textAlign = "center";
+  g.textBaseline = "middle";
+  g.fillText("M↓", 128, 132);
+  desktop.app.dock.setIcon(c.toDataURL("image/png")).catch(() => {});
+} else if ((await desktop?.install.state().catch(() => null)) === "available") {
+  $("install").hidden = false;
+  $("install").onclick = () => desktop.install.request().catch((e) => say(`Unavailable: ${e.message}`));
+}
+update();
+</script>
+</body>
+</html>

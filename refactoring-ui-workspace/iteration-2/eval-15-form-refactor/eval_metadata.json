@@ -1,0 +1,11 @@
+{
+  "eval_id": 15,
+  "eval_name": "form-refactor",
+  "prompt": "I have this login form HTML that looks pretty rough. The colors are garish, the typography is flat, and the helper text is barely readable. Can you refactor the design to make it look polished and professional? Read the file at /Users/exodes/Projects/skills-workspace/refactoring-ui-workspace/iteration-2/eval-15-form-refactor/input/bad-design.html and save the improved version as component.html",
+  "assertions": [
+    "the CSS shown or saved in the response uses hsl() colors and no raw hex values for the main palette",
+    "muted or helper text is given a lighter color value and the response does not use opacity to fade text",
+    "the CSS uses at least 2 distinct font-weight values, such as 400 and 600 or higher",
+    "the input border is no longer 2px solid #000000, and uses a lighter or thinner treatment"
+  ]
+}
