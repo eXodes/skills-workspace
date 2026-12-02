@@ -1,0 +1,30 @@
+engineering-workspace/evals/evals.json
+  s_f64e2c32d05a47::t_8a42dcd51d2e47 8-30,36-58,64-86,92-114,120-142,148-165
+refactoring-guru-workspace/evals/evals.json
+  s_f64e2c32d05a47::t_8a42dcd51d2e47 10-39,46-73,79-106
+engineering-workspace/trigger-evals.json
+  s_f64e2c32d05a47::t_8a42dcd51d2e47 1-58
+refactoring-ui-workspace/evals/evals.json
+  s_f64e2c32d05a47::t_8a42dcd51d2e47 389-390,394-395,399-400,404-405,419-420,424-425,429-430,434-435,449-450,454-455,459-460,464-465,479-480,484-485,489-490,494-495,509-510,514-515,519-520,524-525,539-540,544-545,549-550,554-555,569-570,574-575,579-580,584-585,589
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "9968984f8e84307dfb1a1b5f883f2dcf9ed200f7",
+  "prompts": {},
+  "humans": {
+    "h_88d401a01dbd20": {
+      "author": "Exo Des <9076458+eXodes@users.noreply.github.com>"
+    }
+  },
+  "sessions": {
+    "s_f64e2c32d05a47": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e93f21aa-5305-40a0-8152-7025a0a54818",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Exo Des <9076458+eXodes@users.noreply.github.com>"
+    }
+  }
+}
