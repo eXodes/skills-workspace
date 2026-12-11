@@ -1,0 +1,20 @@
+refactoring-guru/SKILL.md
+  s_c1174e3239e8fd::t_8f6f8b81f4ddd0 6-13
+  s_c1174e3239e8fd::t_54e486f8887970 4-5
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "4e29f5b2e0e1b365ad86fd895393601882097915",
+  "prompts": {},
+  "sessions": {
+    "s_c1174e3239e8fd": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9bb76f3c-bfa8-4d90-962e-2bf010854ba8",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Exo Des <9076458+eXodes@users.noreply.github.com>"
+    }
+  }
+}
