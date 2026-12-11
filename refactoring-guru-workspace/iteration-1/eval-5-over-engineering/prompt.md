@@ -1,0 +1,1 @@
+I'm adding config loading to our CLI. It reads three settings (apiUrl, timeoutMs, verbose) from a JSON file. I was planning an AbstractConfigFactory with JsonConfigFactory and YamlConfigFactory subclasses, a ConfigBuilder with a Director, and make the Config a Singleton. Does that sound right? We only use JSON and have no plans for YAML.

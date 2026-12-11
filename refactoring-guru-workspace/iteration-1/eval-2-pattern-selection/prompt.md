@@ -1,0 +1,1 @@
+I'm building a document export system. Users can export documents as PDF, HTML, or Markdown. The export format might grow (we're thinking about adding DOCX and EPUB in the future). Each format needs different logic for headers, body text, images, and tables. What design pattern should I use and how would I structure it?

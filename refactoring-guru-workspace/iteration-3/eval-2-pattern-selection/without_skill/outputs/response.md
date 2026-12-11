@@ -1,117 +1,74 @@
-# Document export: pattern recommendation
-
 ## Short answer
 
-Use **Strategy** (one exporter per format) with a shared **document model** that every exporter walks. Add a small **registry** (a plain `Map`) to pick the exporter by format.
+Use **Strategy**: one exporter per format, all behind a common interface. Add a small **Factory** (a registry or map) to pick the exporter by format name. If your document is a tree of node types (heading, paragraph, image, table), the exporter works like a **Visitor**. That is how you handle "different logic for headers, body, images, tables".
 
-Adding DOCX or EPUB then means adding one class and one registry entry. Nothing existing changes (open/closed).
+## Why this fits
 
-## Why not the alternatives
-
-- **`switch (format)` everywhere**: every new format touches every function. This is the shape you are trying to avoid.
-- **Template Method / inheritance**: fine if all formats share the same skeleton, but PDF and EPUB differ in more than the leaf steps (binary vs zip vs text). Inheritance couples them. Prefer composition.
-- **Visitor**: worth it only if you also add many new *operations* on the document (lint, word count, and so on). With one operation (export) and a growing set of formats, a plain interface is simpler.
-- **Abstract Factory**: overkill. You are not creating families of related objects.
-- **Builder**: a reasonable variant, useful when output is assembled incrementally (see below). Not required.
+- Each format is a family of interchangeable algorithms with the same input (a document) and a different output (bytes).
+- Adding DOCX or EPUB means adding one class. You don't touch existing exporters or the calling code (Open/Closed).
+- It replaces the `if format == "pdf" ... elif format == "html" ...` chains that otherwise spread through your code.
 
 ## Structure
 
-```
-Document (model)  ->  Block[]  =  Heading | Paragraph | Image | Table
-
-Exporter (interface)
-  |- PdfExporter
-  |- HtmlExporter
-  |- MarkdownExporter
-  |- (later) DocxExporter, EpubExporter
-
-exporters: Map<Format, Exporter>      // the registry
-exportDocument(doc, format)           // the client
-```
-
-## Code (TypeScript)
-
 ```ts
-// 1. Document model: format-agnostic, owns no output logic
-type Block =
-  | { type: "heading"; level: 1 | 2 | 3; text: string }
+// Document model: format-agnostic
+type Node =
+  | { type: "heading"; level: number; text: string }
   | { type: "paragraph"; text: string }
-  | { type: "image"; src: string; alt: string }
-  | { type: "table"; header: string[]; rows: string[][] };
+  | { type: "image"; src: string; alt?: string }
+  | { type: "table"; rows: string[][] };
 
-interface Doc { title: string; blocks: Block[] }
+interface Document { title: string; nodes: Node[] }
 
-// 2. Strategy interface
+// Strategy interface: one method per element type
 interface Exporter {
-  readonly mime: string;
-  export(doc: Doc): Promise<Uint8Array | string>;
+  readonly format: string;
+  begin(doc: Document): void;
+  heading(n: Extract<Node, { type: "heading" }>): void;
+  paragraph(n: Extract<Node, { type: "paragraph" }>): void;
+  image(n: Extract<Node, { type: "image" }>): void;
+  table(n: Extract<Node, { type: "table" }>): void;
+  finish(): Uint8Array | string;
 }
 
-// 3. One concrete strategy per format
-class MarkdownExporter implements Exporter {
-  mime = "text/markdown";
-  async export(doc: Doc) {
-    return doc.blocks.map(b => {
-      switch (b.type) {
-        case "heading":   return `${"#".repeat(b.level)} ${b.text}`;
-        case "paragraph": return b.text;
-        case "image":     return `![${b.alt}](${b.src})`;
-        case "table": {
-          const row = (r: string[]) => `| ${r.join(" | ")} |`;
-          return [row(b.header), row(b.header.map(() => "---")), ...b.rows.map(row)].join("\n");
-        }
-      }
-    }).join("\n\n");
-  }
+// Shared traversal lives in one place (Template Method style)
+function export_(doc: Document, exporter: Exporter) {
+  exporter.begin(doc);
+  for (const n of doc.nodes) exporter[n.type](n as any);
+  return exporter.finish();
 }
 
-class HtmlExporter implements Exporter {
-  mime = "text/html";
-  async export(doc: Doc) {
-    const body = doc.blocks.map(b => {
-      switch (b.type) {
-        case "heading":   return `<h${b.level}>${esc(b.text)}</h${b.level}>`;
-        case "paragraph": return `<p>${esc(b.text)}</p>`;
-        case "image":     return `<img src="${esc(b.src)}" alt="${esc(b.alt)}">`;
-        case "table":
-          return `<table><thead><tr>${b.header.map(h => `<th>${esc(h)}</th>`).join("")}</tr></thead>` +
-                 `<tbody>${b.rows.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
-      }
-    }).join("\n");
-    return `<!doctype html><title>${esc(doc.title)}</title>\n${body}`;
-  }
-}
+// Concrete strategies
+class MarkdownExporter implements Exporter { /* ... */ }
+class HtmlExporter implements Exporter { /* ... */ }
+class PdfExporter implements Exporter { /* ... */ }
 
-// PdfExporter: same shape, delegates to a PDF lib (pdfkit, pdf-lib, headless browser on HtmlExporter output)
-
-// 4. Registry + client
-const exporters = new Map<string, Exporter>([
-  ["md",   new MarkdownExporter()],
-  ["html", new HtmlExporter()],
-  ["pdf",  new PdfExporter()],
+// Registry (simple factory)
+const exporters = new Map<string, () => Exporter>([
+  ["md", () => new MarkdownExporter()],
+  ["html", () => new HtmlExporter()],
+  ["pdf", () => new PdfExporter()],
 ]);
 
-export function exportDocument(doc: Doc, format: string) {
-  const exporter = exporters.get(format);
-  if (!exporter) throw new Error(`Unsupported format: ${format}`);
-  return exporter.export(doc);
+export function exportDocument(doc: Document, format: string) {
+  const make = exporters.get(format);
+  if (!make) throw new Error(`Unsupported format: ${format}`);
+  return export_(doc, make());
 }
 ```
 
-Adding DOCX: write `DocxExporter`, add `["docx", new DocxExporter()]`. Done.
+Adding EPUB: write `EpubExporter` and register it with one line. Nothing else changes.
 
-## Tips
+## Trade-offs and variations
 
-- **Keep the model dumb.** `Doc` must not know about any format. If a format needs extra data (EPUB metadata, cover image), add optional fields or pass an `options` argument to `export`.
-- **Reuse by composition, not inheritance.** PDF can render the HTML exporter's output through a headless browser. Share small helpers (`esc`, table-to-rows) as plain functions.
-- **Exhaustiveness.** Keep the `switch` over `b.type` exhaustive (`never` check). A new block type then fails to compile in every exporter instead of silently dropping content.
-- **Binary vs text.** The `Uint8Array | string` return covers both. Normalize at the HTTP boundary using `mime`.
-- **Async/streaming.** Large PDFs or EPUBs may need a stream. Change the return type to `ReadableStream` when you hit that.
+- **Strategy with one `export(doc)` method per format** is the simplest option. Each class walks the document itself. Pick this if you only have 3 to 5 formats and little shared traversal. The cost is that every format repeats the loop.
+- **Per-element methods (above)** give you compile-time checks that each new format handles every element type. The cost is that adding a new element type (say, "code block" or "footnote") means touching every exporter. This is the usual Visitor trade-off: easy to add formats, harder to add node types. Formats are your stated axis of growth, so it fits.
+- **Builder** also fits if the output is assembled step by step (PDF page layout, EPUB packaging). It is optional. You can use a builder inside an exporter when the output object is complex.
+- **Template Method / base class** is useful for sharing code. For example, HTML and EPUB both emit XHTML, so `EpubExporter` can compose or reuse `HtmlExporter` for body content and add the packaging. Prefer composition over inheritance here.
+- Don't use a big `switch` on format, and don't make `Document` itself know how to export (`doc.toPdf()`). That ties the model to every format.
 
-## When to upgrade
+## Practical tips
 
-- Many exporters need to share a long fixed pipeline (header, body, footer in the same order): add **Template Method** inside a base class or helper.
-- Output is built stepwise with lots of state (EPUB manifest, spine, zip entries): give that exporter an internal **Builder**.
-- You add many other operations over the document tree: switch to **Visitor**.
-
-Start with Strategy plus the registry. It is the smallest thing that handles your growth.
+- Keep the document model free of any format knowledge.
+- Put format-specific dependencies (a PDF library, a zip library for EPUB) inside their own exporter so the others don't need them.
+- Test each exporter with the same sample document and compare output against stored snapshots.

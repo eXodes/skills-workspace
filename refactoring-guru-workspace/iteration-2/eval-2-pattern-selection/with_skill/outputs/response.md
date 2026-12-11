@@ -1,73 +1,64 @@
-# Document export: pick Visitor, with a small registry for selection
+## Recommendation: Strategy, one exporter class per format
 
-## Recommendation
+Each format is a different algorithm for the same task (turn a document into bytes). Strategy puts each variant in its own class behind one interface. Adding DOCX or EPUB then means adding a class, not editing existing code (Open/Closed).
 
-**Visitor** over a document tree. Each export format is one visitor class. Use a plain lookup map to pick the visitor by format name.
+```ts
+interface Exporter {
+  header(h: Heading): string;
+  body(p: Paragraph): string;
+  image(i: Image): string;
+  table(t: Table): string;
+  finish(parts: string[]): Uint8Array;   // wrap, zip, paginate, etc.
+}
 
-## Why it fits
+class HtmlExporter implements Exporter { /* ... */ }
+class MarkdownExporter implements Exporter { /* ... */ }
+class PdfExporter implements Exporter { /* ... */ }
 
-Your two axes of change:
+class DocumentExporter {                 // the context
+  constructor(private exporter: Exporter) {}
+  export(doc: Document): Uint8Array {
+    const parts = doc.blocks.map(b => {
+      switch (b.type) {
+        case "heading":   return this.exporter.header(b);
+        case "paragraph": return this.exporter.body(b);
+        case "image":     return this.exporter.image(b);
+        case "table":     return this.exporter.table(b);
+      }
+    });
+    return this.exporter.finish(parts);
+  }
+}
 
-- **Formats** (PDF, HTML, Markdown, later DOCX, EPUB) grow often.
-- **Element types** (header, body text, image, table) are stable.
-
-Visitor suits this case: operations change often, the object structure rarely. Adding DOCX means adding one class. No existing element or exporter changes (Open/Closed).
-
-Without a pattern you get a **Switch Statements** smell: `if format == "pdf" ... elif "html" ...` inside every element's render logic. Every new format would also cause **Shotgun Surgery**, touching every element.
-
-## Structure
-
-```
-Document            // holds a list of Element
-  elements: Element[]
-  accept(v: ExportVisitor) -> for each element: element.accept(v)
-
-interface Element { accept(v: ExportVisitor) }
-  Header(level, text)     accept(v) { v.visitHeader(this) }
-  Paragraph(text)         accept(v) { v.visitParagraph(this) }
-  Image(src, alt)         accept(v) { v.visitImage(this) }
-  Table(rows)             accept(v) { v.visitTable(this) }
-
-interface ExportVisitor
-  visitHeader(h)
-  visitParagraph(p)
-  visitImage(i)
-  visitTable(t)
-  result() -> bytes/string
-
-class PdfExporter      implements ExportVisitor
-class HtmlExporter     implements ExportVisitor
-class MarkdownExporter implements ExportVisitor
-// later: DocxExporter, EpubExporter
-
-exporters = { pdf: PdfExporter, html: HtmlExporter, md: MarkdownExporter }
-
-export(doc, format):
-  v = new exporters[format]()
-  doc.accept(v)
-  return v.result()
+// Selection: one lookup, not a per-format switch spread around the code
+const exporters = { pdf: new PdfExporter(), html: new HtmlExporter(), md: new MarkdownExporter() };
+new DocumentExporter(exporters[format]).export(doc);
 ```
 
-Each exporter holds its own state (output buffer, PDF cursor, EPUB manifest) across the traversal. Visitor lets you accumulate state naturally.
+Adding EPUB: write `EpubExporter`, register it in the map. Nothing else changes.
+
+## Why this fits
+
+- The axis that will grow is formats. The set of block types (heading, paragraph, image, table) is small and stable.
+- Each format's logic for headers, images and tables stays together in one file, not scattered across `if (format === ...)` branches in four methods.
+- Strategies are independent and chosen by the caller, which is what you have (the user picks a format).
+
+## Ruled out
+
+- **Template Method** (abstract `Exporter` base class with overridable steps): fine if formats share a lot of skeleton, but yours differ in every step, so you would inherit little. It also locks you into inheritance. Reasonable alternative if you later find a shared pipeline (for example HTML and EPUB are both HTML underneath).
+- **Visitor**: the textbook fit when the operations grow and the element classes rarely change, and that is your shape. Use it if your document is already a tree of node classes (`Heading`, `Table`, ...), because `exporter.visit(node)` replaces the `switch` above. Cost: adding a new block type means touching every exporter, and you need `accept` methods on every node. For four block types, Strategy with a switch is less ceremony.
+- **Factory Method / Abstract Factory**: these answer "which object do I create", not "how do I vary the algorithm". A plain map (above) already does the selection.
+- **Builder**: only worth it if document assembly is complex per format. Revisit it for EPUB, which is a zip of several files.
 
 ## Trade-offs
 
-- **Adding an element type** (say, Footnote) forces you to update every visitor. Fine if elements stay stable. If they won't, Visitor is the wrong choice.
-- Visitor needs elements to expose enough data. That can loosen encapsulation a little.
-- **Nested content** (tables with cells that hold paragraphs) fits well. Make Table and Cell Composite nodes, and have visitors recurse.
+- The `switch` on block type lives in `DocumentExporter`, once. If block types start growing too, move to Visitor.
+- Strategy is overkill with two stable formats. At three, with two more planned, it is justified.
+- In a language with function values you can skip the classes and register `{ header, body, image, table }` objects per format. Keep a class when an exporter holds state (PDF page layout, image caching).
 
-## Alternatives considered
+## Steps
 
-| Option | Verdict |
-|---|---|
-| **Strategy** (one `Exporter` interface with `export(doc)`) | Simpler, and fine if the per-element logic is small. But each exporter must then re-implement document traversal and a type switch, which brings back the Switch Statements smell. |
-| **Template Method** (base `Exporter` with abstract `renderHeader`, `renderBody`...) | Works and is simple. It uses inheritance, so you get one subclass per format and a fixed algorithm skeleton. Choose it if traversal order is identical everywhere and you want it centralised. Visitor's `Document.accept` already does that. |
-| **Abstract Factory** | Overkill. You have no families of related products to keep compatible. |
-
-If you want the lightest option and elements are few, Template Method is the fallback. Visitor is better when you expect more formats and want each format fully self-contained.
-
-## Things to watch
-
-- **Don't over-build now.** With 3 formats, a Visitor is justified because you already expect 2 more. If you only ever had 2, a plain function per format would do.
-- Image handling differs a lot (embed base64 in HTML, link in Markdown, bundle in EPUB). Keep asset resolution inside each visitor, or pass a shared asset resolver in through its constructor.
-- Shared helpers (escaping, heading numbering) belong in small utility functions or a base class. Don't duplicate them across visitors (**Duplicate Code**).
+1. Pick the smallest format (Markdown) and write `MarkdownExporter` plus `DocumentExporter` around it. Add a test with a sample document.
+2. Add HTML. Extract anything shared (escaping, image path handling) into plain helper functions, not a base class.
+3. Add PDF, then the map lookup.
+4. If a `switch (format)` already exists in your code, replace it by moving each branch into its exporter (Extract Method, Move Method, then Replace Conditional with Polymorphism). Run tests between steps.

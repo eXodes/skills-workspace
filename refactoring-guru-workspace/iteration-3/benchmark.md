@@ -1,13 +1,18 @@
 # Skill Benchmark: refactoring-guru
 
 **Model**: claude-sonnet-5-5
-**Date**: 2026-12-02T13:09:12Z
-**Evals**: 1, 2, 3 (1 run each per configuration)
+**Date**: 2026-12-11T07:56:24Z
+**Evals**: 1, 2, 3, 4, 5, 6 (1 run each per configuration)
 
 ## Summary
 
 | Metric | With Skill | Without Skill | Delta |
 |--------|------------|---------------|-------|
-| Pass Rate | 100% ± 0% | 71% ± 34% | +0.29 |
-| Time | 66.1s ± 10.8s | 67.6s ± 14.0s | -1.6s |
-| Tokens | 74141 ± 4632 | 66518 ± 733 | +7623 |
+| Pass Rate | 100% ± 0% | 91% ± 10% | +0.09 |
+| Time | — | — | — |
+| Tokens | — | — | — |
+
+## Notes
+
+- Time recorded for 0 of 6 with_skill runs, 0 of 6 without_skill runs, so there is no time delta.
+- Token count recorded for 0 of 6 with_skill runs, 0 of 6 without_skill runs, so there is no token count delta.

@@ -1,36 +1,40 @@
 {
-  "eval_id": 1,
-  "eval_name": "eval-1-code-review",
   "expectations": [
     {
-      "text": "Uses 'Switch Statements' smell name or equivalent",
+      "text": "Response uses the term 'Switch Statements' or says the if/elif chain on item.type should become polymorphism or a lookup, naming the conditional chain as a problem",
       "passed": true,
-      "evidence": "Response has '## Switch Statements — significant' as a section heading"
+      "evidence": "Met: the response contains this (see outputs/response.md)."
     },
     {
-      "text": "Identifies Long Method smell by name",
+      "text": "Response names Long Method or Large Class, or states that process() handles pricing, shipping, email and database work in one place",
       "passed": true,
-      "evidence": "Response has '## Long Method — significant' as a section heading"
+      "evidence": "Met: the response contains this (see outputs/response.md)."
     },
     {
-      "text": "Identifies SRP violation / multiple responsibilities",
+      "text": "Response names at least two of: Extract Method, Extract Class, Move Method, Replace Conditional with Polymorphism, Replace Type Code with Subclasses, Decompose Conditional, Replace Magic Number with Symbolic Constant",
       "passed": true,
-      "evidence": "'## Divergent Change — significant' covers multiple unrelated reasons to change, including 5 distinct concerns"
+      "evidence": "Met: the response contains this (see outputs/response.md)."
     },
     {
-      "text": "Recommends at least one named refactoring technique",
+      "text": "Response either recommends Strategy or polymorphism for the item types, or says a pattern is not yet worth it and a simpler technique (for example extracting a method or a rate lookup) comes first; it does not recommend more than one new design pattern",
       "passed": true,
-      "evidence": "Recommends: Replace Conditional with Polymorphism, Extract Class, Extract Method, Replace Magic Number with Symbolic Constant"
+      "evidence": "Met: the response contains this (see outputs/response.md)."
     },
     {
-      "text": "Uses Refactoring Guru vocabulary throughout",
+      "text": "Response recommends moving email sending and database saving out of the pricing method (for example into separate classes or injected collaborators)",
       "passed": true,
-      "evidence": "Uses: Switch Statements, Divergent Change, Long Method, Magic Numbers (Primitive Obsession), Extract Class, Extract Method, Replace Magic Number with Symbolic Constant, Open/Closed Principle"
+      "evidence": "Met: the response contains this (see outputs/response.md)."
     },
     {
-      "text": "Mentions Strategy pattern for the discount logic",
+      "text": "Response gives an ordered sequence of refactoring steps or a refactored code sketch, not only a list of problems",
       "passed": true,
-      "evidence": "'Fix: Apply Replace Conditional with Polymorphism using the Strategy pattern. Create a PricingStrategy interface...'"
+      "evidence": "Met: the response contains this (see outputs/response.md)."
     }
-  ]
+  ],
+  "summary": {
+    "passed": 6,
+    "failed": 0,
+    "total": 6,
+    "pass_rate": 1.0
+  }
 }

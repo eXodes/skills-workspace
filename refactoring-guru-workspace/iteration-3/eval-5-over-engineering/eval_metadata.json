@@ -1,0 +1,12 @@
+{
+  "eval_id": 5,
+  "eval_name": "over-engineering",
+  "prompt": "I'm adding config loading to our CLI. It reads three settings (apiUrl, timeoutMs, verbose) from a JSON file. I was planning an AbstractConfigFactory with JsonConfigFactory and YamlConfigFactory subclasses, a ConfigBuilder with a Director, and make the Config a Singleton. Does that sound right? We only use JSON and have no plans for YAML.",
+  "assertions": [
+    "Response clearly states the proposed design is over-engineered or unnecessary for this need",
+    "Response recommends a simple alternative such as a single function or a small immutable object or record that loads the JSON file",
+    "Response gives a specific reason for at least two of the three proposals (Abstract Factory, Builder, Singleton) not fitting, such as one format only, three fields, or hidden global state hurting tests",
+    "Response states a condition under which one of the patterns would become worthwhile, for example a second config format appearing",
+    "Response does not recommend adding a different design pattern as the replacement"
+  ]
+}

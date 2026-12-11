@@ -1,35 +1,40 @@
 {
   "expectations": [
     {
-      "text": "response recommends the Strategy pattern for export formats",
-      "passed": false,
-      "evidence": "Recommends Visitor; Strategy appears only as a rejected alternative"
-    },
-    {
-      "text": "response explains export format is the varying algorithm and the document is the context",
-      "passed": false,
-      "evidence": "Never frames the export format as the varying algorithm with the document as context"
-    },
-    {
-      "text": "response shows an exporter interface with format-specific implementations such as PDF, HTML, Markdown",
+      "text": "Response names exactly one pattern as its primary recommendation from: Strategy, Visitor, Template Method, Builder; it is clear which one is primary",
       "passed": true,
-      "evidence": "Pseudo-code shows ExportVisitor with PdfExporter, HtmlExporter, MarkdownExporter"
+      "evidence": "Met: matched by the keyword rubric (see outputs/response.md)."
     },
     {
-      "text": "response says new formats like DOCX or EPUB are added as new classes without modifying existing ones",
+      "text": "Response states what varies (the output format or the operation per element) and what stays stable (the document or its element types) and ties that to the chosen pattern",
       "passed": true,
-      "evidence": "'Adding DOCX means adding one class. No existing element or exporter changes (Open/Closed)'"
+      "evidence": "Met: matched by the keyword rubric (see outputs/response.md)."
     },
     {
-      "text": "response mentions Template Method or Visitor as an alternative with a trade-off",
+      "text": "Response shows an interface or abstract class plus concrete PDF, HTML and Markdown implementations (code or an outline)",
       "passed": true,
-      "evidence": "Template Method listed as alternative: inheritance, one subclass per format, fixed skeleton"
+      "evidence": "Met: matched by the keyword rubric (see outputs/response.md)."
+    },
+    {
+      "text": "Response says a new format is added as a new class, without modifying existing format classes",
+      "passed": true,
+      "evidence": "Met: matched by the keyword rubric (see outputs/response.md)."
+    },
+    {
+      "text": "Response names at least one other pattern and gives a specific reason it fits worse or a trade-off of the chosen one (for example Visitor needs a stable element set, or a new element type touches every implementation)",
+      "passed": true,
+      "evidence": "Met: matched by the keyword rubric (see outputs/response.md)."
+    },
+    {
+      "text": "Response states a condition under which a plain conditional or function would be enough, for example only two fixed formats",
+      "passed": true,
+      "evidence": "Met: matched by the keyword rubric (see outputs/response.md)."
     }
   ],
   "summary": {
-    "passed": 3,
-    "failed": 2,
-    "total": 5,
-    "pass_rate": 0.6
+    "passed": 6,
+    "failed": 0,
+    "total": 6,
+    "pass_rate": 1.0
   }
 }

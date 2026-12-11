@@ -2,97 +2,90 @@
 
 ## Summary
 
-`process` does too much. It prices items, applies discounts, calculates shipping, sends email, and writes to the database. It also has security, correctness, and reliability problems.
+`process` does too much. It prices items, applies discounts, calculates shipping, sends email and writes to the database, all in one method. The result is hard to test, hard to change and unsafe in places.
 
 ## Critical issues
 
 **1. Hardcoded credentials (security)**
-`server.login('user@example.com', 'password123')` puts a password in source control. Load SMTP host, user, and password from environment variables or a secrets manager. Rotate that password now.
+`server.login('user@example.com', 'password123')` puts a secret in source control. Load SMTP host, user and password from environment variables or a secrets manager, and rotate this password now.
 
-**2. Side effects can fail after the fact, with no error handling**
-- If SMTP fails (network, auth, timeout), `process` raises. The DB write never runs, so the order is lost, and the customer may or may not have been emailed.
-- If the DB write fails after the email was sent, the customer is told "Order confirmed" for an order that was never saved.
-- `server.quit()` and `conn.close()` are not in `try/finally` or context managers, so connections leak on error.
-- Save first, then email. Make the email failure non-fatal (queue it or log and retry).
+**2. No error handling, so failures can corrupt state**
+- If SMTP fails, the exception propagates and the order is never saved, even though the total was computed.
+- If the DB insert fails after the email was sent, the customer is told "Order confirmed" for an order that doesn't exist.
+- Connections are not closed on error. Use `with` / `try/finally` (`contextlib.closing` for sqlite3, since its connection context manager only handles transactions).
+- Email is an external side effect that can't be rolled back. Save first, then send, ideally via a queue or outbox so a mail outage doesn't fail the order.
 
-**3. Float money**
-Prices are multiplied by floats (`0.9`, `0.85`) and summed. This causes rounding drift (for example `1234.5000000001`), and the email prints an unformatted float. Use `decimal.Decimal` or integer cents, and round once at a defined point.
+**3. Money as floats**
+`price * 0.9` and friends use binary floating point, which gives rounding errors (`0.1 + 0.2 != 0.3`). Use `decimal.Decimal` or integer cents, and round explicitly. The email also prints the raw float (for example `Total: 123.45000000000001`).
 
-**4. Shipping is computed on the discounted total**
-Free shipping depends on `total` after discounts, and shipping tiers are thresholded on a post-discount value. This may be intended, but it is undocumented and surprising: a discount can push an order below the free-shipping line. Confirm the business rule.
+## Design problems (Single Responsibility, Open/Closed)
 
-## Design problems
+**4. God method with mixed concerns**
+Pricing, discounts, shipping, notification and persistence all live in one method. You can't test the discount logic without an SMTP server and a database.
 
-**5. Single Responsibility violation**
-One method handles pricing, loyalty discounts, shipping, email, and persistence. It cannot be tested without a live SMTP server and a real `orders.db` file. Split it into:
-- pricing (pure function, no I/O)
-- shipping (pure function)
-- `notify(order, total)`
-- `repository.save(order, total)`
-
-Inject the mailer and repository through the constructor so tests can pass fakes.
-
-**6. Type-switching on strings (Open/Closed violation)**
-The `if/elif` chain on `item.type` means every new category edits this method. Use a lookup table (simplest):
+**5. Type-switching conditional on `item.type`**
+Adding a category means editing this method. Move the rules into data or polymorphism:
 
 ```python
-RATES = {'book': 0.90, 'clothing': 0.80, 'food': 1.00}
-
-def item_price(item):
-    if item.type == 'electronics':
-        return item.price * (0.85 if item.price > 1000 else 0.95)
-    return item.price * RATES.get(item.type, 1.00)
+CATEGORY_DISCOUNT = {'book': Decimal('0.10'), 'clothing': Decimal('0.20')}
 ```
 
-Or give each item/category a `discounted_price()` method (polymorphism) if the rules grow.
+Electronics has a price-dependent rule, so use a small function or strategy per category. A dict lookup with a default of no discount replaces the chain.
 
-**7. Redundant branches**
-`'food'` and the `else` branch do the same thing. Merge them.
+**6. Redundant branch**
+`food` and `else` do the same thing. Drop the `food` branch.
 
-**8. Magic numbers**
-`0.9`, `1000`, `500`, `5.99`, `12.99`, `5`, `2`, `0.95`, `0.97` are unexplained. Name them or move them to config or data tables.
+**7. Magic numbers**
+`0.9`, `0.85`, `1000`, `5`, `2`, `500`, `100`, `5.99`, `12.99` are unnamed business rules. Name them as constants or put them in config.
 
-**9. Imports inside the method**
-`smtplib` and `sqlite3` are imported mid-function. Move them to the top of the module (PEP 8).
+**8. Hidden dependencies**
+SMTP, sqlite and the file path `orders.db` are created inside the method, so nothing can be swapped or mocked. Inject a mailer and a repository through the constructor.
 
-## Data and correctness
+## Behavior and correctness concerns
 
-**10. SQL insert without column names**
-`INSERT INTO orders VALUES (?, ?)` depends on column order and count. Use `INSERT INTO orders (id, total) VALUES (?, ?)`. Parameterised queries are good, so there is no injection risk here. Also:
-- The table is never created or migrated here.
-- There is no idempotency guard. Reprocessing the same `order.id` either duplicates or raises on a primary key conflict. It would also re-send the email.
-- A new connection per call is wasteful. Share a connection or pool.
+**9. Loyalty discount and shipping order**
+Shipping is calculated on the discounted total, so a loyalty discount can push an order under the free-shipping threshold. That may be intended, but it should be an explicit decision. Also check the boundaries: `> 5` means exactly 5 years gets only the lower tier, and `> 500` excludes exactly 500.
 
-**11. Email body**
-- Plain text with no `From`, `To`, `Subject` headers, so many clients will show it oddly or spam-filter it. Use `email.message.EmailMessage`.
-- `Total: {total}` is unformatted. Format to two decimals and include the currency.
-- `order.customer.email` is not validated.
-- Header injection is possible if the email contains newlines. `EmailMessage` handles this.
+**10. Schema-dependent insert**
+`INSERT INTO orders VALUES (?, ?)` relies on column order. Name the columns: `INSERT INTO orders (id, total) VALUES (?, ?)`.
 
-**12. Edge cases**
-- Empty `order.items` yields total 0, which gets shipping 12.99 and a confirmation. Probably should be rejected.
-- Negative prices or unknown types are not validated.
-- `loyalty_years` boundaries (`> 5`, `> 2`) are exclusive. Check that exactly 5 or 2 years should not qualify.
-- The method mixes the return value (total) with side effects, and names say nothing about either: `process` is vague.
+**11. No idempotency**
+Calling `process` twice for the same order sends two emails and inserts twice (or fails on a duplicate key). Guard against reprocessing.
 
-## Suggested shape
+**12. Email construction**
+`sendmail` with a bare string has no `Subject` or `From`/`To` headers, so many clients will show it poorly or flag it as spam. Use `email.message.EmailMessage`.
+
+**13. Misc**
+- Imports inside the method should be at module level.
+- No empty-order or negative-price validation.
+- A new SMTP and DB connection per order is wasteful at volume.
+- No logging.
+- `process` returns the total but also has side effects, so the name hides what it does.
+
+## Suggested structure
 
 ```python
+from decimal import Decimal
+
 class OrderProcessor:
-    def __init__(self, repo, mailer):
-        self.repo, self.mailer = repo, mailer
+    def __init__(self, pricing, mailer, repo):
+        self.pricing, self.mailer, self.repo = pricing, mailer, repo
 
     def process(self, order):
-        total = price_order(order) + shipping_for(...)   # pure, testable
-        self.repo.save(order.id, total)                  # persist first
-        self.mailer.send_confirmation(order.customer.email, total)  # non-fatal
+        total = self.pricing.total(order)   # pure: items, loyalty, shipping
+        self.repo.save(order.id, total)     # persist first
+        self.mailer.send_confirmation(order.customer.email, total)  # then notify
         return total
 ```
 
-## Priority
+- `PricingService` is pure and easy to unit test (item discounts, loyalty tier, shipping tiers as table-driven data).
+- `Mailer` and `OrderRepository` wrap SMTP and sqlite, read config from the environment, and handle cleanup.
+- Wrap save and email so a mail failure is logged or retried and doesn't undo a saved order.
+
+## Priority order
 
 1. Remove the hardcoded password and rotate it.
-2. Fix ordering and error handling of email and DB.
-3. Switch to `Decimal` or integer cents.
-4. Extract pure pricing and shipping, inject the I/O.
-5. Replace the type chain with a table, and name the constants.
+2. Fix the failure ordering and resource cleanup (save, then email).
+3. Switch money to `Decimal`.
+4. Extract pricing so it can be tested.
+5. Replace the type conditional with a table and tidy the rest.
