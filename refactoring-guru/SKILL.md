@@ -1,18 +1,16 @@
 ---
 name: refactoring-guru
 description: >
-  Advisor for refactoring and object-oriented design patterns, drawing on the full Refactoring
-  Guru catalogs: 66 named refactoring techniques (Extract Method, Move Method, Replace Conditional
-  with Polymorphism, Introduce Parameter Object, Pull Up Method and the rest) and the 22 classic
-  design patterns (Factory Method through Visitor). Use whenever someone shows messy or tangled
-  code and asks what is wrong or how to clean it up, names a code smell (long method, god class,
-  feature envy, primitive obsession, switch statements, duplicate code, shotgun surgery), asks
-  which design pattern fits a problem, compares patterns (Strategy vs State, Adapter vs Decorator),
-  asks how to apply a named technique step by step, or asks about composition vs. inheritance.
-  Triggers on casual phrasing too: "this class does too much", "I edit ten files for every new
-  feature", "giant if/else on type", "how do I untangle this", "is this over-engineered?". Covers
-  structural design and refactoring only; not runtime debugging, performance profiling, writing
-  tests, or language-specific syntax questions.
+  Advisor for refactoring and object-oriented design patterns, drawing on the Refactoring Guru
+  catalogs: 66 named refactoring techniques (Extract Method, Move Method, Replace Conditional with
+  Polymorphism, Pull Up Method and the rest) and the 22 classic design patterns (Factory Method
+  through Visitor). Use whenever someone shows messy or tangled code and asks what is wrong or how
+  to clean it up, names a code smell (long method, god class, feature envy, primitive obsession,
+  switch statements, shotgun surgery), asks which design pattern fits a problem, compares patterns
+  (Strategy vs State, Adapter vs Decorator), asks how to apply a named technique step by step, or
+  asks about composition vs. inheritance. Also triggers on casual phrasing such as "this class does
+  too much" or "I edit ten files for every new feature". Covers structural design and refactoring
+  only, not runtime debugging, profiling, writing tests, or language syntax.
 ---
 
 # Refactoring Guru
