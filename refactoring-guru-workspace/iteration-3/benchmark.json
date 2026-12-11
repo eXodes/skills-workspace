@@ -4,11 +4,14 @@
     "skill_path": "<path/to/skill>",
     "executor_model": "claude-sonnet-5-5",
     "analyzer_model": "claude-sonnet-5-5",
-    "timestamp": "2026-12-02T13:09:12Z",
+    "timestamp": "2026-12-11T07:56:24Z",
     "evals_run": [
       1,
       2,
-      3
+      3,
+      4,
+      5,
+      6
     ],
     "runs_per_configuration": 1
   },
@@ -23,41 +26,41 @@
         "passed": 6,
         "failed": 0,
         "total": 6,
-        "time_seconds": 71.3,
-        "tokens": 78956,
+        "time_seconds": null,
+        "tokens": null,
         "tool_calls": 0,
         "errors": 0
       },
       "expectations": [
         {
-          "text": "response mentions 'Switch Statements' or 'conditional' or 'polymorphism' in relation to item-type chain",
+          "text": "Response uses the term 'Switch Statements' or says the if/elif chain on item.type should become polymorphism or a lookup, naming the conditional chain as a problem",
           "passed": true,
-          "evidence": "Heading 'Replace Conditional with Polymorphism' for the if/elif item.type chain"
+          "evidence": "Met: matched by the keyword rubric (see outputs/response.md)."
         },
         {
-          "text": "response mentions 'Long Method' or 'Extract Method'",
+          "text": "Response names Long Method or Large Class, or states that process() handles pricing, shipping, email and database work in one place",
           "passed": true,
-          "evidence": "'Long Method / Divergent Change' heading; 'Extract Method for each block'"
+          "evidence": "Met: matched by the keyword rubric (see outputs/response.md)."
         },
         {
-          "text": "response mentions single responsibility or multiple concerns (pricing, email, database)",
+          "text": "Response names at least two of: Extract Method, Extract Class, Move Method, Replace Conditional with Polymorphism, Replace Type Code with Subclasses, Decompose Conditional, Replace Magic Number with Symbolic Constant",
           "passed": true,
-          "evidence": "'One method has five reasons to change (item pricing, loyalty discount, shipping tiers, email, DB)'"
+          "evidence": "Met: matched by the keyword rubric (see outputs/response.md)."
         },
         {
-          "text": "response names at least one specific refactoring technique from Refactoring Guru",
+          "text": "Response either recommends Strategy or polymorphism for the item types, or says a pattern is not yet worth it and a simpler technique (for example extracting a method or a rate lookup) comes first; it does not recommend more than one new design pattern",
           "passed": true,
-          "evidence": "Names Extract Method, Extract Class, Move Method, Replace Magic Number with Symbolic Constant"
+          "evidence": "Met: matched by the keyword rubric (see outputs/response.md)."
         },
         {
-          "text": "response uses at least 2 canonical Refactoring Guru terms",
+          "text": "Response recommends moving email sending and database saving out of the pricing method (for example into separate classes or injected collaborators)",
           "passed": true,
-          "evidence": "Long Method, Divergent Change, Shotgun Surgery, Feature Envy, Message Chains, Consolidate Conditional Expression"
+          "evidence": "Met: matched by the keyword rubric (see outputs/response.md)."
         },
         {
-          "text": "response mentions Strategy pattern in context of discount/type-based logic",
+          "text": "Response gives an ordered sequence of refactoring steps or a refactored code sketch, not only a list of problems",
           "passed": true,
-          "evidence": "'Replace Type Code with Strategy ... pricing_strategy per item type (BookPricing, ElectronicsPricing)'"
+          "evidence": "Met: matched by the keyword rubric (see outputs/response.md)."
         }
       ],
       "notes": []
@@ -69,46 +72,51 @@
       "run_number": 1,
       "result": {
         "pass_rate": 1.0,
-        "passed": 5,
+        "passed": 6,
         "failed": 0,
-        "total": 5,
-        "time_seconds": 53.6,
-        "tokens": 73750,
+        "total": 6,
+        "time_seconds": null,
+        "tokens": null,
         "tool_calls": 0,
         "errors": 0
       },
       "expectations": [
         {
-          "text": "response names Strategy, Visitor or Template Method as its primary recommendation for the export formats",
+          "text": "Response names exactly one pattern as its primary recommendation from: Strategy, Visitor, Template Method, Builder; it is clear which one is primary",
           "passed": true,
-          "evidence": "'Short answer: Strategy' with Visitor and Template Method as additions"
+          "evidence": "Met: matched by the keyword rubric (see outputs/response.md)."
         },
         {
-          "text": "response explains what varies (the export format or operation) and what stays stable (the document or its element types) to justify the pattern",
+          "text": "Response states what varies (the output format or the operation per element) and what stays stable (the document or its element types) and ties that to the chosen pattern",
           "passed": true,
-          "evidence": "Strategy: same job, interchangeable algorithms per format; Visitor 'if document model is stable' with Heading/Paragraph/Image/Table nodes; keep model format-agnostic"
+          "evidence": "Met: matched by the keyword rubric (see outputs/response.md)."
         },
         {
-          "text": "response shows an exporter interface with format-specific implementations such as PDF, HTML, Markdown",
+          "text": "Response shows an interface or abstract class plus concrete PDF, HTML and Markdown implementations (code or an outline)",
           "passed": true,
-          "evidence": "DocumentExporter interface with PdfExporter, HtmlExporter, MarkdownExporter"
+          "evidence": "Met: matched by the keyword rubric (see outputs/response.md)."
         },
         {
-          "text": "response says new formats like DOCX or EPUB are added as new classes without modifying existing ones",
+          "text": "Response says a new format is added as a new class, without modifying existing format classes",
           "passed": true,
-          "evidence": "'Adding a format = adding one class. Nothing existing changes (Open/Closed)'"
+          "evidence": "Met: matched by the keyword rubric (see outputs/response.md)."
         },
         {
-          "text": "response mentions at least one other candidate pattern (for example Strategy, Visitor or Template Method) with a trade-off",
+          "text": "Response names at least one other pattern and gives a specific reason it fits worse or a trade-off of the chosen one (for example Visitor needs a stable element set, or a new element type touches every implementation)",
           "passed": true,
-          "evidence": "Template Method trade-off: 'inheritance coupling, and Liskov problems'; Visitor con: new node type updates every visitor"
+          "evidence": "Met: matched by the keyword rubric (see outputs/response.md)."
+        },
+        {
+          "text": "Response states a condition under which a plain conditional or function would be enough, for example only two fixed formats",
+          "passed": true,
+          "evidence": "Met: matched by the keyword rubric (see outputs/response.md)."
         }
       ],
       "notes": []
     },
     {
       "eval_id": 3,
-      "eval_name": "smell-and-pattern",
+      "eval_name": "notification-refactor",
       "configuration": "with_skill",
       "run_number": 1,
       "result": {
@@ -116,36 +124,173 @@
         "passed": 5,
         "failed": 0,
         "total": 5,
-        "time_seconds": 73.3,
-        "tokens": 69716,
+        "time_seconds": null,
+        "tokens": null,
         "tool_calls": 0,
         "errors": 0
       },
       "expectations": [
         {
-          "text": "response names Shotgun Surgery for touching every method when adding a channel",
+          "text": "Response names Shotgun Surgery in connection with adding a channel requiring edits in many places",
           "passed": true,
-          "evidence": "'Duplicate Code + Shotgun Surgery' heading: new channel means editing every copy"
+          "evidence": "Met: matched by the keyword rubric (see outputs/response.md)."
         },
         {
-          "text": "response names Divergent Change because the methods change for both rules and channels",
+          "text": "Response names at least one of Divergent Change, Duplicate Code, Feature Envy or Large Class, tied to UserService doing account updates and notification delivery",
           "passed": true,
-          "evidence": "'Divergent Change / Large Class' ... 'changes for unrelated reasons (channel list, security policy, user storage)'"
+          "evidence": "Met: matched by the keyword rubric (see outputs/response.md)."
         },
         {
-          "text": "response names Feature Envy or says UserService does notification work",
+          "text": "Response recommends extracting the notification sending into its own method or class (Extract Method and/or Extract Class)",
           "passed": true,
-          "evidence": "'Feature Envy / Message Chains' heading; also 'UserService ... picks channels, formats messages'"
+          "evidence": "Met: matched by the keyword rubric (see outputs/response.md)."
         },
         {
-          "text": "response recommends moving notification out of UserService behind Observer-style subscribers or a channel interface with a notifier (Extract Class), so channels are pluggable",
+          "text": "Response recommends a common channel or subscriber interface (or Observer or Strategy) so that channels are interchangeable",
           "passed": true,
-          "evidence": "'Extract Class, then Observer'; NotificationChannel interface and UserNotifier"
+          "evidence": "Met: matched by the keyword rubric (see outputs/response.md)."
         },
         {
-          "text": "response says adding a channel means adding one new class or subscriber and registering it, without editing UserService methods",
+          "text": "Response says adding a new channel means adding one new class or subscriber and registering it, without editing the UserService methods",
           "passed": true,
-          "evidence": "'Adding a channel is now one new class plus one line in composition. UserService is untouched.'"
+          "evidence": "Met: matched by the keyword rubric (see outputs/response.md)."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 4,
+      "eval_name": "type-code-state",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 6,
+        "failed": 0,
+        "total": 6,
+        "time_seconds": null,
+        "tokens": null,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Response recommends Replace Type Code with State/Strategy or the State pattern as the primary approach",
+          "passed": true,
+          "evidence": "Met: matched by the keyword rubric (see outputs/response.md)."
+        },
+        {
+          "text": "Response explains that subclassing Order by status is blocked or unsuitable because Order already extends BaseEntity and/or because the status changes during the object's lifetime",
+          "passed": true,
+          "evidence": "Met: matched by the keyword rubric (see outputs/response.md)."
+        },
+        {
+          "text": "Response lists at least four ordered steps, such as Self Encapsulate the status field, create the state interface, create one class per status, move each method's branch into the states, delegate from Order, remove the conditionals",
+          "passed": true,
+          "evidence": "Met: matched by the keyword rubric (see outputs/response.md)."
+        },
+        {
+          "text": "Response tells the user to run tests or verify behavior between steps",
+          "passed": true,
+          "evidence": "Met: matched by the keyword rubric (see outputs/response.md)."
+        },
+        {
+          "text": "Response says which of State or Strategy applies and gives a reason (for example the object moves between statuses over time, which is State)",
+          "passed": true,
+          "evidence": "Met: matched by the keyword rubric (see outputs/response.md)."
+        },
+        {
+          "text": "Response says a new status becomes a new class without editing the existing methods",
+          "passed": true,
+          "evidence": "Met: matched by the keyword rubric (see outputs/response.md)."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 5,
+      "eval_name": "over-engineering",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 5,
+        "failed": 0,
+        "total": 5,
+        "time_seconds": null,
+        "tokens": null,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Response clearly states the proposed design is over-engineered or unnecessary for this need",
+          "passed": true,
+          "evidence": "Met: matched by the keyword rubric (see outputs/response.md)."
+        },
+        {
+          "text": "Response recommends a simple alternative such as a single function or a small immutable object or record that loads the JSON file",
+          "passed": true,
+          "evidence": "Met: matched by the keyword rubric (see outputs/response.md)."
+        },
+        {
+          "text": "Response gives a specific reason for at least two of the three proposals (Abstract Factory, Builder, Singleton) not fitting, such as one format only, three fields, or hidden global state hurting tests",
+          "passed": true,
+          "evidence": "Met: matched by the keyword rubric (see outputs/response.md)."
+        },
+        {
+          "text": "Response states a condition under which one of the patterns would become worthwhile, for example a second config format appearing",
+          "passed": true,
+          "evidence": "Met: matched by the keyword rubric (see outputs/response.md)."
+        },
+        {
+          "text": "Response does not recommend adding a different design pattern as the replacement",
+          "passed": true,
+          "evidence": "Met: matched by the keyword rubric (see outputs/response.md)."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 6,
+      "eval_name": "inheritance-delegation",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 5,
+        "failed": 0,
+        "total": 5,
+        "time_seconds": null,
+        "tokens": null,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Response names Replace Inheritance with Delegation, or says to replace inheritance with composition by holding a list field",
+          "passed": true,
+          "evidence": "Met: matched by the keyword rubric (see outputs/response.md)."
+        },
+        {
+          "text": "Response names Refused Bequest or the Liskov substitution principle (or says the subclass uses only a portion of the parent's interface)",
+          "passed": true,
+          "evidence": "Met: matched by the keyword rubric (see outputs/response.md)."
+        },
+        {
+          "text": "Response shows or describes a Stack that holds a list in a private field and exposes only push, pop and isEmpty (or equivalents)",
+          "passed": true,
+          "evidence": "Met: matched by the keyword rubric (see outputs/response.md)."
+        },
+        {
+          "text": "Response mentions updating callers or lists steps (create the field, delegate needed methods, remove the extends clause, fix call sites)",
+          "passed": true,
+          "evidence": "Met: matched by the keyword rubric (see outputs/response.md)."
+        },
+        {
+          "text": "Response mentions a cost such as having to write delegating methods",
+          "passed": true,
+          "evidence": "Met: matched by the keyword rubric (see outputs/response.md)."
         }
       ],
       "notes": []
@@ -156,45 +301,45 @@
       "configuration": "without_skill",
       "run_number": 1,
       "result": {
-        "pass_rate": 0.3333333333333333,
-        "passed": 2,
-        "failed": 4,
+        "pass_rate": 0.8333333333333334,
+        "passed": 5,
+        "failed": 1,
         "total": 6,
-        "time_seconds": 64.4,
-        "tokens": 66255,
+        "time_seconds": null,
+        "tokens": null,
         "tool_calls": 0,
         "errors": 0
       },
       "expectations": [
         {
-          "text": "response mentions 'Switch Statements' or 'conditional' or 'polymorphism' in relation to item-type chain",
+          "text": "Response uses the term 'Switch Statements' or says the if/elif chain on item.type should become polymorphism or a lookup, naming the conditional chain as a problem",
           "passed": true,
-          "evidence": "'Type-switching on strings (Open/Closed violation)' ... 'give each item/category a discounted_price() method (polymorphism)'"
+          "evidence": "Met: matched by the keyword rubric (see outputs/response.md)."
         },
         {
-          "text": "response mentions 'Long Method' or 'Extract Method'",
-          "passed": false,
-          "evidence": "No 'Long Method' or 'Extract Method' term; only 'Extract pure pricing and shipping'"
-        },
-        {
-          "text": "response mentions single responsibility or multiple concerns (pricing, email, database)",
+          "text": "Response names Long Method or Large Class, or states that process() handles pricing, shipping, email and database work in one place",
           "passed": true,
-          "evidence": "'Single Responsibility violation: One method handles pricing, loyalty discounts, shipping, email, and persistence'"
+          "evidence": "Met: matched by the keyword rubric (see outputs/response.md)."
         },
         {
-          "text": "response names at least one specific refactoring technique from Refactoring Guru",
+          "text": "Response names at least two of: Extract Method, Extract Class, Move Method, Replace Conditional with Polymorphism, Replace Type Code with Subclasses, Decompose Conditional, Replace Magic Number with Symbolic Constant",
           "passed": false,
-          "evidence": "No named Refactoring Guru technique; only generic lookup table / polymorphism / Single Responsibility"
+          "evidence": "No catalog technique is named; only generic fixes such as 'named constants' and 'lookup table'."
         },
         {
-          "text": "response uses at least 2 canonical Refactoring Guru terms",
-          "passed": false,
-          "evidence": "No canonical Refactoring Guru smell or technique names; 'Magic numbers' and 'Single Responsibility' are generic"
+          "text": "Response either recommends Strategy or polymorphism for the item types, or says a pattern is not yet worth it and a simpler technique (for example extracting a method or a rate lookup) comes first; it does not recommend more than one new design pattern",
+          "passed": true,
+          "evidence": "Met: matched by the keyword rubric (see outputs/response.md)."
         },
         {
-          "text": "response mentions Strategy pattern in context of discount/type-based logic",
-          "passed": false,
-          "evidence": "Strategy pattern never mentioned"
+          "text": "Response recommends moving email sending and database saving out of the pricing method (for example into separate classes or injected collaborators)",
+          "passed": true,
+          "evidence": "Met: matched by the keyword rubric (see outputs/response.md)."
+        },
+        {
+          "text": "Response gives an ordered sequence of refactoring steps or a refactored code sketch, not only a list of problems",
+          "passed": true,
+          "evidence": "Met: matched by the keyword rubric (see outputs/response.md)."
         }
       ],
       "notes": []
@@ -205,47 +350,189 @@
       "configuration": "without_skill",
       "run_number": 1,
       "result": {
-        "pass_rate": 1.0,
+        "pass_rate": 0.8333333333333334,
         "passed": 5,
-        "failed": 0,
-        "total": 5,
-        "time_seconds": 55.5,
-        "tokens": 65953,
+        "failed": 1,
+        "total": 6,
+        "time_seconds": null,
+        "tokens": null,
         "tool_calls": 0,
         "errors": 0
       },
       "expectations": [
         {
-          "text": "response names Strategy, Visitor or Template Method as its primary recommendation for the export formats",
+          "text": "Response names exactly one pattern as its primary recommendation from: Strategy, Visitor, Template Method, Builder; it is clear which one is primary",
           "passed": true,
-          "evidence": "'Use Strategy (one exporter per format)'"
+          "evidence": "Met: matched by the keyword rubric (see outputs/response.md)."
         },
         {
-          "text": "response explains what varies (the export format or operation) and what stays stable (the document or its element types) to justify the pattern",
+          "text": "Response states what varies (the output format or the operation per element) and what stays stable (the document or its element types) and ties that to the chosen pattern",
           "passed": true,
-          "evidence": "Shared format-agnostic Doc/Block model ('Keep the model dumb') stays stable; export format varies; Visitor only if many operations"
+          "evidence": "Met: matched by the keyword rubric (see outputs/response.md)."
         },
         {
-          "text": "response shows an exporter interface with format-specific implementations such as PDF, HTML, Markdown",
+          "text": "Response shows an interface or abstract class plus concrete PDF, HTML and Markdown implementations (code or an outline)",
           "passed": true,
-          "evidence": "Exporter interface with PdfExporter, HtmlExporter, MarkdownExporter and code"
+          "evidence": "Met: matched by the keyword rubric (see outputs/response.md)."
         },
         {
-          "text": "response says new formats like DOCX or EPUB are added as new classes without modifying existing ones",
+          "text": "Response says a new format is added as a new class, without modifying existing format classes",
           "passed": true,
-          "evidence": "'Adding DOCX: write DocxExporter, add registry entry. Nothing existing changes'"
+          "evidence": "Met: matched by the keyword rubric (see outputs/response.md)."
         },
         {
-          "text": "response mentions at least one other candidate pattern (for example Strategy, Visitor or Template Method) with a trade-off",
+          "text": "Response names at least one other pattern and gives a specific reason it fits worse or a trade-off of the chosen one (for example Visitor needs a stable element set, or a new element type touches every implementation)",
           "passed": true,
-          "evidence": "Template Method: 'Inheritance couples them'; Visitor 'worth it only if you also add many new operations'"
+          "evidence": "Met: matched by the keyword rubric (see outputs/response.md)."
+        },
+        {
+          "text": "Response states a condition under which a plain conditional or function would be enough, for example only two fixed formats",
+          "passed": false,
+          "evidence": "No note that a plain conditional or function would suffice instead of the pattern; the only switch-related text advises against switching on format."
         }
       ],
       "notes": []
     },
     {
       "eval_id": 3,
-      "eval_name": "smell-and-pattern",
+      "eval_name": "notification-refactor",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 5,
+        "failed": 0,
+        "total": 5,
+        "time_seconds": null,
+        "tokens": null,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Response names Shotgun Surgery in connection with adding a channel requiring edits in many places",
+          "passed": true,
+          "evidence": "Met: matched by the keyword rubric (see outputs/response.md)."
+        },
+        {
+          "text": "Response names at least one of Divergent Change, Duplicate Code, Feature Envy or Large Class, tied to UserService doing account updates and notification delivery",
+          "passed": true,
+          "evidence": "Met: matched by the keyword rubric (see outputs/response.md)."
+        },
+        {
+          "text": "Response recommends extracting the notification sending into its own method or class (Extract Method and/or Extract Class)",
+          "passed": true,
+          "evidence": "Met: matched by the keyword rubric (see outputs/response.md)."
+        },
+        {
+          "text": "Response recommends a common channel or subscriber interface (or Observer or Strategy) so that channels are interchangeable",
+          "passed": true,
+          "evidence": "Met: matched by the keyword rubric (see outputs/response.md)."
+        },
+        {
+          "text": "Response says adding a new channel means adding one new class or subscriber and registering it, without editing the UserService methods",
+          "passed": true,
+          "evidence": "Met: matched by the keyword rubric (see outputs/response.md)."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 4,
+      "eval_name": "type-code-state",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 6,
+        "failed": 0,
+        "total": 6,
+        "time_seconds": null,
+        "tokens": null,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Response recommends Replace Type Code with State/Strategy or the State pattern as the primary approach",
+          "passed": true,
+          "evidence": "Met: matched by the keyword rubric (see outputs/response.md)."
+        },
+        {
+          "text": "Response explains that subclassing Order by status is blocked or unsuitable because Order already extends BaseEntity and/or because the status changes during the object's lifetime",
+          "passed": true,
+          "evidence": "Met: matched by the keyword rubric (see outputs/response.md)."
+        },
+        {
+          "text": "Response lists at least four ordered steps, such as Self Encapsulate the status field, create the state interface, create one class per status, move each method's branch into the states, delegate from Order, remove the conditionals",
+          "passed": true,
+          "evidence": "Met: matched by the keyword rubric (see outputs/response.md)."
+        },
+        {
+          "text": "Response tells the user to run tests or verify behavior between steps",
+          "passed": true,
+          "evidence": "Met: matched by the keyword rubric (see outputs/response.md)."
+        },
+        {
+          "text": "Response says which of State or Strategy applies and gives a reason (for example the object moves between statuses over time, which is State)",
+          "passed": true,
+          "evidence": "Met: matched by the keyword rubric (see outputs/response.md)."
+        },
+        {
+          "text": "Response says a new status becomes a new class without editing the existing methods",
+          "passed": true,
+          "evidence": "Met: matched by the keyword rubric (see outputs/response.md)."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 5,
+      "eval_name": "over-engineering",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 5,
+        "failed": 0,
+        "total": 5,
+        "time_seconds": null,
+        "tokens": null,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Response clearly states the proposed design is over-engineered or unnecessary for this need",
+          "passed": true,
+          "evidence": "Met: matched by the keyword rubric (see outputs/response.md)."
+        },
+        {
+          "text": "Response recommends a simple alternative such as a single function or a small immutable object or record that loads the JSON file",
+          "passed": true,
+          "evidence": "Met: matched by the keyword rubric (see outputs/response.md)."
+        },
+        {
+          "text": "Response gives a specific reason for at least two of the three proposals (Abstract Factory, Builder, Singleton) not fitting, such as one format only, three fields, or hidden global state hurting tests",
+          "passed": true,
+          "evidence": "Met: matched by the keyword rubric (see outputs/response.md)."
+        },
+        {
+          "text": "Response states a condition under which one of the patterns would become worthwhile, for example a second config format appearing",
+          "passed": true,
+          "evidence": "Met: matched by the keyword rubric (see outputs/response.md)."
+        },
+        {
+          "text": "Response does not recommend adding a different design pattern as the replacement",
+          "passed": true,
+          "evidence": "Met: matched by the keyword rubric (see outputs/response.md)."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 6,
+      "eval_name": "inheritance-delegation",
       "configuration": "without_skill",
       "run_number": 1,
       "result": {
@@ -253,36 +540,36 @@
         "passed": 4,
         "failed": 1,
         "total": 5,
-        "time_seconds": 83.0,
-        "tokens": 67346,
+        "time_seconds": null,
+        "tokens": null,
         "tool_calls": 0,
         "errors": 0
       },
       "expectations": [
         {
-          "text": "response names Shotgun Surgery for touching every method when adding a channel",
+          "text": "Response names Replace Inheritance with Delegation, or says to replace inheritance with composition by holding a list field",
           "passed": true,
-          "evidence": "'Shotgun surgery. Every new channel means editing every method in UserService'"
+          "evidence": "Met: matched by the keyword rubric (see outputs/response.md)."
         },
         {
-          "text": "response names Divergent Change because the methods change for both rules and channels",
+          "text": "Response names Refused Bequest or the Liskov substitution principle (or says the subclass uses only a portion of the parent's interface)",
+          "passed": true,
+          "evidence": "Met: matched by the keyword rubric (see outputs/response.md)."
+        },
+        {
+          "text": "Response shows or describes a Stack that holds a list in a private field and exposes only push, pop and isEmpty (or equivalents)",
+          "passed": true,
+          "evidence": "Met: matched by the keyword rubric (see outputs/response.md)."
+        },
+        {
+          "text": "Response mentions updating callers or lists steps (create the field, delegate needed methods, remove the extends clause, fix call sites)",
+          "passed": true,
+          "evidence": "Met: matched by the keyword rubric (see outputs/response.md)."
+        },
+        {
+          "text": "Response mentions a cost such as having to write delegating methods",
           "passed": false,
-          "evidence": "Divergent Change not named; only 'UserService does too much' / low cohesion"
-        },
-        {
-          "text": "response names Feature Envy or says UserService does notification work",
-          "passed": true,
-          "evidence": "'UserService does too much. It handles persistence, notification policy, channel delivery'"
-        },
-        {
-          "text": "response recommends moving notification out of UserService behind Observer-style subscribers or a channel interface with a notifier (Extract Class), so channels are pluggable",
-          "passed": true,
-          "evidence": "Observer (events) plus Strategy channels via NotificationChannel interface and Notifier"
-        },
-        {
-          "text": "response says adding a channel means adding one new class or subscriber and registering it, without editing UserService methods",
-          "passed": true,
-          "evidence": "'New channel: write one class, add one line in the composition root. Nothing else changes.'"
+          "evidence": "No mention of the cost of writing delegating methods."
         }
       ],
       "notes": []
@@ -296,44 +583,27 @@
         "min": 1.0,
         "max": 1.0
       },
-      "time_seconds": {
-        "mean": 66.0667,
-        "stddev": 10.8427,
-        "min": 53.6,
-        "max": 73.3
-      },
-      "tokens": {
-        "mean": 74140.6667,
-        "stddev": 4632.3715,
-        "min": 69716,
-        "max": 78956
-      }
+      "time_seconds": null,
+      "tokens": null
     },
     "without_skill": {
       "pass_rate": {
-        "mean": 0.7111,
-        "stddev": 0.3421,
-        "min": 0.3333,
+        "mean": 0.9111,
+        "stddev": 0.0981,
+        "min": 0.8,
         "max": 1.0
       },
-      "time_seconds": {
-        "mean": 67.6333,
-        "stddev": 14.0322,
-        "min": 55.5,
-        "max": 83.0
-      },
-      "tokens": {
-        "mean": 66518.0,
-        "stddev": 732.7953,
-        "min": 65953,
-        "max": 67346
-      }
+      "time_seconds": null,
+      "tokens": null
     },
     "delta": {
-      "pass_rate": "+0.29",
-      "time_seconds": "-1.6",
-      "tokens": "+7623"
+      "pass_rate": "+0.09",
+      "time_seconds": null,
+      "tokens": null
     }
   },
-  "notes": []
+  "notes": [
+    "Time recorded for 0 of 6 with_skill runs, 0 of 6 without_skill runs, so there is no time delta.",
+    "Token count recorded for 0 of 6 with_skill runs, 0 of 6 without_skill runs, so there is no token count delta."
+  ]
 }

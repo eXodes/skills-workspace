@@ -1,0 +1,13 @@
+{
+  "eval_id": 4,
+  "eval_name": "type-code-state",
+  "prompt": "My Order class extends BaseEntity (I can't change that, it's from our shared ORM layer). It has a `status` string field with values 'new', 'paid', 'shipped', 'cancelled'. There are `if status == ...` branches in cancel(), ship(), refund() and canEdit(), and the status changes during the order's life. Every time product adds a status I have to touch all four methods and I keep missing one. What's the cleanest way to restructure this? Please give me the order of steps so I can do it safely.",
+  "assertions": [
+    "Response recommends Replace Type Code with State/Strategy or the State pattern as the primary approach",
+    "Response explains that subclassing Order by status is blocked or unsuitable because Order already extends BaseEntity and/or because the status changes during the object's lifetime",
+    "Response lists at least four ordered steps, such as Self Encapsulate the status field, create the state interface, create one class per status, move each method's branch into the states, delegate from Order, remove the conditionals",
+    "Response tells the user to run tests or verify behavior between steps",
+    "Response says which of State or Strategy applies and gives a reason (for example the object moves between statuses over time, which is State)",
+    "Response says a new status becomes a new class without editing the existing methods"
+  ]
+}

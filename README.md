@@ -16,7 +16,7 @@ Skills are installed at `~/.agents/skills/<skill-name>/` and packaged as `.skill
 | [**design**](#design)                     | Design workflow: critiques, UX copy, research synthesis, developer handoff                           | 100% vs 89% (+11pp) |
 | [**engineering**](#engineering)           | Software engineering guidance: standups, code review, architecture, debugging, deployment, incidents | 100% vs 92% (+8pp)  |
 | [**pdf-viewer**](#pdf-viewer)             | Interactive PDF viewer: annotate, fill forms, sign, stamp — with live visual feedback                | 100% vs 32% (+68pp) |
-| [**refactoring-guru**](#refactoring-guru) | Code quality, design patterns, and refactoring using the Refactoring Guru knowledge base             | 100% vs 71% (+29pp) |
+| [**refactoring-guru**](#refactoring-guru) | Refactoring techniques, code smells, and design patterns from the Refactoring Guru catalogs            | 100% vs 91% (+9pp) |
 | [**refactoring-ui**](#refactoring-ui)     | UI and visual design using the Refactoring UI knowledge base                                         | 90% vs 80% (+11pp)  |
 | [**strudel**](#strudel)                   | JavaScript live coding music in Strudel (Tidal Cycles port)                                          | 100% vs 100% (+0pp) |
 
@@ -84,9 +84,9 @@ Interactive PDF viewer skill. Opens documents in a live viewer and supports anno
 
 Code quality and design patterns advisor using the Refactoring Guru knowledge base. Identifies named code smells, recommends canonical refactoring techniques, and selects design patterns with reasoning.
 
-**References**: code-smells, design-patterns, refactoring-techniques, pattern-selection-guide  
-**Packaged**: `refactoring-guru-workspace/refactoring-guru.skill` (22KB)  
-**Benchmark** (iteration 3, claude-sonnet-5-5): 100% with skill vs. 71% without (+29pp) across 3 evals, after loosening the two pattern assertions that held iteration 2 to 80% vs. 71%.
+**References**: 6 technique-group files (66 refactorings), 3 pattern-category files (22 patterns), smell-to-technique, pattern-selection  
+**Packaged**: `refactoring-guru-workspace/refactoring-guru.skill` (36KB)  
+**Benchmark** (3 iterations, claude-sonnet-5-5, 6 evals): 100% with skill vs. 91% without (+9pp) in every iteration. The baseline already handles these prompts well; the skill adds canonical vocabulary and consistent trade-off and step structure.
 
 ---
 

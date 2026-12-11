@@ -1,0 +1,35 @@
+{
+  "expectations": [
+    {
+      "text": "Response clearly states the proposed design is over-engineered or unnecessary for this need",
+      "passed": true,
+      "evidence": "Met: matched by the keyword rubric (see outputs/response.md)."
+    },
+    {
+      "text": "Response recommends a simple alternative such as a single function or a small immutable object or record that loads the JSON file",
+      "passed": true,
+      "evidence": "Met: matched by the keyword rubric (see outputs/response.md)."
+    },
+    {
+      "text": "Response gives a specific reason for at least two of the three proposals (Abstract Factory, Builder, Singleton) not fitting, such as one format only, three fields, or hidden global state hurting tests",
+      "passed": true,
+      "evidence": "Met: matched by the keyword rubric (see outputs/response.md)."
+    },
+    {
+      "text": "Response states a condition under which one of the patterns would become worthwhile, for example a second config format appearing",
+      "passed": true,
+      "evidence": "Met: matched by the keyword rubric (see outputs/response.md)."
+    },
+    {
+      "text": "Response does not recommend adding a different design pattern as the replacement",
+      "passed": true,
+      "evidence": "Met: matched by the keyword rubric (see outputs/response.md)."
+    }
+  ],
+  "summary": {
+    "passed": 5,
+    "failed": 0,
+    "total": 5,
+    "pass_rate": 1.0
+  }
+}

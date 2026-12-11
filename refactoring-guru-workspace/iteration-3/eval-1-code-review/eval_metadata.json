@@ -3,11 +3,11 @@
   "eval_name": "code-review",
   "prompt": "Can you review this code and tell me what's wrong with it?\n\n```python\nclass OrderProcessor:\n    def process(self, order):\n        total = 0\n        for item in order.items:\n            if item.type == 'book':\n                total += item.price * 0.9\n            elif item.type == 'electronics':\n                if item.price > 1000:\n                    total += item.price * 0.85\n                else:\n                    total += item.price * 0.95\n            elif item.type == 'clothing':\n                total += item.price * 0.8\n            elif item.type == 'food':\n                total += item.price\n            else:\n                total += item.price\n        \n        if order.customer.loyalty_years > 5:\n            total = total * 0.95\n        elif order.customer.loyalty_years > 2:\n            total = total * 0.97\n        \n        if total > 500:\n            shipping = 0\n        elif total > 100:\n            shipping = 5.99\n        else:\n            shipping = 12.99\n        \n        total += shipping\n        \n        # Send confirmation email\n        import smtplib\n        server = smtplib.SMTP('smtp.example.com', 587)\n        server.starttls()\n        server.login('user@example.com', 'password123')\n        msg = f'Order confirmed! Total: {total}'\n        server.sendmail('user@example.com', order.customer.email, msg)\n        server.quit()\n        \n        # Save to database\n        import sqlite3\n        conn = sqlite3.connect('orders.db')\n        cursor = conn.cursor()\n        cursor.execute('INSERT INTO orders VALUES (?, ?)', (order.id, total))\n        conn.commit()\n        conn.close()\n        \n        return total\n```",
   "assertions": [
-    "response mentions 'Switch Statements' or 'conditional' or 'polymorphism' in relation to item-type chain",
-    "response mentions 'Long Method' or 'Extract Method'",
-    "response mentions single responsibility or multiple concerns (pricing, email, database)",
-    "response names at least one specific refactoring technique from Refactoring Guru",
-    "response uses at least 2 canonical Refactoring Guru terms",
-    "response mentions Strategy pattern in context of discount/type-based logic"
+    "Response uses the term 'Switch Statements' or says the if/elif chain on item.type should become polymorphism or a lookup, naming the conditional chain as a problem",
+    "Response names Long Method or Large Class, or states that process() handles pricing, shipping, email and database work in one place",
+    "Response names at least two of: Extract Method, Extract Class, Move Method, Replace Conditional with Polymorphism, Replace Type Code with Subclasses, Decompose Conditional, Replace Magic Number with Symbolic Constant",
+    "Response either recommends Strategy or polymorphism for the item types, or says a pattern is not yet worth it and a simpler technique (for example extracting a method or a rate lookup) comes first; it does not recommend more than one new design pattern",
+    "Response recommends moving email sending and database saving out of the pricing method (for example into separate classes or injected collaborators)",
+    "Response gives an ordered sequence of refactoring steps or a refactored code sketch, not only a list of problems"
   ]
 }

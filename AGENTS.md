@@ -16,7 +16,7 @@ No build system or package manager. All work is file authoring and JSON-based ev
 | `design`           | 100% vs 89% (+11pp) |
 | `engineering`      | 100% vs 92% (+8pp)  |
 | `pdf-viewer`       | 100% vs 32% (+68pp) |
-| `refactoring-guru` | 100% vs 71% (+29pp) |
+| `refactoring-guru` | 100% vs 91% (+9pp)  |
 | `refactoring-ui`   | 90% vs 80% (+11pp)  |
 | `strudel`          | 100% vs 100% (+0pp) |
 

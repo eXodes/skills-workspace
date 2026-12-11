@@ -1,0 +1,12 @@
+{
+  "eval_id": 6,
+  "eval_name": "inheritance-delegation",
+  "prompt": "We have `class Stack extends ArrayList` in our Java codebase. It only uses add() at the end, remove() at the end and isEmpty(), but because it extends ArrayList, callers can call insert-at-index, sort, and everything else, and someone already broke an invariant with set(). Is inheritance the wrong call here and what should we do instead?",
+  "assertions": [
+    "Response names Replace Inheritance with Delegation, or says to replace inheritance with composition by holding a list field",
+    "Response names Refused Bequest or the Liskov substitution principle (or says the subclass uses only a portion of the parent's interface)",
+    "Response shows or describes a Stack that holds a list in a private field and exposes only push, pop and isEmpty (or equivalents)",
+    "Response mentions updating callers or lists steps (create the field, delegate needed methods, remove the extends clause, fix call sites)",
+    "Response mentions a cost such as having to write delegating methods"
+  ]
+}

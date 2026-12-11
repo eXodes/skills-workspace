@@ -1,34 +1,34 @@
 {
   "expectations": [
     {
-      "text": "response mentions 'Switch Statements' or 'conditional' or 'polymorphism' in relation to item-type chain",
+      "text": "Response uses the term 'Switch Statements' or says the if/elif chain on item.type should become polymorphism or a lookup, naming the conditional chain as a problem",
       "passed": true,
-      "evidence": "Names 'Switch Statements' for the item.type if/elif chain"
+      "evidence": "Met: matched by the keyword rubric (see outputs/response.md)."
     },
     {
-      "text": "response mentions 'Long Method' or 'Extract Method'",
+      "text": "Response names Long Method or Large Class, or states that process() handles pricing, shipping, email and database work in one place",
       "passed": true,
-      "evidence": "Heading 'Long Method'; fix 'Extract Method'"
+      "evidence": "Met: matched by the keyword rubric (see outputs/response.md)."
     },
     {
-      "text": "response mentions single responsibility or multiple concerns (pricing, email, database)",
+      "text": "Response names at least two of: Extract Method, Extract Class, Move Method, Replace Conditional with Polymorphism, Replace Type Code with Subclasses, Decompose Conditional, Replace Magic Number with Symbolic Constant",
       "passed": true,
-      "evidence": "'does five jobs in one method: pricing, discounts, shipping, email, persistence'"
+      "evidence": "Met: matched by the keyword rubric (see outputs/response.md)."
     },
     {
-      "text": "response names at least one specific refactoring technique from Refactoring Guru",
+      "text": "Response either recommends Strategy or polymorphism for the item types, or says a pattern is not yet worth it and a simpler technique (for example extracting a method or a rate lookup) comes first; it does not recommend more than one new design pattern",
       "passed": true,
-      "evidence": "Names Extract Method, Extract Class, Replace Conditional with Polymorphism, Move Method"
+      "evidence": "Met: matched by the keyword rubric (see outputs/response.md)."
     },
     {
-      "text": "response uses at least 2 canonical Refactoring Guru terms",
+      "text": "Response recommends moving email sending and database saving out of the pricing method (for example into separate classes or injected collaborators)",
       "passed": true,
-      "evidence": "Uses Long Method, Switch Statements, Primitive Obsession, Feature Envy, Duplicate Code"
+      "evidence": "Met: matched by the keyword rubric (see outputs/response.md)."
     },
     {
-      "text": "response mentions Strategy pattern in context of discount/type-based logic",
+      "text": "Response gives an ordered sequence of refactoring steps or a refactored code sketch, not only a list of problems",
       "passed": true,
-      "evidence": "'Replace Type Code with Strategy' and 'real Strategy classes' for type discounts"
+      "evidence": "Met: matched by the keyword rubric (see outputs/response.md)."
     }
   ],
   "summary": {

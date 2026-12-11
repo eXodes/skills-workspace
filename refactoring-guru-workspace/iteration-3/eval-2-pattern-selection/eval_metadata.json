@@ -3,10 +3,11 @@
   "eval_name": "pattern-selection",
   "prompt": "I'm building a document export system. Users can export documents as PDF, HTML, or Markdown. The export format might grow (we're thinking about adding DOCX and EPUB in the future). Each format needs different logic for headers, body text, images, and tables. What design pattern should I use and how would I structure it?",
   "assertions": [
-    "response names Strategy, Visitor or Template Method as its primary recommendation for the export formats",
-    "response explains what varies (the export format or operation) and what stays stable (the document or its element types) to justify the pattern",
-    "response shows an exporter interface with format-specific implementations such as PDF, HTML, Markdown",
-    "response says new formats like DOCX or EPUB are added as new classes without modifying existing ones",
-    "response mentions at least one other candidate pattern (for example Strategy, Visitor or Template Method) with a trade-off"
+    "Response names exactly one pattern as its primary recommendation from: Strategy, Visitor, Template Method, Builder; it is clear which one is primary",
+    "Response states what varies (the output format or the operation per element) and what stays stable (the document or its element types) and ties that to the chosen pattern",
+    "Response shows an interface or abstract class plus concrete PDF, HTML and Markdown implementations (code or an outline)",
+    "Response says a new format is added as a new class, without modifying existing format classes",
+    "Response names at least one other pattern and gives a specific reason it fits worse or a trade-off of the chosen one (for example Visitor needs a stable element set, or a new element type touches every implementation)",
+    "Response states a condition under which a plain conditional or function would be enough, for example only two fixed formats"
   ]
 }

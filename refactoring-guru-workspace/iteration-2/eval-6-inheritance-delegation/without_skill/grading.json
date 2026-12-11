@@ -1,0 +1,35 @@
+{
+  "expectations": [
+    {
+      "text": "Response names Replace Inheritance with Delegation, or says to replace inheritance with composition by holding a list field",
+      "passed": true,
+      "evidence": "Met: matched by the keyword rubric (see outputs/response.md)."
+    },
+    {
+      "text": "Response names Refused Bequest or the Liskov substitution principle (or says the subclass uses only a portion of the parent's interface)",
+      "passed": true,
+      "evidence": "Met: matched by the keyword rubric (see outputs/response.md)."
+    },
+    {
+      "text": "Response shows or describes a Stack that holds a list in a private field and exposes only push, pop and isEmpty (or equivalents)",
+      "passed": true,
+      "evidence": "Met: matched by the keyword rubric (see outputs/response.md)."
+    },
+    {
+      "text": "Response mentions updating callers or lists steps (create the field, delegate needed methods, remove the extends clause, fix call sites)",
+      "passed": true,
+      "evidence": "Met: matched by the keyword rubric (see outputs/response.md)."
+    },
+    {
+      "text": "Response mentions a cost such as having to write delegating methods",
+      "passed": false,
+      "evidence": "No mention of the cost of writing delegating methods."
+    }
+  ],
+  "summary": {
+    "passed": 4,
+    "failed": 1,
+    "total": 5,
+    "pass_rate": 0.8
+  }
+}

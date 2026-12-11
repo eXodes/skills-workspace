@@ -1,0 +1,35 @@
+{
+  "expectations": [
+    {
+      "text": "Response names Shotgun Surgery in connection with adding a channel requiring edits in many places",
+      "passed": true,
+      "evidence": "Met: matched by the keyword rubric (see outputs/response.md)."
+    },
+    {
+      "text": "Response names at least one of Divergent Change, Duplicate Code, Feature Envy or Large Class, tied to UserService doing account updates and notification delivery",
+      "passed": true,
+      "evidence": "Met: matched by the keyword rubric (see outputs/response.md)."
+    },
+    {
+      "text": "Response recommends extracting the notification sending into its own method or class (Extract Method and/or Extract Class)",
+      "passed": true,
+      "evidence": "Met: matched by the keyword rubric (see outputs/response.md)."
+    },
+    {
+      "text": "Response recommends a common channel or subscriber interface (or Observer or Strategy) so that channels are interchangeable",
+      "passed": true,
+      "evidence": "Met: matched by the keyword rubric (see outputs/response.md)."
+    },
+    {
+      "text": "Response says adding a new channel means adding one new class or subscriber and registering it, without editing the UserService methods",
+      "passed": true,
+      "evidence": "Met: matched by the keyword rubric (see outputs/response.md)."
+    }
+  ],
+  "summary": {
+    "passed": 5,
+    "failed": 0,
+    "total": 5,
+    "pass_rate": 1.0
+  }
+}

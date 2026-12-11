@@ -1,0 +1,1 @@
+We have `class Stack extends ArrayList` in our Java codebase. It only uses add() at the end, remove() at the end and isEmpty(), but because it extends ArrayList, callers can call insert-at-index, sort, and everything else, and someone already broke an invariant with set(). Is inheritance the wrong call here and what should we do instead?

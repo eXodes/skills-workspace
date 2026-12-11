@@ -1,35 +1,40 @@
 {
   "expectations": [
     {
-      "text": "response recommends the Strategy pattern for export formats",
+      "text": "Response names exactly one pattern as its primary recommendation from: Strategy, Visitor, Template Method, Builder; it is clear which one is primary",
       "passed": true,
-      "evidence": "'Use Strategy (one exporter class per format)... Strategy + Visitor'"
+      "evidence": "Met: matched by the keyword rubric (see outputs/response.md)."
     },
     {
-      "text": "response explains export format is the varying algorithm and the document is the context",
+      "text": "Response states what varies (the output format or the operation per element) and what stays stable (the document or its element types) and ties that to the chosen pattern",
+      "passed": true,
+      "evidence": "Met: matched by the keyword rubric (see outputs/response.md)."
+    },
+    {
+      "text": "Response shows an interface or abstract class plus concrete PDF, HTML and Markdown implementations (code or an outline)",
+      "passed": true,
+      "evidence": "Met: matched by the keyword rubric (see outputs/response.md)."
+    },
+    {
+      "text": "Response says a new format is added as a new class, without modifying existing format classes",
+      "passed": true,
+      "evidence": "Met: matched by the keyword rubric (see outputs/response.md)."
+    },
+    {
+      "text": "Response names at least one other pattern and gives a specific reason it fits worse or a trade-off of the chosen one (for example Visitor needs a stable element set, or a new element type touches every implementation)",
+      "passed": true,
+      "evidence": "Met: matched by the keyword rubric (see outputs/response.md)."
+    },
+    {
+      "text": "Response states a condition under which a plain conditional or function would be enough, for example only two fixed formats",
       "passed": false,
-      "evidence": "Does not state that the format is the varying algorithm with the document as context"
-    },
-    {
-      "text": "response shows an exporter interface with format-specific implementations such as PDF, HTML, Markdown",
-      "passed": true,
-      "evidence": "Exporter interface with PdfExporter, HtmlExporter, MarkdownExporter and TS code"
-    },
-    {
-      "text": "response says new formats like DOCX or EPUB are added as new classes without modifying existing ones",
-      "passed": true,
-      "evidence": "'Adding DOCX: write DocxExporter, add one line to the registry. Nothing else changes.'"
-    },
-    {
-      "text": "response mentions Template Method or Visitor as an alternative with a trade-off",
-      "passed": true,
-      "evidence": "Template Method covered with a trade-off; Visitor trade-off table also given"
+      "evidence": "No note that a plain conditional or function would suffice instead of the pattern; the only switch-related text advises against switching on format."
     }
   ],
   "summary": {
-    "passed": 4,
+    "passed": 5,
     "failed": 1,
-    "total": 5,
-    "pass_rate": 0.8
+    "total": 6,
+    "pass_rate": 0.8333333333333334
   }
 }
